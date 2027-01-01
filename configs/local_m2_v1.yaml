@@ -1,0 +1,22 @@
+# Local M2 pilot (2026-11-28, approved: cap $15 list). Reuses tools/gdqa_pilot.py (generator skeleton, verifiers, decide()).
+# Mechanism M2 support (original Student bad cases, Teacher hypotheses):
+#   signature-level: n6-ef_YHeJU_q6_0 (outputs/local_k5_v1/badcase_signatures.jsonl)
+#   neon hypothesis-level: 2c_nei61mQQ_q10_0, AciwXaRfh3k_q4_11, kOIWYXDRR7s_q11_0 (teacher_diagnosis_neon_v1)
+base_config: configs/gdqa_pilot_v1.yaml
+output_dir: outputs/local_m2_v1
+shared_cache_dir: outputs/local_m2_v1/cache
+arm_block: local_m2_arm_v1
+n_slots: 3                       # upper bound only; slots are optional
+slot_category: social_inference
+# windows = the line ranges already checked for evidence completeness in local_k5_v1/matched_videos.csv
+dialogues:
+  - {id: 69,  lines: [0, 4]}
+  - {id: 157, lines: [0, 4]}
+  - {id: 161, lines: [9, 15]}
+  - {id: 894, lines: [36, 42]}
+  - {id: 109, lines: [0, 4], boundary: "playful mockery of a third party, not hostility toward the listener; human decides"}
+budget: {max_api_calls: 130, max_total_tokens: 2500000, max_cost_usd: 15.0}
+# Teacher switch 2026-11-28: gateway returns 404 for gemini-4-neon. Same model for generation and all verifiers,
+# Local and Global smoke. Price = configs/pricing_gemini.yaml (gemini-3.8-flash until 2026-12-31), to be confirmed by gateway.
+# Results are NOT comparable with neon-era Teacher judgements.
+teacher_override: {model: gemini-3.8-flash, price_in_per_m: 0.75, price_out_per_m: 3.75}

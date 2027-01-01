@@ -1,0 +1,2308 @@
+{
+"e3aefce24b4c132589fbc8a5187f40308db1a2617946bf6e5fa206fc41420b78": {
+"path": "D:\\dataset\\IntentBench\\videos\\n6-ef_YHeJU_trimmed-out.mp4",
+"duration_s": 58.48,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"f16af99f6db95e1556e8610e207e807a1446a5398a7585731551ccd06fcdc738": {
+"path": "D:\\dataset\\IntentBench\\videos\\EC77tcJZIdU_trimmed-out.mp4",
+"duration_s": 57.29,
+"width": 1280,
+"height": 720,
+"fps": 24.0,
+"has_audio": true
+},
+"3eb2f1fec7fce13561fa3c250d088b777c9abcc12fd4f8a2715c42e927f2e528": {
+"path": "D:\\dataset\\IntentBench\\videos\\KvbeKlGeNRU_trimmed-out.mp4",
+"duration_s": 53.8,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"89f429531d32415f98631f2fb11a54b757d417bbbf58293d605067089565063b": null,
+"7255d7ea8dc4beb53723fba845188a1255a59c2f66eff177a816e5d804473d32": null,
+"3e792829d9dcad8054002e9c3773fb7a211db01d964acf01bb8fa4f858109f30": null,
+"9a4f14456ceb1afb7ba0e0a513c7ef0908b4e2272ac64f09a4b11e9b5ce961e8": {
+"path": "D:\\dataset\\IntentBench\\videos\\T1icdxz0TNs_trimmed-out.mp4",
+"duration_s": 57.36,
+"width": 1280,
+"height": 720,
+"fps": 25.0,
+"has_audio": true
+},
+"0ed1fbc476af2ea7a340d7eb2e7af5a69cb249f7614c21234f27858ac70d5d94": {
+"path": "D:\\dataset\\IntentBench\\videos\\0djStqAuc_E_trimmed-out.mp4",
+"duration_s": 57.49,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"2d764193f39a220b8c89756ed305cab477f68ed7aa633448f5a32e98cd83cf09": {
+"path": "D:\\dataset\\IntentBench\\videos\\_T3uHSwRgdU_trimmed-out.mp4",
+"duration_s": 59.28,
+"width": 1280,
+"height": 720,
+"fps": 25.0,
+"has_audio": true
+},
+"1090897d7a5b684c90b64640e8701e9683c6e545b7612f02ff7bc3aed07a16dc": {
+"path": "D:\\dataset\\IntentBench\\videos\\AciwXaRfh3k_trimmed-out.mp4",
+"duration_s": 48.75,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"c055e0094107aa47ec7ea410bb2b40b7d7c84ec283434464addd497f7768c949": {
+"path": "D:\\dataset\\IntentBench\\videos\\e6zn4UlO0fU_trimmed-out.mp4",
+"duration_s": 58.93,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"0d7b7f544741c717a192240202f26d9154cb8b4eda0b083945221f67a063ed3e": {
+"path": "D:\\dataset\\IntentBench\\videos\\kVh1Jw2D9NY_trimmed-out.mp4",
+"duration_s": 58.43,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"c76f53bfba975b1a486ee676465d484143c4524af00340f58d0526473bec07b3": {
+"path": "D:\\dataset\\IntentBench\\videos\\wu9D9hdwOQ8_trimmed-out.mp4",
+"duration_s": 58.68,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"7c4cbfd5c328e7938e766532679865d622cd20a577704368e92a5d171726ddf7": {
+"path": "D:\\dataset\\IntentBench\\videos\\_0at8kXKWSw_trimmed-out.mp4",
+"duration_s": 59.13,
+"width": 1280,
+"height": 720,
+"fps": 30.0,
+"has_audio": true
+},
+"9dcbef4c403442bf83d6c372b9d4088cb76f75902401790f760359b2fa80465b": null,
+"8cd02aae4824a7449634974a5188cc4b9e2bba09f5edf9f156504ceade7194df": {
+"path": "D:\\dataset\\IntentBench\\videos\\o92pxWhZomM_trimmed-out.mp4",
+"duration_s": 59.46,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"b93fd3f35790683afca1bf6e0041437feba04709343a8c7318d9557b2f4737d4": {
+"path": "D:\\dataset\\IntentBench\\videos\\iBL0FcUTFT8_trimmed-out.mp4",
+"duration_s": 60.0,
+"width": 1280,
+"height": 720,
+"fps": 25.0,
+"has_audio": true
+},
+"40bf4aa4367b7a504d0338e0d04d4af2697cbe5d5cd3440c6d7a6ccc500bbc39": null,
+"7642c8c928d33a41160247e33e4fbee45152c0b50e763cc0f725743db45bcc99": null,
+"53a88f84e84e6b4851ecab1e6db13da5b702cb9597df1d4547b0f40fb3d8c00f": {
+"path": "D:\\dataset\\IntentBench\\videos\\h-H1LddWxo8_trimmed-out.mp4",
+"duration_s": 58.79,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"b41fbaee29299ccefb27ad187a91e6b33c572fb001824221d17901061d3f77e5": null,
+"5063ceef7b5349417bac640f767edc15bc92ae77ac4eb816317ae3fefe9a3b01": {
+"path": "D:\\dataset\\IntentBench\\videos\\mO8TK-QaIf8_trimmed-out.mp4",
+"duration_s": 57.27,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"d4fec53074dc69fc1b92f9d73d498f08e32364ce2301b5a681fda508fbd9fb38": {
+"path": "D:\\dataset\\IntentBench\\videos\\g8cyMIFcC_g_trimmed-out.mp4",
+"duration_s": 53.84,
+"width": 1280,
+"height": 720,
+"fps": 25.0,
+"has_audio": true
+},
+"663c7ea9657557650b338d42ef50ac49bea04c99ce5c7c0ea2cfe8ac4d0a585c": null,
+"7db92b0a5b83eed0ee6f4c061951febd68b74eb48efdab867bea14c9263dcf1b": {
+"path": "D:\\dataset\\IntentBench\\videos\\FWBCTZiijEM_trimmed-out.mp4",
+"duration_s": 55.9,
+"width": 1280,
+"height": 720,
+"fps": 30.0,
+"has_audio": true
+},
+"d75e3bc7bb83cad8a9030a468b5ebcf83d871129faa3c5d3891ab736a91ced24": null,
+"836cb8368c192556eaa1636d79299775fb195f1469761119f3583b9153ad2373": {
+"path": "D:\\dataset\\IntentBench\\videos\\aSZ_eLxuLAs_trimmed-out.mp4",
+"duration_s": 55.16,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"361d3d4eb9585d48ca039449d0b5623ab9d0f4cfd4cff5f37f9caf920ecc83fd": null,
+"dcf06e6f6c4c6729d7e728197a26deb3648d56c3981fca45753704c5bae2779b": {
+"path": "D:\\dataset\\IntentBench\\videos\\HMkOO15nye8_trimmed-out.mp4",
+"duration_s": 59.52,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"efad57b064072cfee46b3100c3532620716b16f0d737157714c44a1b65eee524": null,
+"3dcdc0a1a59287ce37b3ce0125b0ffb2c4578b92dc7a5229fdf0c5408b8dba58": {
+"path": "D:\\dataset\\IntentBench\\videos\\NmWjnYUkT_s_trimmed-out.mp4",
+"duration_s": 58.79,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"bddc36aaaa9a99724f3b07ba3dae91c89c756df7db367bd6c0add10f445719a7": {
+"path": "D:\\dataset\\IntentBench\\videos\\lTk5zkc0i8M_trimmed-out.mp4",
+"duration_s": 57.6,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"9d4645eb4631079b03b556479673384de043688fb18cfd84f1634e9d6620ae7a": {
+"path": "D:\\dataset\\IntentBench\\videos\\MlteErDn4to_trimmed-out.mp4",
+"duration_s": 59.23,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"9eb82b8049fd0857163b56706dd2e71083994c03aea011e9ae0a2778a607dc8e": {
+"path": "D:\\dataset\\IntentBench\\videos\\mpHoYhIFKNI_trimmed-out.mp4",
+"duration_s": 58.99,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"42f0379f56b5766c8d92685f42666e0f8d49513d7be5a278e94ece3e6d55e9bf": {
+"path": "D:\\dataset\\IntentBench\\videos\\U_JrsRlieNQ_trimmed-out.mp4",
+"duration_s": 58.56,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"73e871568e51c0b99658fff3ed59b681ed9f1910e459fcf0cba656cc0076b932": {
+"path": "D:\\dataset\\IntentBench\\videos\\SstGaYWCNoQ_trimmed-out.mp4",
+"duration_s": 59.86,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"41119104981a2c61a767c8676ef5636d0b1f85ccdc771530990660d6fee39095": {
+"path": "D:\\dataset\\IntentBench\\videos\\gjX78p5tvfo_trimmed-out.mp4",
+"duration_s": 58.31,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"25a6cd8f6102fbfdeeaf548a2f66262b68c4635920f2495440f70c0397c0658e": {
+"path": "D:\\dataset\\IntentBench\\videos\\QHGeDg6XX6U_trimmed-out.mp4",
+"duration_s": 60.06,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"54f9a1ceb64cfab027357c232bcf1a1a1e175224443cdae0c0e05ff4fbfe589e": {
+"path": "D:\\dataset\\IntentBench\\videos\\D1FXpqUivtU_trimmed-out.mp4",
+"duration_s": 58.68,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"0f2fb9977b7225ae70cc5fe7351e40fa390cb8f80dc8b0a74de043729dbe529c": {
+"path": "D:\\dataset\\IntentBench\\videos\\zzWaf1z9kgk_trimmed-out.mp4",
+"duration_s": 59.69,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"ed6db06923c402b29c6911c60907a2ee9efa91805f3b25e056ff8674d8961afd": null,
+"91dd7bdb767805df549bee03d07b6f0f4f71b4847616382dfe8b29c8d38157f8": null,
+"638f39df492cc1db28f0c31c1bc381ff9ce712b0ee07e072d88ed9d00aedf91a": {
+"path": "D:\\dataset\\IntentBench\\videos\\e4mvg9r6_cI_trimmed-out.mp4",
+"duration_s": 58.0,
+"width": 1280,
+"height": 720,
+"fps": 30.0,
+"has_audio": true
+},
+"07b47e5bde39070e862a1cabc0b71a24645d6b4268f9df827ca35d6b6ef01e56": {
+"path": "D:\\dataset\\IntentBench\\videos\\DZsBei4nCkU_trimmed-out.mp4",
+"duration_s": 60.02,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"c1dfb00e4977e50b34ed540440b9916329004f84cbcf8e5df0dbc86b11040946": {
+"path": "D:\\dataset\\IntentBench\\videos\\IsgFVkMnqJc_trimmed-out.mp4",
+"duration_s": 57.69,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"b44ca88edc2af83fab1d58f5e97249e17d8653ceb8cd1fba91571f2c20103cfc": {
+"path": "D:\\dataset\\IntentBench\\videos\\E0TBOKN8J2E_trimmed-out.mp4",
+"duration_s": 59.6,
+"width": 1280,
+"height": 720,
+"fps": 30.0,
+"has_audio": true
+},
+"93ed2cb5baf7df2372edb464a8c0dc8cb937eb35e70f9b1e063188ea0a876ea1": {
+"path": "D:\\dataset\\IntentBench\\videos\\iEENyD0JiRE_trimmed-out.mp4",
+"duration_s": 56.37,
+"width": 1280,
+"height": 720,
+"fps": 30.0,
+"has_audio": true
+},
+"5b14e5406e90fb416b6faf4f3fb7945c4f240f9ec49f266b4902a7849cb238a8": {
+"path": "D:\\dataset\\IntentBench\\videos\\w_WAB7TXtXQ_trimmed-out.mp4",
+"duration_s": 58.37,
+"width": 1280,
+"height": 720,
+"fps": 30.0,
+"has_audio": true
+},
+"e1f61dc81e970a23459ce232d1c59e3d1d75f4d7c24a0a061f14c183c2272bed": {
+"path": "D:\\dataset\\IntentBench\\videos\\zzERcgFrTrA_trimmed-out.mp4",
+"duration_s": 59.6,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"9b87d7381fe455bea3d9fb638bf5c190f857bfc0fac8ac2bbd116379cdc6dad4": {
+"path": "D:\\dataset\\IntentBench\\videos\\wA4i3eHKsTQ_trimmed-out.mp4",
+"duration_s": 58.39,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"e3b594725e3f72b2dd2cd963846a6be5c80b1dc5d7846599ea71c9f5456989e8": null,
+"63db99585a52a14cdb8c8359df04a122b58a0051e4140b3ae75726c793c98a4b": {
+"path": "D:\\dataset\\IntentBench\\videos\\PjBxYw4SJVg_trimmed-out.mp4",
+"duration_s": 56.82,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"fe78f129cc5c761e0867d1530784a6d38b24d5bef361faaaebc39ad7a8855e74": {
+"path": "D:\\dataset\\IntentBench\\videos\\sqDIGuzt38w_trimmed-out.mp4",
+"duration_s": 58.89,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"f1061adb310122199df7d821e94cb05c82e8e304f117185598df393f1cf9b60b": {
+"path": "D:\\dataset\\IntentBench\\videos\\gDUFvLWl-Oc_trimmed-out.mp4",
+"duration_s": 54.45,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"4abc11acaa7a39975249705891d00b3fcde6d6a5513e1399bd3a665eaf2d8a86": null,
+"47caf10ca34c11614bf53b03b8d4a0b2804d22d814c6d824021599b9bd3723fd": {
+"path": "D:\\dataset\\IntentBench\\videos\\hnfkZx4jmpA_trimmed-out.mp4",
+"duration_s": 60.06,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"751b496a128dbfea756846c9bd4578f1e9480a6bb41d6cc72854ff8e170be887": null,
+"89cff2722c4d069d291b8091eb41c06e93a96a8dc8a105296fd4951aeabdd80c": {
+"path": "D:\\dataset\\IntentBench\\videos\\4W192A7g5KY_trimmed-out.mp4",
+"duration_s": 60.06,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"25224c786808d3474a65699bbfb23f02dacacebc7a3b93ab4008af44d31b3cff": {
+"path": "D:\\dataset\\IntentBench\\videos\\9jRkACywckE_trimmed-out.mp4",
+"duration_s": 59.42,
+"width": 1280,
+"height": 720,
+"fps": 24.0,
+"has_audio": true
+},
+"79d48bfc7bb7010884114952a4965505230039f5dd3e245234abae20166aad75": {
+"path": "D:\\dataset\\IntentBench\\videos\\EwAb8ZW5Eiw_trimmed-out.mp4",
+"duration_s": 57.0,
+"width": 1280,
+"height": 720,
+"fps": 30.0,
+"has_audio": true
+},
+"a2fa488b2291c914369e0dd8b5a87c5c075a18b10cddadfe912c5e357da2f168": {
+"path": "D:\\dataset\\IntentBench\\videos\\I0izJOlMJiM_trimmed-out.mp4",
+"duration_s": 60.03,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"1d54f3943e3b1701e76fc5eed73dd1464a505ae50eb8d935b6163bd13b7dab2a": null,
+"dfa2132494b0435d42dc887a74dc0873df5b104a34fa5b7956ebfbb3def7ba0f": {
+"path": "D:\\dataset\\IntentBench\\videos\\AHiA9hohKr8_trimmed-out.mp4",
+"duration_s": 56.46,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"9d4260da9c0089601638e690ee41fe406abef5391043f283a56875ee5bb08dbb": {
+"path": "D:\\dataset\\IntentBench\\videos\\D2VcClclMbs_trimmed-out.mp4",
+"duration_s": 59.93,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"5a29dbf43dc0240d7f35ee160774f2d5390f009e43eb2b8fdb7739eeb5328640": {
+"path": "D:\\dataset\\IntentBench\\videos\\PR2fDvbCoAU_trimmed-out.mp4",
+"duration_s": 58.86,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"045f7ac65b20eadd594beec2071da40675bb6ef1217eeecc647c4b9c1f57af5e": {
+"path": "D:\\dataset\\IntentBench\\videos\\CoMz3JOnZFo_trimmed-out.mp4",
+"duration_s": 59.0,
+"width": 1280,
+"height": 720,
+"fps": 25.0,
+"has_audio": true
+},
+"933b7186aa43f4393a00b9722de1baf6489fdb5bc2e41e8477edaec0fe57d253": {
+"path": "D:\\dataset\\IntentBench\\videos\\dONZkRDs4k4_trimmed-out.mp4",
+"duration_s": 59.1,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"c2f5ca96c16ab11c0eba2abcae1cf9622790123bd6464271a57907599de59313": {
+"path": "D:\\dataset\\IntentBench\\videos\\kYnmc_AVfMs_trimmed-out.mp4",
+"duration_s": 59.76,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"1db2df94a5b8b939c78f7c91b95237d53d46cc9dd5abcb457a8515c7ca130ff6": {
+"path": "D:\\dataset\\IntentBench\\videos\\ahcAFnY6iAY_trimmed-out.mp4",
+"duration_s": 59.97,
+"width": 1280,
+"height": 720,
+"fps": 25.0,
+"has_audio": true
+},
+"ef895e1b398081356f0c0830dc7291da8275388b291466262584c45b983e9011": null,
+"06adaf8e6fcba2cbe674788ec107ada9457a816ed26f0d897cfa021f403cae31": {
+"path": "D:\\dataset\\IntentBench\\videos\\bb08nFwfoxA_trimmed-out.mp4",
+"duration_s": 59.4,
+"width": 1280,
+"height": 720,
+"fps": 30.0,
+"has_audio": true
+},
+"5b2f6dfafb2cd055abce969594d8a20ad3277c2c675d674b29cfa2c19b21ce8a": {
+"path": "D:\\dataset\\IntentBench\\videos\\rB6WmWvvyxg_trimmed-out.mp4",
+"duration_s": 57.52,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"8c8ce4bc02fa3fb915a2e315b59053a1b4194f1e5e620db4dd39484c2243869a": {
+"path": "D:\\dataset\\IntentBench\\videos\\aqGNOsZFdBU_trimmed-out.mp4",
+"duration_s": 60.03,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"3b2bd3d35ba5f1f237fad5e4c6a6fd4349f09ed2b4119526a01f43a3d862919d": {
+"path": "D:\\dataset\\IntentBench\\videos\\NFKdaj1Qsek_trimmed-out.mp4",
+"duration_s": 58.16,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"4bf23bc8a152964f481155886d5e9d2ddef0749d3b7200e0dbd88ab07500fdf5": {
+"path": "D:\\dataset\\IntentBench\\videos\\pFUXcA1fp6g_trimmed-out.mp4",
+"duration_s": 57.59,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"bcb2af8ca4067626ddff162821dd911f4d9ce65bd1e07cbeeb9ecf3352c052d2": {
+"path": "D:\\dataset\\IntentBench\\videos\\cQREa5Y-jqk_trimmed-out.mp4",
+"duration_s": 58.39,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"302c9e624680e6d3fe06c6d9e2fddd6b73c5c8a67f319ca93b6d80aa76e8d4a9": {
+"path": "D:\\dataset\\IntentBench\\videos\\Yzq6fNeXf6w_trimmed-out.mp4",
+"duration_s": 60.03,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"c3ee1966976a7fa9967f369800f535b10d4afd197db81fb69ae1956e869d41f1": null,
+"e920e447018362a5b02bcef443fce7b64f95d20bdda7557ffe44438d1ff3bb86": {
+"path": "D:\\dataset\\IntentBench\\videos\\ON45DvDMSk4_trimmed-out.mp4",
+"duration_s": 56.76,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"04d7f5ee81fae38a01a5cebc3c683ffd0555c53aa91b4a57e4d5c38a295417e0": null,
+"cf73dce12f9f465399e6a6ab2ed512180694ea86b970251e227164d1d5e659a1": null,
+"768209ac7b4ddd3dc5fa303c8f9e6a6d8d0d9338b085f46b65c0603b0c788608": {
+"path": "D:\\dataset\\IntentBench\\videos\\ThpV4osXuCk_trimmed-out.mp4",
+"duration_s": 60.0,
+"width": 1280,
+"height": 720,
+"fps": 25.0,
+"has_audio": true
+},
+"7e719e30e4acbbf4af8e3c0df08ae5ba39db8b82e875b7ab46c2688ec0cf3dda": {
+"path": "D:\\dataset\\IntentBench\\videos\\jvpj4qdPRE0_trimmed-out.mp4",
+"duration_s": 52.15,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"649d45935b7bdee97c12b7941cd3852f35cc836761aa0faf897c9053f0d99dcf": null,
+"1e4b0dec35d18d3446f21fdc23ef2ce70185181345a166f02fd60d9bdc3170bd": {
+"path": "D:\\dataset\\IntentBench\\videos\\fce2RtEvPr8_trimmed-out.mp4",
+"duration_s": 58.99,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"ef6eab7e10639852196f446d2ef84666fd8a9f69ea4e9fad46ce1ce3f9673b22": null,
+"2df17d995432fff5e72dc15b633f9336ef4dd2b496087876326f270e89ac8843": {
+"path": "D:\\dataset\\IntentBench\\videos\\kOIWYXDRR7s_trimmed-out.mp4",
+"duration_s": 56.66,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"8104869129c68403885046217c7bd33b56e12c471116a77027bc1b4417d33993": {
+"path": "D:\\dataset\\IntentBench\\videos\\ajFmgmUSYAc_trimmed-out.mp4",
+"duration_s": 55.72,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"aec64140fea44b7247be0c7b9c29a470f27f6432aefea9c9d3dd49160a6a3a7e": {
+"path": "D:\\dataset\\IntentBench\\videos\\C08WmKiwcSs_trimmed-out.mp4",
+"duration_s": 49.71,
+"width": 640,
+"height": 360,
+"fps": 23.98,
+"has_audio": true
+},
+"fe634ee5bd822c60b707cee1b0bef441f8c2fc2043e7462ffbba1ecdc1d1b3c1": null,
+"5ffe14cc439bcd9bf608f508a18026c6a1aaadfe9fb8863ef6586b74ff13b2aa": null,
+"b3b2e6b897b0e34a9f30fa4027a7223e295f20852a26c62145c7ce5add76efde": {
+"path": "D:\\dataset\\IntentBench\\videos\\BUumpYIgVg4_trimmed-out.mp4",
+"duration_s": 59.99,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"4687fa820f4db01a449679c2bfc71fec21883934d2ada610be3a0d61637bfc5f": null,
+"ffd25525985b284ad51d23ee6c84493736b7dfc119cce63269da865944a59e8d": {
+"path": "D:\\dataset\\IntentBench\\videos\\IlLFTI24Qkw_trimmed-out.mp4",
+"duration_s": 57.06,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"0afad526645c016b8d3c549111c6a9bd7cd7ee4c12bda0bfd954e6cf6fef89f0": {
+"path": "D:\\dataset\\IntentBench\\videos\\o6hMDs4rBmw_trimmed-out.mp4",
+"duration_s": 58.69,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"411424b5624ac8a44d371baa97e0a76d0886e35418024211329ebca32ff9ae77": {
+"path": "D:\\dataset\\IntentBench\\videos\\tbwPN9fZb2Q_trimmed-out.mp4",
+"duration_s": 56.13,
+"width": 1280,
+"height": 720,
+"fps": 30.0,
+"has_audio": true
+},
+"f2cc09406ebabf1a928f7f38ce72c155b118d42a34c779623e32b525673fe6f6": {
+"path": "D:\\dataset\\IntentBench\\videos\\JRYjFh_hHBs_trimmed-out.mp4",
+"duration_s": 57.22,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"4f8c648b444438884af5f3b129c0207556b5bc94d8ae1b612d79660902c82d36": {
+"path": "D:\\dataset\\IntentBench\\videos\\vqFmKLl2hq4_trimmed-out.mp4",
+"duration_s": 58.72,
+"width": 1280,
+"height": 720,
+"fps": 25.0,
+"has_audio": true
+},
+"a6826485fff6451a695a734a3e2555ce27955e40f01e6e59c1311c939712cf87": {
+"path": "D:\\dataset\\IntentBench\\videos\\O8iOYngEUBU_trimmed-out.mp4",
+"duration_s": 58.22,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"0a0951a71bde7c56f6d2b6a8efd4fc53ccf21b760744a92b68f670a3c2d3de05": {
+"path": "D:\\dataset\\IntentBench\\videos\\TewPhK6CZ-Q_trimmed-out.mp4",
+"duration_s": 59.36,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"48789e310ce8b4bf8f843cf3f4d3fdc4cc26caf2c900f2dd988ab53b7f56a908": {
+"path": "D:\\dataset\\IntentBench\\videos\\No6mB6V1wL4_trimmed-out.mp4",
+"duration_s": 59.48,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"bcdf202f669213ce72c19651a85600dd9c26a7cad0814acf45069547ad3b2bb9": {
+"path": "D:\\dataset\\IntentBench\\videos\\SADub7W22Zg_trimmed-out.mp4",
+"duration_s": 54.02,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"2edd05127355aedaad6c0621a6ff03f3a3b5f327b683fb43869338289c21b41f": {
+"path": "D:\\dataset\\IntentBench\\videos\\_s42gOg2WSU_trimmed-out.mp4",
+"duration_s": 60.0,
+"width": 1280,
+"height": 720,
+"fps": 25.0,
+"has_audio": true
+},
+"ae22ae53dda75fcedcff699ecc04452cdfee612cb0b3fbbd2526a305548aa2bf": null,
+"bf75133b28f553ba376057185fa857182c5103f86241a8acd7b64940e3a5c933": {
+"path": "D:\\dataset\\IntentBench\\videos\\ZMJw752P7z8_trimmed-out.mp4",
+"duration_s": 60.06,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"901ee2048604048730d856967ceea75ffd5a5bce1356c5bf3b0acef544479337": {
+"path": "D:\\dataset\\IntentBench\\videos\\hBdsfj0YPO8_trimmed-out.mp4",
+"duration_s": 60.02,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"3014f6db30e98fdfafafe4964a940624e2809fbb05247ed4faae6e20b26fa824": {
+"path": "D:\\dataset\\IntentBench\\videos\\jbHKeVsI35M_trimmed-out.mp4",
+"duration_s": 59.47,
+"width": 1280,
+"height": 720,
+"fps": 30.0,
+"has_audio": true
+},
+"7574c83d5566fac7ebfc9abe6b47d627319a1a9a082ec6791e4016a84493912e": {
+"path": "D:\\dataset\\IntentBench\\videos\\ICBNX0i855Q_trimmed-out.mp4",
+"duration_s": 60.04,
+"width": 1280,
+"height": 720,
+"fps": 25.0,
+"has_audio": true
+},
+"df89a8ece500e14bdd18fd94670978906a7559f7fbb387b9419edb2e447b4c08": null,
+"87f2e77c8c993d42b97993b603309bc333eb1161c9219f8e6a72859439a934f3": {
+"path": "D:\\dataset\\IntentBench\\videos\\JW2HHfQiGVs_trimmed-out.mp4",
+"duration_s": 58.96,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"92e67afff67ca820b9cd145c7581c67f5bc0a496c45e54ad953f1ba9be89f530": {
+"path": "D:\\dataset\\IntentBench\\videos\\K-bZQJ3P9N0_trimmed-out.mp4",
+"duration_s": 58.09,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"317cd6e73650eade42385889bd6c43f41149edd7ca2d66c227ae39a0472506fb": {
+"path": "D:\\dataset\\IntentBench\\videos\\8wLCmDtCDAM_trimmed-out.mp4",
+"duration_s": 60.06,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"d15cdad64c833c7923a5d937a30c2cdf60d12607ceb8d2b29e2b5343ebab7950": {
+"path": "D:\\dataset\\IntentBench\\videos\\8Kv4F0D210A_trimmed-out.mp4",
+"duration_s": 59.23,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"c987b129a6a096acc85f4f2b40405626fe94cd9396fd1a6fa205afe0829903b0": {
+"path": "D:\\dataset\\IntentBench\\videos\\h7YTPuEMgaE_trimmed-out.mp4",
+"duration_s": 52.89,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"0ec3c7acbfb4c6b13cb6385c047d320b7a367ccc24332f621d7997985fd0e9b7": {
+"path": "D:\\dataset\\IntentBench\\videos\\Q5YJ7mh8zWc_trimmed-out.mp4",
+"duration_s": 59.46,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"40f3cee0962df2229d8c6dae52ed54c2f15efe2ff419c70fd9d7cc267c030f58": null,
+"0ae2a87f3e1b7c2d065a12ad5be4f8c47541db76cf827cba67e917a5be61f42b": {
+"path": "D:\\dataset\\IntentBench\\videos\\iDgaqD7CWXU_trimmed-out.mp4",
+"duration_s": 60.0,
+"width": 1280,
+"height": 720,
+"fps": 25.0,
+"has_audio": true
+},
+"04fbe1b946b8021b0e72e2eaa7ea4d569579abe8628c97ab99e570fe81a4f899": {
+"path": "D:\\dataset\\IntentBench\\videos\\grTg3dzQDZI_trimmed-out.mp4",
+"duration_s": 59.53,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"c9210bb66ffcd568e00863c42222e287a63088172d88fff76d3e688ff33e2507": {
+"path": "D:\\dataset\\IntentBench\\videos\\ap9vRY_Vdwc_trimmed-out.mp4",
+"duration_s": 59.02,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"418d0248a22608b2ef50dbaf626fd116cf09c77777f84ce207699b540ad95721": {
+"path": "D:\\dataset\\IntentBench\\videos\\ogIbkhMeJFI_trimmed-out.mp4",
+"duration_s": 57.18,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"0d691ffe90bcc6616ad6a34e504f3ead7e5325f5988670563b789a9db27c94c7": {
+"path": "D:\\dataset\\IntentBench\\videos\\nblf7Yw4jys_trimmed-out.mp4",
+"duration_s": 56.72,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"37afa6d3a2b26103b0cdf1d7ba0038fa2c81c0314f422e097e59738cba0677c2": {
+"path": "D:\\dataset\\IntentBench\\videos\\-daGjyKKNio_trimmed-out.mp4",
+"duration_s": 60.02,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"77c06acf533efe0a8a7176195569de208c08b416971803fb2453abf20ea5ad9a": null,
+"7d73185f07d207c2456ffea8c11f5abd374f5e66e953ade2084ea8e8d6a1b576": {
+"path": "D:\\dataset\\IntentBench\\videos\\RZPBl5-cu3c_trimmed-out.mp4",
+"duration_s": 60.02,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"2eeb81607ac5377a91d734b50762d7dd79919de91f8e6f35d397c9c76fbce08e": {
+"path": "D:\\dataset\\IntentBench\\videos\\_Z1tcdf6qkI_trimmed-out.mp4",
+"duration_s": 58.09,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"b57c2e2c6dd7065834631b3cc4cb43aa70f026d4fe51b6dc2f788ed6aebe765e": null,
+"519fac8b18c16d295536a9b4c7e0a6215f3abdf2a36854282b60873ed0c0e31f": null,
+"03c15b603646a339159a8ec417c9db72a4236f41e994c7cd056076c475b4d1dd": {
+"path": "D:\\dataset\\IntentBench\\videos\\0_8zVtd5VLY_trimmed-out.mp4",
+"duration_s": 56.52,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"ec624bc3a1f6ce2f59b3d45aa287f9941d34fe3d3b1bbdfa3bce61952361bbb2": {
+"path": "D:\\dataset\\IntentBench\\videos\\YsBSR_z9BR8_trimmed-out.mp4",
+"duration_s": 59.39,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"ff7db828d3669c2c5042994f16dfe3dc8c93f3735a66b4f21948fa7718b8e7ad": {
+"path": "D:\\dataset\\IntentBench\\videos\\otna1VHHCow_trimmed-out.mp4",
+"duration_s": 59.84,
+"width": 1280,
+"height": 720,
+"fps": 25.0,
+"has_audio": true
+},
+"0dc5714f6b7245de24763fac122447b7f26ca2206018850bc51fa049989889d1": null,
+"87dd48747e6b72dd440f84774faa8e103b58c7a700f6e341abb9ee47333cef7c": {
+"path": "D:\\dataset\\IntentBench\\videos\\YZR6LEk3doM_trimmed-out.mp4",
+"duration_s": 53.69,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"84bf1f0f6f0e6d3c319d692837541f27d9fa5cdbb57517ebc50b81636e5ab1b7": null,
+"8353e50b8ae6e9efed242caad66762ce01fdfed5e83438a37a5388bd56b15c99": {
+"path": "D:\\dataset\\IntentBench\\videos\\G3xzem7HSME_trimmed-out.mp4",
+"duration_s": 58.06,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"ee456b4d8ffc48215ed5835675e6115bacd2004faaaad2f4ca21b070105e4e50": null,
+"906811d8bc734ff37dd643f44439e727fb9ad0c909e46329cf3a1fbdbca0d8c3": null,
+"5eb43fb4cddd506aa87b1142ccdca132f99037446670098e9d42dafc67f571a6": null,
+"73681e4f21a8090d4d1c74ce7a31748bee2da40cde2a3d6411ccd8863d095d1d": null,
+"280ee5b5c49b7a19be3a6e0c1e71656f7d861232654cff877f02cb6f5d080908": {
+"path": "D:\\dataset\\IntentBench\\videos\\GGEXxniRfWQ_trimmed-out.mp4",
+"duration_s": 57.89,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"a3daa34ab6c5b164753c793ebb49bead2dd08023590303511fd2d3ad060b1ba5": {
+"path": "D:\\dataset\\IntentBench\\videos\\caOaW604Tqc_trimmed-out.mp4",
+"duration_s": 59.96,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"7819c2f26c99f693cdd263821414a6037c31afe2dc6d24aadc85abadbe65e394": {
+"path": "D:\\dataset\\IntentBench\\videos\\KBMAUGQpHBU_trimmed-out.mp4",
+"duration_s": 59.43,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"3b87d57a9b03f05dcdf9718a158cb0f3dbc9df78b6d2cebc03d5e337c452e573": null,
+"65c891a3a45db9859df42fba0e4234c189c94a8591662ea12348f34e0848b2c4": null,
+"6066a84303342f854c8e2aca6715ab695eaefb6406269d1203ae3d4c23233eea": {
+"path": "D:\\dataset\\IntentBench\\videos\\TTY4WKXoPac_trimmed-out.mp4",
+"duration_s": 59.69,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"d7750e5927e04000de30ec1ecefdc05a00b6db8101d695eee49db01ba22195e0": null,
+"5e994e6e5b33e1f126e1c0e86c983f254c19d37a18826090800323ad31be4ce6": null,
+"517e8694abf1f339494745162be151d6d2fbc3207aa52af83641ab7f0de7144f": {
+"path": "D:\\dataset\\IntentBench\\videos\\pXvVnvQOMQ0_trimmed-out.mp4",
+"duration_s": 58.83,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"c31dfbdcd7633fb772e2693d8175723ff44c525175885919f6b25ab8ba8945e6": null,
+"df9442834773b6fce51a51aea8d00bc3a5e68841b22a1f7e1f5d31d3200b772b": null,
+"e8d8468be61ba9958e133e13c655a8ce04fa41efbcc6defe44df0da0b73cda2c": {
+"path": "D:\\dataset\\IntentBench\\videos\\ALbnaCezgdM_trimmed-out.mp4",
+"duration_s": 58.86,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"4719f94124d3aaa06b52b3b84484696216abd83770fb48293ed38bc8b510f127": null,
+"cefb7f9c94d07e56702666412f0218e144bed87b15e293e626e1e6147e099766": {
+"path": "D:\\dataset\\IntentBench\\videos\\2XFVnzr4Vho_trimmed-out.mp4",
+"duration_s": 60.0,
+"width": 1280,
+"height": 720,
+"fps": 30.0,
+"has_audio": true
+},
+"bb6f37738095ffcb6aaeaf2d5d28aee3293fa1be6f05525628a68e98108a1754": {
+"path": "D:\\dataset\\IntentBench\\videos\\72ltfGTYqpQ_trimmed-out.mp4",
+"duration_s": 58.06,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"3b2d9cc58ca999642afec64610f61acfd5fa2fbb19252a1bfdef8744b4506833": {
+"path": "D:\\dataset\\IntentBench\\videos\\b0yONlMjxjs_trimmed-out.mp4",
+"duration_s": 58.83,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"7effa05326509499c0316c099a40564b5d7427270b38005d5f0134300fb244f3": null,
+"413b82ebfc47bdac4018a77a53697464d3c13273f8f719215fc8a91994d40d64": {
+"path": "D:\\dataset\\IntentBench\\videos\\4iw1jTY-X3A_trimmed-out.mp4",
+"duration_s": 57.52,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"5cde0cbfcf20b07b254190b81fc3ef39a60682e26641978b98b7ea2acb1bc89a": {
+"path": "D:\\dataset\\IntentBench\\videos\\0SuGC2ifkIA_trimmed-out.mp4",
+"duration_s": 59.44,
+"width": 1280,
+"height": 720,
+"fps": 25.0,
+"has_audio": true
+},
+"b569f069ad7a15d96976c7866f2d67befdbb80523779928a0ecf4a1ac90ab9be": {
+"path": "D:\\dataset\\IntentBench\\videos\\43fC9xuQRCY_trimmed-out.mp4",
+"duration_s": 58.1,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"317fe08a5033a3e36c053db2bcdfc01a44df9120965024407c8d3b17aacecf41": {
+"path": "D:\\dataset\\IntentBench\\videos\\7GRTyxc4uMU_trimmed-out.mp4",
+"duration_s": 34.7,
+"width": 1280,
+"height": 720,
+"fps": 23.0,
+"has_audio": true
+},
+"76f36e4405953969f34c16c3df58fd10ba4d2114c8d70388fc6396f8dadbff87": null,
+"82cf581b6c6bc158ed586ae667b7d292987469bbeffbdc127c0451bc1644381f": null,
+"b6dd59bd04a89c42aa4cd368ec96c974d78de77b0cae8a78eb959eb59a42e9be": {
+"path": "D:\\dataset\\IntentBench\\videos\\VsSGubvfPiA_trimmed-out.mp4",
+"duration_s": 59.73,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"de267297017747b506d90f8518ce882ac9f2a4abd8b89e48f652ab4ed8d44f81": {
+"path": "D:\\dataset\\IntentBench\\videos\\lKPRa_4hnlE_trimmed-out.mp4",
+"duration_s": 59.0,
+"width": 1280,
+"height": 720,
+"fps": 25.0,
+"has_audio": true
+},
+"4127d9237ee6e851dd00f75f3395480136a3923a41e507bf303d40b05b3c4366": {
+"path": "D:\\dataset\\IntentBench\\videos\\TyFWoohX0bo_trimmed-out.mp4",
+"duration_s": 57.8,
+"width": 1280,
+"height": 720,
+"fps": 25.0,
+"has_audio": true
+},
+"cdb5783b8bc16c56fc40909abed9e67a1ef5a3a54719f2b6890aa310d6f6d4a4": {
+"path": "D:\\dataset\\IntentBench\\videos\\R-xtt7w9Do4_trimmed-out.mp4",
+"duration_s": 60.02,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"e54aa39f0f7266d938c3158bf6e2d271bcf641e40f8bb3ae2a5f3f6681998907": {
+"path": "D:\\dataset\\IntentBench\\videos\\HwIRCeUCyxw_trimmed-out.mp4",
+"duration_s": 59.59,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"489bfbcf61c87f18a89691547e115f6c92c6e4584c64f7919601b4e179cf2b83": null,
+"a18edb7b3d5af5be8fef8c37517e2c811644a34ce3cf65e13a51536fe2e99bdf": {
+"path": "D:\\dataset\\IntentBench\\videos\\2hLcCnZzRtY_trimmed-out.mp4",
+"duration_s": 58.56,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"bdab919e3532b25fd413340e4056517ceab3e123f8eefbac7a51660491a7fcd0": {
+"path": "D:\\dataset\\IntentBench\\videos\\C2PneBztZ3g_trimmed-out.mp4",
+"duration_s": 59.99,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"eb495574e4c9f80b7ff228a2551066e1f3742eae923e226c68497769169dcc1e": {
+"path": "D:\\dataset\\IntentBench\\videos\\4VA4kqMnEqA_trimmed-out.mp4",
+"duration_s": 58.36,
+"width": 1280,
+"height": 720,
+"fps": 25.0,
+"has_audio": true
+},
+"5ab6c91b69c259f43fb715fb61d171aa132628382d88eef29a09eb7c3c9fba31": {
+"path": "D:\\dataset\\IntentBench\\videos\\VPoNcAeOycw_trimmed-out.mp4",
+"duration_s": 53.55,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"682cb9fe9d0eeedaf9c23157da6b16e8144a14ce5304ad35c76890adb4bd126c": null,
+"7425760a8581608a5acef28871f48bc3591d56499ce6da2ff01f44408cb7a88f": null,
+"b5315e392a90d0c684fe82002477d2c703a9b2c351e7b5738bbd221cb3076a6e": null,
+"ad2f59a34acc435a09c8b9d7b00a48c1bb38bed2128842067de03eb7a34b4d9c": {
+"path": "D:\\dataset\\IntentBench\\videos\\X0jMZoxUL2A_trimmed-out.mp4",
+"duration_s": 58.18,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"895cc39e8edd547fcbbb882c959b746b996ac2ad1750659b8e4c8c9419094873": {
+"path": "D:\\dataset\\IntentBench\\videos\\G4heS2754l4_trimmed-out.mp4",
+"duration_s": 60.06,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"b9a56f51483597854f8bc7229dfa6fc5128a97c93c656ef35b39ab50c2901bcc": {
+"path": "D:\\dataset\\IntentBench\\videos\\zT-1nFMmt9Q_trimmed-out.mp4",
+"duration_s": 58.44,
+"width": 1280,
+"height": 720,
+"fps": 23.97,
+"has_audio": true
+},
+"b47cb992fcd0b88cb5f916fc484dd5ebd66b9b90d32fb1ff6575d5b9650856a4": {
+"path": "D:\\dataset\\IntentBench\\videos\\-hnBHBN8p5A_trimmed-out.mp4",
+"duration_s": 52.64,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"cdf630554643070d4fd125dae6e83248a4291fce84c6ed53396343d032abf805": {
+"path": "D:\\dataset\\IntentBench\\videos\\EGK2P1cOJJc_trimmed-out.mp4",
+"duration_s": 58.76,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"fc0bf50ae1fa7478543f006a1c1eec2e3deb59c60d0d66612869c764367e16db": {
+"path": "D:\\dataset\\IntentBench\\videos\\urYGhhMOToU_trimmed-out.mp4",
+"duration_s": 58.63,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"ffee51ae3a149ec656edaa6c1b774b90065cfcab33b680c7c195d8350966b8b0": null,
+"316c8586f021ddc66c83cc045c75c2b552df18562a80de656abd6e4255e00713": {
+"path": "D:\\dataset\\IntentBench\\videos\\6W77wcXg2no_trimmed-out.mp4",
+"duration_s": 58.56,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"182a8a58423b356409b346af2a618729676b6c0895768698d07b134fb5f0a8fd": {
+"path": "D:\\dataset\\IntentBench\\videos\\hL2u93brqiA_trimmed-out.mp4",
+"duration_s": 60.02,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"a5d2b2a135290a6887840205b4ffaf2d60da830a861c15cd20d0e8a48a66c2ad": null,
+"922305e4683f0e8c6580a48498e457231042eabd159a421c7e2db7f28ff82dd3": {
+"path": "D:\\dataset\\IntentBench\\videos\\90P3VEbzUK0_trimmed-out.mp4",
+"duration_s": 59.12,
+"width": 1280,
+"height": 720,
+"fps": 25.0,
+"has_audio": true
+},
+"8615e697438e8cf57f962ae80a6426e9c0ba69233dbd3655ecb2c5cb5aa42457": {
+"path": "D:\\dataset\\IntentBench\\videos\\6tAfdCTnToY_trimmed-out.mp4",
+"duration_s": 57.6,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"4d2bbb3711213486bb34f5563c9cc9fec12c2c02ffcd25fa6c8f8bee788e1d8b": {
+"path": "D:\\dataset\\IntentBench\\videos\\x6YzIqb6Cas_trimmed-out.mp4",
+"duration_s": 55.66,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"aa060988afef3eb35f6b4f1c3e229a46ded8ea839a59190e46c16028c3fbbbe4": {
+"path": "D:\\dataset\\IntentBench\\videos\\BH8FUBW4IIE_trimmed-out.mp4",
+"duration_s": 60.0,
+"width": 1280,
+"height": 720,
+"fps": 25.0,
+"has_audio": true
+},
+"02d47eee5b883a9233d7be78bb95cf7bf81dd1c2f630b5ae6f571a35dafe8931": {
+"path": "D:\\dataset\\IntentBench\\videos\\GK4_G33fXFU_trimmed-out.mp4",
+"duration_s": 60.02,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"ca634e60944e6bcf0f7c803d3e0bc324a521cb5c2f4894290d4694a26797f2b8": null,
+"25f99e99b4cb431a7d3d97ec6df75b6c6ec8c0ee5c0a5d8cee8f03cd80e3ea3d": {
+"path": "D:\\dataset\\IntentBench\\videos\\UUukBV82P9A_trimmed-out.mp4",
+"duration_s": 58.93,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"e42b7a8b528a397dde3e8aea016a53b9cef8f318f4cf81e3343f2418d8eb26e2": {
+"path": "D:\\dataset\\IntentBench\\videos\\yDDRstyk9Dg_trimmed-out.mp4",
+"duration_s": 53.04,
+"width": 1280,
+"height": 720,
+"fps": 25.0,
+"has_audio": true
+},
+"d7f9d7cf876b7c25d23e8537a6d03370488bca19288b1be0b60d210f7cc26d14": null,
+"8012d5cb414b20b1adc39b979ebf96db165d1522ec6c508d85aa7d838de401fe": null,
+"f86df1563255c5a55d3f70c0cb0413d5c70c906a5a3756c3ea421b4f9ab7aec9": null,
+"f7ae8a5d5f621393348bce88a3349d84da78344bcfdbba472c9759d08e0b8e29": {
+"path": "D:\\dataset\\IntentBench\\videos\\1YOzwKKbuPo_trimmed-out.mp4",
+"duration_s": 60.06,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"66884ca1e8cb9f2d2f5355827b4e262fb6d1377ed6ec01318b8cabc5ef95ea36": {
+"path": "D:\\dataset\\IntentBench\\videos\\B5ltukfhtw8_trimmed-out.mp4",
+"duration_s": 57.32,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"6c088c15855f57db8c6ef7d84dbe792f7ed2818def321033c5a54987c860608a": null,
+"6a7100e7721bcb948cd3d2e0d2e1c5d93aea6460088d1c2443ec655ad2449cbf": null,
+"666806f5438b8eacae38009eab7f0e263256f192c2edee2f40c5425bdca57c29": {
+"path": "D:\\dataset\\IntentBench\\videos\\yq1cX1lAyQg_trimmed-out.mp4",
+"duration_s": 59.06,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"a14ba8b736e005b2c11b06999dd47f39a8095c3a0deec32e0b95112407ee4b47": {
+"path": "D:\\dataset\\IntentBench\\videos\\IXbAYg5pp9M_trimmed-out.mp4",
+"duration_s": 49.85,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"6d435b4d8d4c7c2212a654d1cffe72d64aadfc211068dfdc303e376f68874dc9": {
+"path": "D:\\dataset\\IntentBench\\videos\\fV1o_g6uzuI_trimmed-out.mp4",
+"duration_s": 57.19,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"c66919b860c377d8a2f506f655baae75de32c3ebc1a212ec00ce943037ed942c": {
+"path": "D:\\dataset\\IntentBench\\videos\\ZyIQkgixS_o_trimmed-out.mp4",
+"duration_s": 58.18,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"4fdf591a8dc5dee31596a799bc8267063569b83dbb95f55c9485c0f30cf0cec0": {
+"path": "D:\\dataset\\IntentBench\\videos\\fmuEMg2fh_8_trimmed-out.mp4",
+"duration_s": 59.26,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"a32b5dfe2f77c0f98d0dcc84972cafc4cb026073141a72c48a36e6b4a4586df3": null,
+"ac3cfb2dbfb91e7e894dcb8ad9fa4ef289d92fd228f3a4b084c81b1cc0f895d7": null,
+"6d3ba18f9b0fa8e46b84f46b0d5681578329ddc50e13359b6a67f3dba2980a69": {
+"path": "D:\\dataset\\IntentBench\\videos\\TA3Xy53hMMY_trimmed-out.mp4",
+"duration_s": 60.0,
+"width": 640,
+"height": 360,
+"fps": 30.0,
+"has_audio": true
+},
+"cdabab2d287c202a75823b3fc25cfcefe253065f0004e2cfd45ace4f6c318516": null,
+"f5b591f26bd4eaee83920c022c5f933a31b5057e15afb0263f23acf63d8182bb": {
+"path": "D:\\dataset\\IntentBench\\videos\\VNM7Z7hir_I_trimmed-out.mp4",
+"duration_s": 60.0,
+"width": 1280,
+"height": 720,
+"fps": 30.0,
+"has_audio": true
+},
+"5e4f97ba6d32d7eb7ba2e0dd57f0eafe3918dd7535bdd6d6beaf23f584282513": {
+"path": "D:\\dataset\\IntentBench\\videos\\OMkfujDPpwc_trimmed-out.mp4",
+"duration_s": 59.98,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"9ee5497ddb9855c7bad720f5475169ccafb30a9d43ca47b7e017871b7cd8604a": {
+"path": "D:\\dataset\\IntentBench\\videos\\LoMhBo8ATBM_trimmed-out.mp4",
+"duration_s": 58.36,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"76b316d14ad0b0fe094b975c5da074a5a9790ae06e539ef58de7e48b4a74c80e": {
+"path": "D:\\dataset\\IntentBench\\videos\\uANIooMR9a0_trimmed-out.mp4",
+"duration_s": 59.29,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"bd4cd176eab099098385f6aff16826c2a0e3dab75a5030653272a76757c332d7": {
+"path": "D:\\dataset\\IntentBench\\videos\\gAPPzmRb4r0_trimmed-out.mp4",
+"duration_s": 59.13,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"ea6520b53bb591f2845eaa4cd858bd863738b78ebc68d1f52b34ffbf7eaf3735": {
+"path": "D:\\dataset\\IntentBench\\videos\\Jp_KHLvQcuw_trimmed-out.mp4",
+"duration_s": 58.26,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"736f09287a87ab7cc45dc7c043f7f9aab899c6d7b102fcf68c5c9878d57e76e2": null,
+"d773380a60a9a567784ccc94295b3c700698030c833bdb3fc17f4049dc313fcf": null,
+"74943c54fb9e9fbcda9f39d5e99e96ee9d5a06907950e7a6f28674073ec95bef": {
+"path": "D:\\dataset\\IntentBench\\videos\\17PtS1Qx8kU_trimmed-out.mp4",
+"duration_s": 58.99,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"99b380082a39aec6d3c2c0027a6822e041e78266b4c8eac63c6d93f376a2fc3b": null,
+"7bb8f88dca6b6c3b50f104585e1128d8538366a4d3b11bd20daa36d24e4cc76c": null,
+"07029326e44490cb8547e5cdefde2e4b38544272a304174d2d2bf128e43935e8": null,
+"e87ae08a3ec97776dc246f320a52709187486386553826fdd65fa8ebe5d0e132": {
+"path": "D:\\dataset\\IntentBench\\videos\\S63inYNCsCM_trimmed-out.mp4",
+"duration_s": 58.89,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"af3424e96f9329e194054df73be4242bbd5f102c914b846430d9988aa0e77951": {
+"path": "D:\\dataset\\IntentBench\\videos\\hezHSFSwa08_trimmed-out.mp4",
+"duration_s": 59.43,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"7d7db7274c5aefbda215ec45e1b302649000560385592cb39e3bd8c167ffc1cb": {
+"path": "D:\\dataset\\IntentBench\\videos\\eKQKEi2-0Ws_trimmed-out.mp4",
+"duration_s": 59.59,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"bc8ad0aef2af639422e5deabe078250468e404b205692a206d65a4499824a8a8": null,
+"5c5c9855c6bf509f53461c05a9fb66f1a291fadeab35f4d927686ef8a3008f34": {
+"path": "D:\\dataset\\IntentBench\\videos\\fZuk-TaECZo_trimmed-out.mp4",
+"duration_s": 59.68,
+"width": 1280,
+"height": 720,
+"fps": 25.0,
+"has_audio": true
+},
+"2dfa768bedc7ed09e112c5b6917a08d8e015ed583ccffac2d9e321978dbd703a": {
+"path": "D:\\dataset\\IntentBench\\videos\\zYeBxnAm2wI_trimmed-out.mp4",
+"duration_s": 57.09,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"1e619943d8531e4e2e11ab28a4a3c1476fae953faa7cb22f435e53e273efe2ee": {
+"path": "D:\\dataset\\IntentBench\\videos\\2ZkzLAQszHA_trimmed-out.mp4",
+"duration_s": 59.43,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"d0ccec9b84e6b635213f4f74d74fa3caf9823d3c248275a8dc7ed6508959b316": {
+"path": "D:\\dataset\\IntentBench\\videos\\C0g5RjQ7cRE_trimmed-out.mp4",
+"duration_s": 59.43,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"61eea49f712b49698c70db97972f0499791801e4c7c62aa3ca0a0b1e0f593abf": null,
+"460e592f6c608a42bfee233c3170e1f78a8016f28c5b468d5a236b09a4a0fd54": {
+"path": "D:\\dataset\\IntentBench\\videos\\YVHJpAROBvQ_trimmed-out.mp4",
+"duration_s": 56.13,
+"width": 1280,
+"height": 720,
+"fps": 30.0,
+"has_audio": true
+},
+"208409af4f289c63a6aaa8c2f60c2a02118a07dcd092f02c61be96ad7525ac82": null,
+"e7354acb6bf719177d755d34043914ab341d458c0f3385a8ac5c526a021a1276": {
+"path": "D:\\dataset\\IntentBench\\videos\\jYSuKn09_e4_trimmed-out.mp4",
+"duration_s": 56.9,
+"width": 1280,
+"height": 720,
+"fps": 30.0,
+"has_audio": true
+},
+"4104ec08ab05891ea7cff5b75f8860bedc4c7ba1cc6bd3270bb85deb5c295670": {
+"path": "D:\\dataset\\IntentBench\\videos\\UwPd_D3y3Pk_trimmed-out.mp4",
+"duration_s": 58.29,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"4e958b6dc01ff60d2ad4b6d40b84c91149d11b2a794b1f5fbf8f194ae4fc2ca4": {
+"path": "D:\\dataset\\IntentBench\\videos\\o7Ax6SRTGks_trimmed-out.mp4",
+"duration_s": 60.02,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"7b55d72f818c52671b5cdeb64016d0f5dd418b5b361f6cf55b06a5f5cbef4849": null,
+"94ff5f20f81e9d660837bfd616ae9d1a8274e90512bea86b8a03ea0a3de7f234": {
+"path": "D:\\dataset\\IntentBench\\videos\\d89i7OY2yTw_trimmed-out.mp4",
+"duration_s": 58.52,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"39d7694cc05ff78afc54b69d93cbb8ecd2d70428b48a61e8137e8d16add8b084": null,
+"f70073e5f8d921b2a3aaf18fc1aff94798ea17b552c9b73f9422d98f2e29a8e4": null,
+"14518a5b4f9d790af4a9fe6be951dff8930e758e350c3583d2c69111016f5548": null,
+"92308ebb1114d005897a229d7307d9c31849ed947c8c2e998dd8d95db16d8f73": null,
+"0b30a14e9ed55973101939ea890577ba73cd194b6682586a8cd52b9c9a4e4e48": null,
+"f48b93a9a912a292d9cb559146bee0af9e7ad3d4ea07a4c0c7eef1208bcbd645": {
+"path": "D:\\dataset\\IntentBench\\videos\\3nUKwvFsjA4_trimmed-out.mp4",
+"duration_s": 60.06,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"74e21804d951ea57722b414e47b84f133866de6ef41e275a67273b0704953d28": {
+"path": "D:\\dataset\\IntentBench\\videos\\qr69jLeQdRA_trimmed-out.mp4",
+"duration_s": 59.79,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"9a8b0294149c01ff69ee42e8ff8ec9b00dd40e5b07007fda07c9e734c3e9367a": {
+"path": "D:\\dataset\\IntentBench\\videos\\COYJC6dvB8I_trimmed-out.mp4",
+"duration_s": 58.49,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"1c5481fb4235457842ec4fdcd6d0dc5264835a80c838e10e9832e418d511b37d": null,
+"339ce5d1fc88109f0624362841aef3e8d758ac760e5a25f3e8cb787fc54dd498": {
+"path": "D:\\dataset\\IntentBench\\videos\\k-kyKv_kKGU_trimmed-out.mp4",
+"duration_s": 58.93,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"df82357240b1c78a04e30f92a2b51f8d324eddcf64e9991279cc9f8d6c74ba1e": {
+"path": "D:\\dataset\\IntentBench\\videos\\66ojfophGys_trimmed-out.mp4",
+"duration_s": 59.56,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"7803e205ea8a4c208eb12471e8ae97706e3028dd41b40f443ccfe32a338f28cc": null,
+"4622c9285a97fe5e1ae32d5d7c5d0ed16bf2eee2be6465486d98bab08d44776d": {
+"path": "D:\\dataset\\IntentBench\\videos\\y1Y02_oZP8U_trimmed-out.mp4",
+"duration_s": 60.0,
+"width": 1280,
+"height": 720,
+"fps": 30.0,
+"has_audio": true
+},
+"2b2ecf069d7bcf649224a94a07064e421d8cddf44d930417fddacd906cb90f64": null,
+"30cb235a13f0e062b66f633a0f1c0efca31fdb38677862a6e4e283d0e2000ac6": {
+"path": "D:\\dataset\\IntentBench\\videos\\B6PpxrnttDg_trimmed-out.mp4",
+"duration_s": 57.62,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"8875f22d64ddfacba7d24623b56f6d61f720192536b8d85f0c32a97ed1a08259": {
+"path": "D:\\dataset\\IntentBench\\videos\\f3Ch2aIlXWo_trimmed-out.mp4",
+"duration_s": 60.06,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"6d14dfb04fa7c8897225f78cf7507f9e9d2eff42e22e4a7dfc01d4afbd32ec6b": {
+"path": "D:\\dataset\\IntentBench\\videos\\nEpJaJyeRy8_trimmed-out.mp4",
+"duration_s": 58.06,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"17949eac9ec4ffc0aa9b644e6475bbd6acc652b9cff9e66a809cad12abd92089": {
+"path": "D:\\dataset\\IntentBench\\videos\\0a2lv4IwZFY_trimmed-out.mp4",
+"duration_s": 60.06,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"dd6fa6f2edbf05209304a908b2ba33152085fb7057b705fa6d3145606fc29289": {
+"path": "D:\\dataset\\IntentBench\\videos\\sqIR2N5izHo_trimmed-out.mp4",
+"duration_s": 60.03,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"93010b83bdcfd839b846eb64fcbe4875bfb616a6942457cbb20bd94a3d08d7d7": {
+"path": "D:\\dataset\\IntentBench\\videos\\1Za8BtLgKv8_trimmed-out.mp4",
+"duration_s": 60.0,
+"width": 1280,
+"height": 720,
+"fps": 30.0,
+"has_audio": true
+},
+"a0c6b115dd57e924d32ef6ba7b2cc6e76ef6c1578d45d8594b4530fba3e0228c": {
+"path": "D:\\dataset\\IntentBench\\videos\\TpH0DD3MCUQ_trimmed-out.mp4",
+"duration_s": 58.37,
+"width": 1280,
+"height": 720,
+"fps": 30.0,
+"has_audio": true
+},
+"92a024a49aff71c4e5a353d19dad7042a4c31c2565e2ef8efdcee5fb17218be9": null,
+"418f3c1ab082a88d41fd86f7b91f313e5f5466b6e895886affc81cbf8e5655ff": {
+"path": "D:\\dataset\\IntentBench\\videos\\Me-A3eOhgXs_trimmed-out.mp4",
+"duration_s": 55.76,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"aa0b463564d28e401af95af0490b3d5adfabb7bdbea486cbc58e9fa90edbc65b": null,
+"0d3900fe6701d50dbfb0d23c18cb3633ccf7b23ee8f57d62e760d76ae004a3d2": {
+"path": "D:\\dataset\\IntentBench\\videos\\t7qDtNdJAlk_trimmed-out.mp4",
+"duration_s": 53.44,
+"width": 1280,
+"height": 720,
+"fps": 25.0,
+"has_audio": true
+},
+"8dc2b5f8967c7cb69139ecd58efc203b433152e0905da987868f12480e11103e": null,
+"7947d346edcd08439a44fae090b1b444a5e4b9b3e29edb2fb06b8550a79c0f60": {
+"path": "D:\\dataset\\IntentBench\\videos\\ZP8ACbJ677I_trimmed-out.mp4",
+"duration_s": 59.57,
+"width": 1280,
+"height": 720,
+"fps": 30.0,
+"has_audio": true
+},
+"badc289ce3eccbe4e723c03c883b0a2f26c024d276e3c0b1ade4abd53c2f158d": null,
+"ba33bc7ad31d3f6af55584b46fe549b117420a8aa52086555772b13ec5935b35": {
+"path": "D:\\dataset\\IntentBench\\videos\\97AUfvzQ_1E_trimmed-out.mp4",
+"duration_s": 59.16,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"f093dc3c14adcf324e8a9ce3b72bf5ad9a1e682fe8966040ea966cf39458e6c3": {
+"path": "D:\\dataset\\IntentBench\\videos\\_tBXwqueWcg_trimmed-out.mp4",
+"duration_s": 55.97,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"6c2d347ebee44268cfdd5894c38d48145aeb302db6820335c9d7320f24a48b9d": {
+"path": "D:\\dataset\\IntentBench\\videos\\ooUw7Hq8YLg_trimmed-out.mp4",
+"duration_s": 60.03,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"b6b503fc51d5b4f18a7d1131446fd505e64de5fe7676399fc44d9289b759f3bb": {
+"path": "D:\\dataset\\IntentBench\\videos\\3eaASCCJB4U_trimmed-out.mp4",
+"duration_s": 57.06,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"b89eda26c706ee60e9a94c80a29649e29f362f6b37f2d5f821191c77f70c9566": null,
+"4ca9830befe74919120a66eb22f58b557515928a99a1ab71ecb7c2cfb1a43239": {
+"path": "D:\\dataset\\IntentBench\\videos\\2c_nei61mQQ_trimmed-out.mp4",
+"duration_s": 59.66,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"83433b3454354956c6f03caf6ecf61284fa45e87fcba5468cdfde2b1dd6d0f1f": null,
+"1ef45cfc8eaa82f292ac8a32b854410befa4a0541ab5191a926b1e4934ad5894": {
+"path": "D:\\dataset\\IntentBench\\videos\\-bSM6iswghE_trimmed-out.mp4",
+"duration_s": 59.06,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"35d38d53b6df8ce8144a0622017e45884afe873d3f538059e6eca6aeae86fc04": null,
+"d3051d0e96e008f3d3a3d80420a673ff160be086ce5999295853efbdbf7bd7c7": {
+"path": "D:\\dataset\\IntentBench\\videos\\gImYPbTTZko_trimmed-out.mp4",
+"duration_s": 59.53,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"a71d2291f179d3ed5520d92eec92d0d7df2029e834ded31433cb1758849d28f7": {
+"path": "D:\\dataset\\IntentBench\\videos\\ocg0MbBfCS0_trimmed-out.mp4",
+"duration_s": 56.76,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"68467e0f55329a05619caa83312ecac9cf8fa6059b7221a37da95891478d5e7c": {
+"path": "D:\\dataset\\IntentBench\\videos\\nZiIVvEJ8m0_trimmed-out.mp4",
+"duration_s": 59.96,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"a0d879e98998b94ab4e38b62984e6fe8db567c5f0186790362ad28d2f76d530f": null,
+"e2376e9c0d328c9d835145be99ae4f73f55e821aeb761cb3c1ff351e863a6feb": {
+"path": "D:\\dataset\\IntentBench\\videos\\ZuYTtKZUkJc_trimmed-out.mp4",
+"duration_s": 60.06,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"7403475b48c1b970d44d50e7fbd3c8a9a994ac6e9eb4696309a253ae5109b706": {
+"path": "D:\\dataset\\IntentBench\\videos\\shL1gWm9qdg_trimmed-out.mp4",
+"duration_s": 58.56,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"b14fd3acf0947faace46890b54f4e4a28204a091b37afa9a3813343c1c22638b": {
+"path": "D:\\dataset\\IntentBench\\videos\\rq-7zoXQ69Y_trimmed-out.mp4",
+"duration_s": 58.07,
+"width": 1280,
+"height": 720,
+"fps": 30.0,
+"has_audio": true
+},
+"034eeb0af0ded8bcfd931ce3ddb5221309776e4a2a066b5be13a7b81390a2df7": {
+"path": "D:\\dataset\\IntentBench\\videos\\NcHQjL_WlxQ_trimmed-out.mp4",
+"duration_s": 57.99,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"b0578682c890ed07952ba66ff141ea1f4a3d31177dcf9e32d6a993bdcb57fc2f": {
+"path": "D:\\dataset\\IntentBench\\videos\\Tfw2mq2wJls_trimmed-out.mp4",
+"duration_s": 58.29,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"f9af3c43d44eb73c1ba776c395b574e1afd5d5d35c12f290b66977ffeeaae7b5": null,
+"38d2314721f8398b0711426b1c49e280e6b03817e7bad1d5bb8fcdb31436de4e": {
+"path": "D:\\dataset\\IntentBench\\videos\\-QQ0Lv4_--4_trimmed-out.mp4",
+"duration_s": 59.73,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"b1a138d39c9fac3c62739531d7013a4b005e115bb583ebfc31903d84e3c6e938": null,
+"95c000d2234b18f0d60a2b6343ac9523bd7ceb78328c89521884d90ddc4088c8": {
+"path": "D:\\dataset\\IntentBench\\videos\\b-FX9NOVQOM_trimmed-out.mp4",
+"duration_s": 57.02,
+"width": 1280,
+"height": 720,
+"fps": 23.97,
+"has_audio": true
+},
+"ea8dad56e381ee7897af10425ba5cc2ebed36ba823e6fca683c247368f02a197": {
+"path": "D:\\dataset\\IntentBench\\videos\\P5ZOwNK6n9U_trimmed-out.mp4",
+"duration_s": 59.26,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"b135d39c0080ca4474d78b19e4799cd82041fa5fc0cbcb9afd5a6692c0eedad9": {
+"path": "D:\\dataset\\IntentBench\\videos\\vaHpVjqCnNE_trimmed-out.mp4",
+"duration_s": 47.03,
+"width": 1280,
+"height": 720,
+"fps": 30.0,
+"has_audio": true
+},
+"0231b7fc773aa8fa2b6d0fce640c17080d6d58d41d2a62ca1fe37e66ab0052ba": null,
+"b058e0143f265511371d7f53e120d40184a866fbb7302e653110f2a61381c5b8": {
+"path": "D:\\dataset\\IntentBench\\videos\\tXG-qPZJj-8_trimmed-out.mp4",
+"duration_s": 57.66,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"21d0c08ee730eeed2a6c5898c56494ceadcf458c0fae16147045d8a50bd08ca5": null,
+"f591c922010172417dd0554a345197fcc42de5e3479ea4b6b4d290e8ae6ff0e8": {
+"path": "D:\\dataset\\IntentBench\\videos\\fz0q7YKjp48_trimmed-out.mp4",
+"duration_s": 58.06,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"2d195ab462c9163d35941db6d2df906f8935bb974dc193d2e9ac1316e684e9af": {
+"path": "D:\\dataset\\IntentBench\\videos\\pK1WAx4jJzE_trimmed-out.mp4",
+"duration_s": 60.06,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"2835221a5a5977f0e93b75fa2c03e8b1f6f4a80eba77087b92168ee26f0ff9e8": {
+"path": "D:\\dataset\\IntentBench\\videos\\xNxw4rbwh68_trimmed-out.mp4",
+"duration_s": 58.53,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"39c5383b94d731aab69a620bfbc10fc846bd01ec68c767ab0b22706fb8750be7": {
+"path": "D:\\dataset\\IntentBench\\videos\\rZLwPui5TQk_trimmed-out.mp4",
+"duration_s": 59.16,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"13b36cc9233847de119181c900e062456109c685c02aa565dde56361b41bf036": {
+"path": "D:\\dataset\\IntentBench\\videos\\gKuBUQVcDJM_trimmed-out.mp4",
+"duration_s": 59.79,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"58e31bf8fa8940659e75446ac488896c4bd0e58712cf0fa8671a301f683babce": {
+"path": "D:\\dataset\\IntentBench\\videos\\Ham3IQQzoU8_trimmed-out.mp4",
+"duration_s": 60.06,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"46071d617ba0c9ecc3b5f59f370d93e5b7ab601a9d3cedcd97aa7dfb026ae7cc": {
+"path": "D:\\dataset\\IntentBench\\videos\\yIhH-_BXPr8_trimmed-out.mp4",
+"duration_s": 53.85,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"2f36f7c9363321836b7640ea72ebadf3e8acc5a1e0d2577dc821db2804f1f20a": {
+"path": "D:\\dataset\\IntentBench\\videos\\aXiMaioTUkg_trimmed-out.mp4",
+"duration_s": 55.76,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"b6f025f8675aee9dabfa45df28b32deecc8c30c619f935947436f875b93a0fd5": {
+"path": "D:\\dataset\\IntentBench\\videos\\2YGrrsKs-Xg_trimmed-out.mp4",
+"duration_s": 58.93,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"5c0d38d2cc5c3c2cd60b484e4ee83844eaf9dbaa5b907c11b61b4536e37f9b29": null,
+"af8cf49eb43cfe587e91054d10e9cfb735a98ba962056162eac9ca467f76e1da": {
+"path": "D:\\dataset\\IntentBench\\videos\\Nra5F1tQQww_trimmed-out.mp4",
+"duration_s": 56.89,
+"width": 1280,
+"height": 720,
+"fps": 23.97,
+"has_audio": true
+},
+"5a22f0a95120a922740d7b78327a48f213b113a6944ca46b6011b6444a20e70f": {
+"path": "D:\\dataset\\IntentBench\\videos\\dU7L1hvMx9Y_trimmed-out.mp4",
+"duration_s": 59.86,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"f14324c4ca11ebd1c539a42c91b47fc8f8feca20049c47f9955f8f5bad4a6818": {
+"path": "D:\\dataset\\IntentBench\\videos\\LD1RAPiT_7A_trimmed-out.mp4",
+"duration_s": 60.02,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"06cd8fc0ea25737d9599061bfc3df2fbae584b9ee4711cb013e1f4b417f9cdea": null,
+"5a6c6fc0d9a0ed7918378b927e357d1841b77b3977738cf90ecdc5f7913a23e7": null,
+"b18af0510847502085fe03ef719d6c77f94cf34cdf65ea4b89228e9491268c8f": null,
+"28fbc6068e1c5744e97f03143aaad89f6791528de67b49cb3d0b9974cb2b5141": {
+"path": "D:\\dataset\\IntentBench\\videos\\uk0Ntd8lJ98_trimmed-out.mp4",
+"duration_s": 53.95,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"8bee022deba095da57e68bb5c7e18e7612d02438fb104bb1fa5d5a21056a6636": {
+"path": "D:\\dataset\\IntentBench\\videos\\7doQf8xjFVg_trimmed-out.mp4",
+"duration_s": 59.1,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"6c92d2bbfd581309059099506981057b08e67cd72d9af032e0438673f4f94b69": {
+"path": "D:\\dataset\\IntentBench\\videos\\hKfNp8NU82o_trimmed-out.mp4",
+"duration_s": 59.49,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"b1b98b3879d187c803a8e4c1b4a98b53382b3ace21898ae5a2f492b0a6c8784c": {
+"path": "D:\\dataset\\IntentBench\\videos\\8xFtIsyRvNE_trimmed-out.mp4",
+"duration_s": 60.06,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"88df63533f061af0af314a60a563b810030d86da414ac1eb3e1d2e655f7cd05c": null,
+"9bdf00c7f71cdd95899e9bb96694bf30ff7a3ad6647b7f07c0b23136eb7978d6": {
+"path": "D:\\dataset\\IntentBench\\videos\\4AmVjblOvy4_trimmed-out.mp4",
+"duration_s": 60.02,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"282410b15d0f5df651b13fcdc1723d9b96b464cd6bde656d9ace63c9f7a837f0": {
+"path": "D:\\dataset\\IntentBench\\videos\\OT3MVRv0TT4_trimmed-out.mp4",
+"duration_s": 57.16,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"348bd1fea9735930fef2e5601f9932d17a843321a041a0b915a65d53ec5286c4": {
+"path": "D:\\dataset\\IntentBench\\videos\\0gcuigYJ2cw_trimmed-out.mp4",
+"duration_s": 58.12,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"8aebb0477abd3df0e25e5b4f7a74015df8fa7bbe59a2457abdb1996873f6de05": {
+"path": "D:\\dataset\\IntentBench\\videos\\sJR9QjezRGg_trimmed-out.mp4",
+"duration_s": 58.02,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"62d74a8b1e44892c4e0188fb9b35450c922aa8d6a8538534749613bb952465a2": null,
+"56ff9b0b3cad711c5a51036667a177dda20a7a937dfa616fcf1ffcf02c92beaf": {
+"path": "D:\\dataset\\IntentBench\\videos\\J94uO-urSTg_trimmed-out.mp4",
+"duration_s": 56.39,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"557977749292e2d5c567e3e04d86b8b2ba4e35dcd824862db07de0ba2391b48f": {
+"path": "D:\\dataset\\IntentBench\\videos\\eTph1-CG280_trimmed-out.mp4",
+"duration_s": 58.49,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"2ab7fe21e0cdf95a7a4e6d458d8292804c34070c2736a29359ebedc2c4d15e91": {
+"path": "D:\\dataset\\IntentBench\\videos\\MdG9Lkk8VWo_trimmed-out.mp4",
+"duration_s": 60.06,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"2ff5e2b147836eb4c07832f46a24febb87289c3a53fea3434f857d5716f550ff": {
+"path": "D:\\dataset\\IntentBench\\videos\\1a4Gx6UHdI8_trimmed-out.mp4",
+"duration_s": 55.49,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"1fae998e93cdf4b448c2c5d500012901e27fbf3049f55cfd404f40028238b7a5": {
+"path": "D:\\dataset\\IntentBench\\videos\\F2YbeTjcpfs_trimmed-out.mp4",
+"duration_s": 59.67,
+"width": 1280,
+"height": 720,
+"fps": 24.0,
+"has_audio": true
+},
+"84344421f9f7c57d05c65c0b3935fb385593b8ff626beeb7c3bb5e0322980f27": {
+"path": "D:\\dataset\\IntentBench\\videos\\ApExci9PnNM_trimmed-out.mp4",
+"duration_s": 59.02,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"fc2d379e0d9ae050d5eb68bb7d5dd19c0fdf05105e57f4d32b49eccdd7fdb867": null,
+"8f3fd457acf42be5bd956df45e9e396ac3a1feb5090cbb5cd67c4b5c394dd759": {
+"path": "D:\\dataset\\IntentBench\\videos\\HEke6Dlhqtw_trimmed-out.mp4",
+"duration_s": 59.16,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"03de07d7f1568372ae970e562b739de5bcd0598ce630a701ee02ae5d6b56857d": null,
+"54f7385df99f2320a9dcff1ec52b1bf5f804ea85edd0cd84350c777288332f72": null,
+"1bd6d52ed750486d67ab4172a9d615b10a54d872e62299dc90c2aab3bc995c68": {
+"path": "D:\\dataset\\IntentBench\\videos\\LtxWWUBt7ro_trimmed-out.mp4",
+"duration_s": 60.02,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"3a328cc8ab3d8145f2f273029a67810bda251099c946a5d935dbfd6eb6055a5b": {
+"path": "D:\\dataset\\IntentBench\\videos\\b1OedrPQ464_trimmed-out.mp4",
+"duration_s": 59.53,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"98080d1e986f9e76962c7da6873aa8322e56bf944039c58d2726c0cfd7095e33": {
+"path": "D:\\dataset\\IntentBench\\videos\\3xdQIW24aj0_trimmed-out.mp4",
+"duration_s": 57.39,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"73144964a92998e4aa8dea9c8eb902fe849f32f13b77dbf6c8c239e97cbd592c": {
+"path": "D:\\dataset\\IntentBench\\videos\\SWNXZbasPvQ_trimmed-out.mp4",
+"duration_s": 58.86,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"087960ba8e4e673b3ce3455a42736f7a4def6ecceec59353a1e98ba05690471a": null,
+"6c7213e8da5761182110b673168ce2e50721937411e82c6cbd351976ddefd45f": null,
+"16e67710d54e745714335ebd691fedc9bc6500a6e936c39c0bc1903025257b04": null,
+"0e163d4b17d9984e32d16711e377f5e52cc727e8d9d91e2446b763cdbaa665f4": null,
+"c8e2c5647be8d5e0a48e59bc4ca097a541088b37630f430d446269f1774e1f38": null,
+"55a94bca8273000a0339247f74f55d86b3fa631e63a81c70b242d22b19bb38ab": {
+"path": "D:\\dataset\\IntentBench\\videos\\H0Qdz8bSkv0_trimmed-out.mp4",
+"duration_s": 55.72,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"a252ba625c7a442c9d73efd4a396bc605be218edf3b6f9d8782e4fae0f86b66b": {
+"path": "D:\\dataset\\IntentBench\\videos\\EeClqsYITso_trimmed-out.mp4",
+"duration_s": 57.85,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"6a804e1d82f46b6975239fc5a9d008ad50aafc18086283c763fdfa8948f1eacd": {
+"path": "D:\\dataset\\IntentBench\\videos\\mr88Ud5V9uE_trimmed-out.mp4",
+"duration_s": 55.36,
+"width": 1280,
+"height": 720,
+"fps": 25.0,
+"has_audio": true
+},
+"c996573e057e90e8fc08c3e53ccf696b62c98246b17d6df49a87ab73cc149bf4": {
+"path": "D:\\dataset\\IntentBench\\videos\\-sp3Q524oO4_trimmed-out.mp4",
+"duration_s": 59.73,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"b044626f0b4f0403fe44a3bb24e1d4b532234fdf0404113decd867345d95e1cf": {
+"path": "D:\\dataset\\IntentBench\\videos\\vLS1o1F6KqE_trimmed-out.mp4",
+"duration_s": 57.99,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"8b2be5f9d290132a5c5a5ccd3bf43722c13d5fad76ead8ff9dfa57b911a1538a": null,
+"4a21e449b92b3e62f099f09c892c88ae8b0b405129dc1847104f1c597639e7de": {
+"path": "D:\\dataset\\IntentBench\\videos\\VeV7vvfipA0_trimmed-out.mp4",
+"duration_s": 59.33,
+"width": 1280,
+"height": 720,
+"fps": 14.99,
+"has_audio": true
+},
+"7c31dd067960ec870b52bb4e9c77621e0bd8f149c682455c70a5c1646208867c": {
+"path": "D:\\dataset\\IntentBench\\videos\\SQ8aRKG9660_trimmed-out.mp4",
+"duration_s": 55.32,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"d8c48a592c86bcb0e73bfc1edaea341815ee688f3cfd51fe01156a28661d95b4": {
+"path": "D:\\dataset\\IntentBench\\videos\\ACPPfJtYCVc_trimmed-out.mp4",
+"duration_s": 58.76,
+"width": 1280,
+"height": 720,
+"fps": 25.0,
+"has_audio": true
+},
+"de2aeabdec1290e33e0208d60ace058eeca8c56216af15aeb9d434c15e4e88b9": null,
+"74432934e6a3a27c310c0648fad17f1687fed9daf81a18a53ce680bd77726ebc": null,
+"3ab2b99e132de888bb078776ebc89184de4af0d0808a6531dd2ec5cca4ccdcff": {
+"path": "D:\\dataset\\IntentBench\\videos\\ory7fcHYXhQ_trimmed-out.mp4",
+"duration_s": 55.62,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"d4be5ee97d8a4a28270adc1341e05a4a4197f35d0ae42e196ca9044ee2f2f7ea": null,
+"b65dc33d1e7a8892c1748461d125f284c0dd90925b546ecba3c7fab375d7f1c6": null,
+"f9dd9101aed7f3ff4296e989c0e132b6a308d99d73982626ef3f6963090102bb": null,
+"0721f1242585d94e3f51aac7e4b98ff7ebf4daf1ab54dd09a45c31e14b15f357": null,
+"e8d54b11310e38598f00e945922188ad36e2dd35e78f56186ae3fe849e1f1739": {
+"path": "D:\\dataset\\IntentBench\\videos\\Qf2fBuiddNI_trimmed-out.mp4",
+"duration_s": 58.43,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"c9eaf3d3a35d93b09bd4cad087140328403cf48aa26dd82ecf42e44f800e1f2d": {
+"path": "D:\\dataset\\IntentBench\\videos\\tth90qiKXgY_trimmed-out.mp4",
+"duration_s": 59.26,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"adf6b8a51c42f28f7b38f7bbe9ebb9e8a58e80e9dc2013b1b30f74cb70ad8916": null,
+"a91acf6f2cf102ba765dc2a24484d2665e6c63bc83263bd4970b8bbf14e5cdc6": null,
+"06fe82083f7f53330d5b8114d299431b01bcfb73a7efa60169b5612ee94b2e6f": {
+"path": "D:\\dataset\\IntentBench\\videos\\WR0hwJp9AOA_trimmed-out.mp4",
+"duration_s": 59.56,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"c64c531f0f52a206764c6592bc7da2c27bc06af94c6dabc95f0a744cb29cd4cf": {
+"path": "D:\\dataset\\IntentBench\\videos\\BEOdicifuqM_trimmed-out.mp4",
+"duration_s": 59.93,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"1796a72702f6b6439f60473c2cf04a5fd115e33a5f0720a2e6ee128df07e4311": null,
+"fb87dc80e97b2a49ef18e584bb9379b892355786d4e320e0aa74b66df8f61971": null,
+"745c476a3615a0ece48d7e266437eb4bf3d6060006de9810d48811017d36a1d8": {
+"path": "D:\\dataset\\IntentBench\\videos\\Vwn_QS9vB1g_trimmed-out.mp4",
+"duration_s": 58.93,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"759bf6bf0765efa2067b9154681102a2f766c3e1506b8017d10f0b1617b1c00b": {
+"path": "D:\\dataset\\IntentBench\\videos\\YgfaKTH9RbY_trimmed-out.mp4",
+"duration_s": 56.85,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"3ea6c4b10fc2cfa5ee7f6e3fcb54534b54f50f9f6c23b3d91bf95b3cb54fe2d1": null,
+"cd19fa19f1041da85b9e8cab83583e1445dfe768f1735c26001328bc69dd3f5e": null,
+"6364ed148f6ee132fe7a36287ddd4a3ee42ff5f8258261dadeb9549a4e2d1c16": null,
+"df9ef47b4192d7ad27919d84385ad93641d4f2136ee1a8f0984e929a8b8079f6": null,
+"7ad556336f4b7704f7eabcca1f7dce4c70ece32329ec754b1aa9f34d2549a012": {
+"path": "D:\\dataset\\IntentBench\\videos\\XYBx__4iAUw_trimmed-out.mp4",
+"duration_s": 57.96,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"0432afb1c4e65257a5261089cf46cb5444ae1b3cbbf268ce11c490a38cd61cc8": {
+"path": "D:\\dataset\\IntentBench\\videos\\4Vic0qKl64Y_trimmed-out.mp4",
+"duration_s": 60.02,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"8882bf7c6886d5f49f75718375f15853d43de81e5bc6abc5d4c9ccea71399694": {
+"path": "D:\\dataset\\IntentBench\\videos\\ucYhn366lts_trimmed-out.mp4",
+"duration_s": 59.93,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"dd37aba72d1f13a175c1cfb2a247c8ddff4df228d2db89b87132117c08b1d955": {
+"path": "D:\\dataset\\IntentBench\\videos\\jiMUoVjQ5uI_trimmed-out.mp4",
+"duration_s": 59.26,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"de53c9f50cd6f08447e3ab963ab0001dfc1b6f71507ae796662816cdffd32758": {
+"path": "D:\\dataset\\IntentBench\\videos\\4tLBy9FGS5A_trimmed-out.mp4",
+"duration_s": 59.56,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"c3ac5c1e75140049c0b7f78c4c5ac719a6b9277b2190759a1730e22e350c94ba": {
+"path": "D:\\dataset\\IntentBench\\videos\\Csy2RxzkbaM_trimmed-out.mp4",
+"duration_s": 60.02,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"16d698df6495eec39ff997df2796d2111942f7366b57adbd00c54667f5a486ab": {
+"path": "D:\\dataset\\IntentBench\\videos\\GcImUUGmZ3I_trimmed-out.mp4",
+"duration_s": 49.33,
+"width": 1280,
+"height": 720,
+"fps": 30.0,
+"has_audio": true
+},
+"249af10c47d898278c2967dd281ae0e5adfaab4e4125077b4cbffdb00708f741": {
+"path": "D:\\dataset\\IntentBench\\videos\\8SGQ0VdXvAg_trimmed-out.mp4",
+"duration_s": 58.06,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"47a0ab64fc4c267bbb712f2f7825188ceee80437ad6019f3cf659d83c7f12a12": {
+"path": "D:\\dataset\\IntentBench\\videos\\KHgGasfOFPg_trimmed-out.mp4",
+"duration_s": 57.43,
+"width": 1280,
+"height": 720,
+"fps": 30.0,
+"has_audio": true
+},
+"f788b9029ac7160eb9c8d39d1f34a3db66ec61b68aabc91b352c0177c278fea4": {
+"path": "D:\\dataset\\IntentBench\\videos\\6kYu7-5EyU8_trimmed-out.mp4",
+"duration_s": 58.46,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"631c1f118bcdab6c9b2b1d7f0de0a3ccfbbb890631f398374d19df096f9a7a5a": {
+"path": "D:\\dataset\\IntentBench\\videos\\VP4rHzYyuL0_trimmed-out.mp4",
+"duration_s": 59.03,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"7e48128c4fe4e5c56f5b32f02f2cf49dcade38726f58373edeb4bde4313b6394": {
+"path": "D:\\dataset\\IntentBench\\videos\\34XCuNsQ7O8_trimmed-out.mp4",
+"duration_s": 54.55,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"c0025bca6ab856ce2867dbde763caa1d0d0ba70ed30e0bd072e2b0d61d1d5d59": {
+"path": "D:\\dataset\\IntentBench\\videos\\abOuBvUfQk4_trimmed-out.mp4",
+"duration_s": 52.62,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"48312c0859b1d5986e5aecf91fd0d9a6afd29e2562ceeac6c6d3faddf882d2bd": {
+"path": "D:\\dataset\\IntentBench\\videos\\noHN3H3gWPQ_trimmed-out.mp4",
+"duration_s": 59.83,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"0ea601161d03a25f8b7cb26569c5a6bf3a30523b3bb5cead001612ebb0798bb4": null,
+"d7072c2a452aea2d1d4366fd8cb90bb558fb14e372faf1c4cc1260a9e3494bfc": {
+"path": "D:\\dataset\\IntentBench\\videos\\s5ak_9z3Cp8_trimmed-out.mp4",
+"duration_s": 57.66,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"cc40e941f345c305b1b6103baa1080976c599e19dfafeabc9a0ecb0c28543f96": null,
+"fb5121e35d95cec8714349ec049bb2ba05eed86918c23c3c8686622ca4ee9d94": {
+"path": "D:\\dataset\\IntentBench\\videos\\m075kb3aV04_trimmed-out.mp4",
+"duration_s": 58.63,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"89737ea8d4f0b5fde99e9348a65dbe108f347ac962bdcc8d32638f3fc8f3daad": {
+"path": "D:\\dataset\\IntentBench\\videos\\8w41NfRyWqE_trimmed-out.mp4",
+"duration_s": 58.53,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"c9bf7bd61992d6942e20aee8e95a3f538fa7692605a155274629d27da7873a8b": {
+"path": "D:\\dataset\\IntentBench\\videos\\2NE4KCCfutk_trimmed-out.mp4",
+"duration_s": 60.03,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"3c9dfb55e899219838fcba871da73cf1ed587a862f2b3a4ba3ee4a22cb54e780": {
+"path": "D:\\dataset\\IntentBench\\videos\\FositxHjuUk_trimmed-out.mp4",
+"duration_s": 57.64,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"97541b13842b6f10a3cc480247d0d889f05e0461c18b05987653477d713ccde3": {
+"path": "D:\\dataset\\IntentBench\\videos\\-Lp96hoSUC8_trimmed-out.mp4",
+"duration_s": 59.23,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"4b14480ebd54336a60c63386769d7228af483809ad28267db5e2ad1af57c4c81": {
+"path": "D:\\dataset\\IntentBench\\videos\\bC9hc4cqHGY_trimmed-out.mp4",
+"duration_s": 55.47,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+},
+"204c758a159852dd77df88556e29ce38308e0159359373395df21b9c48ffc2d2": null,
+"332076dc10cf5e90d8d26bd72ad02f4ce95759e5a28799a1cb0a1750e429d771": {
+"path": "D:\\dataset\\IntentBench\\videos\\bCKOVlsSluU_trimmed-out.mp4",
+"duration_s": 58.63,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"7d5705f0026187703a6eeb29cf283b0050ecc1a39120836ad43fd82ba57e22b5": null,
+"d9754a2c88de1f3c854870fe8f98e44e04e3578fe022bd80c52e0309c6430880": null,
+"db8a8e930943f8b2d4bfb035f0290e01cd32681fd72bdb8511de302021301628": null,
+"dac33a569248063a7735403b2cf188f41f3278c31ebd7bf0ed4c4f4e0fa4b1be": {
+"path": "D:\\dataset\\IntentBench\\videos\\L3uDQ0S1Iis_trimmed-out.mp4",
+"duration_s": 56.53,
+"width": 1280,
+"height": 720,
+"fps": 30.0,
+"has_audio": true
+},
+"0722737573ed0949474eae9deb5339af44d7e8e1c42dcc675e27a9d8a73c3e17": {
+"path": "D:\\dataset\\IntentBench\\videos\\muuW2EU8nrA_trimmed-out.mp4",
+"duration_s": 57.96,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"779d80fae0e66c7ec185e4aff753390dd5c4afcb340149d5ef3dad9a0a76e1c9": null,
+"cc5e486381bc305eda3fa3e0be9cce21b0cc442fa562a3562f6a06e431cf2db2": {
+"path": "D:\\dataset\\IntentBench\\videos\\1YFLBjR-swo_trimmed-out.mp4",
+"duration_s": 58.32,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"84b1de6be99958c0511310edd22c252cba22c5031ce636b56677486f0e4154e2": {
+"path": "D:\\dataset\\IntentBench\\videos\\E4MUXs4IHtY_trimmed-out.mp4",
+"duration_s": 59.36,
+"width": 1280,
+"height": 720,
+"fps": 29.97,
+"has_audio": true
+},
+"21e6aff161e71913dd0be2d7e5e503861d8992d1cb390554473a8a379a11f258": null,
+"c1560008c05d34882324bdad49b2eea3daaecd2dcb7b8152052c21d1eb01b9ee": null,
+"156f7887c209b57502e242e5c6e22edf01110c0ea04303b900e36c717a3ae500": {
+"path": "D:\\dataset\\IntentBench\\videos\\EWUfDU8TWn4_trimmed-out.mp4",
+"duration_s": 60.02,
+"width": 1280,
+"height": 720,
+"fps": 23.98,
+"has_audio": true
+}
+}

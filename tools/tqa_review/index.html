@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>定向 QA 人工审核</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header>
+  <h1>定向 QA 人工审核</h1>
+  <select id="pick"></select><button id="prev">←</button><button id="next">→</button>
+  <span class="muted" id="prog"></span><span class="sp"></span>
+  审核者 <input id="reviewer" size="8"> <a href="/api/export.jsonl">导出 JSONL</a>
+</header>
+<main>
+  <section>
+    <div class="panel">
+      <video id="vid" controls></video>
+      <div class="row"><button id="playall">▶ 连续播放全部片段</button> <span class="muted">当前片段 <b id="cur">-</b>，点击台词播放单句</span></div>
+      <div class="muted">片段之间不连续；红色行表示缺口（缺口中的内容不可用）。</div>
+      <div id="lines"></div>
+    </div>
+  </section>
+  <section id="right"></section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

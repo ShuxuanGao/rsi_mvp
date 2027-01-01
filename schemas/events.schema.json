@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "events.schema.json",
+  "title": "Module A output: observable events parsed from one video",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["people", "camera_segments", "events", "annotation_alignment", "unknowns"],
+  "properties": {
+    "people": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["person_id", "appearance", "first_seen_s", "last_seen_s", "confidence"],
+        "properties": {
+          "person_id": {"type": "string", "pattern": "^P[0-9]+$"},
+          "appearance": {"type": "string", "minLength": 3},
+          "first_seen_s": {"type": "number", "minimum": 0},
+          "last_seen_s": {"type": "number", "minimum": 0},
+          "confidence": {"enum": ["high", "medium", "low"]}
+        }
+      }
+    },
+    "camera_segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["start_s", "end_s", "room", "confidence"],
+        "properties": {
+          "start_s": {"type": "number", "minimum": 0},
+          "end_s": {"type": "number", "minimum": 0},
+          "room": {"type": "string"},
+          "confidence": {"enum": ["high", "medium", "low"]}
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["event_id", "start_s", "end_s", "key_timestamp_s", "actor", "action_type", "object",
+                     "object_source", "room", "state_change", "people_visible", "observation",
+                     "confidence", "source", "annotation_index", "uncertainty"],
+        "properties": {
+          "event_id": {"type": "string", "pattern": "^E[0-9]+$"},
+          "start_s": {"type": "number", "minimum": 0},
+          "end_s": {"type": "number", "minimum": 0},
+          "key_timestamp_s": {"type": "number", "minimum": 0},
+          "actor": {"type": "string", "pattern": "^(P[0-9]+|unknown)$"},
+          "action_type": {"enum": ["enter_room", "leave_room", "walk_to", "grab", "put", "open", "close", "idle", "other"]},
+          "object": {"type": "string"},
+          "object_source": {"enum": ["observed", "annotation_only", "unknown", "none"]},
+          "room": {"type": "string"},
+          "state_change": {
+            "oneOf": [
+              {"type": "null"},
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["object", "from", "to"],
+                "properties": {
+                  "object": {"type": "string"},
+                  "from": {"type": "string"},
+                  "to": {"type": "string"}
+                }
+              }
+            ]
+          },
+          "people_visible": {"type": "array", "items": {"type": "string", "pattern": "^(P[0-9]+|unknown)$"}, "minItems": 1},
+          "observation": {"type": "string", "minLength": 5},
+          "confidence": {"enum": ["high", "medium", "low"]},
+          "source": {"enum": ["observed", "annotation_only", "both"]},
+          "annotation_index": {"type": ["integer", "null"], "minimum": 0},
+          "uncertainty": {"type": "string"}
+        }
+      }
+    },
+    "annotation_alignment": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["annotation_index", "status", "event_id", "note"],
+        "properties": {
+          "annotation_index": {"type": "integer", "minimum": 0},
+          "status": {"enum": ["matched", "not_visible", "contradicted", "null_slot"]},
+          "event_id": {"type": ["string", "null"]},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "unknowns": {"type": "array", "items": {"type": "string"}}
+  }
+}

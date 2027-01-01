@@ -1,0 +1,28 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "gdqa_audit_v1.schema.json",
+ "type": "object", "additionalProperties": false,
+ "required": ["claims", "distractor_checks", "identity_consistent", "answer_unique", "requires_gap_info",
+              "requires_show_knowledge", "tests", "n_independent_evidence", "capability_judged", "capability_match",
+              "probes_category", "notes"],
+ "properties": {
+  "claims": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["id", "verdict", "note"],
+   "properties": {"id": {"type": "string"}, "verdict": {"enum": ["supported", "unsupported", "contradicted", "cannot_see"]},
+                  "note": {"type": "string"}}}},
+  "distractor_checks": {"type": "array", "items": {"type": "object", "additionalProperties": false,
+   "required": ["label", "claimed_role", "role_holds", "note"],
+   "properties": {"label": {"enum": ["A", "B", "C", "D"]}, "claimed_role": {"type": "string"},
+                  "role_holds": {"enum": ["yes", "no", "uncertain"]}, "note": {"type": "string"}}}},
+  "identity_consistent": {"enum": ["yes", "no"]},
+  "answer_unique": {"enum": ["yes", "no"]},
+  "requires_gap_info": {"enum": ["yes", "no"]},
+  "requires_show_knowledge": {"enum": ["yes", "no"]},
+  "tests": {"enum": ["label_classification", "explicit_statement", "single_utterance_inference",
+                     "cross_utterance_tom", "action_or_event_recall", "other"]},
+  "n_independent_evidence": {"type": "integer", "minimum": 0},
+  "capability_judged": {"enum": ["belief", "knowledge", "intention", "emotion", "social_goal", "none"]},
+  "capability_match": {"enum": ["yes", "no"]},
+  "probes_category": {"enum": ["answer_alignment", "audio_cue", "social_inference", "event_tracking", "visual_perception", "none"]},
+  "notes": {"type": "string"}
+ }
+}

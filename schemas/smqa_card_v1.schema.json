@@ -1,0 +1,31 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "smqa_card_v1.schema.json",
+ "title": "Evidence card for one dialogue window: observable facts separated from inferred mental states",
+ "type": "object", "additionalProperties": false,
+ "required": ["entries", "candidate_points", "scene_verdict", "skip_reason"],
+ "properties": {
+  "entries": {"type": "array", "maxItems": 10, "items": {"type": "object", "additionalProperties": false,
+   "required": ["id", "utt", "person", "observations", "inferred_state", "confidence", "competing_interpretations", "transcript_alone"],
+   "properties": {
+    "id": {"type": "string", "pattern": "^c[0-9]+$"},
+    "utt": {"type": "integer"},
+    "person": {"type": "string", "description": "role in the scene, e.g. 'speaker of line 3' or 'the listener of line 3'; no character names"},
+    "observations": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false,
+     "required": ["modality", "clip_time_s", "fact"],
+     "properties": {"modality": {"enum": ["speech_content", "prosody", "face", "gesture_body", "scene_context", "other_people_reaction", "laughter"]},
+                    "clip_time_s": {"type": "number", "minimum": 0}, "fact": {"type": "string"}}}},
+    "inferred_state": {"type": "object", "additionalProperties": false, "required": ["type", "state"],
+     "properties": {"type": {"enum": ["belief", "knowledge", "intention", "emotion", "social_goal"]}, "state": {"type": "string"}}},
+    "confidence": {"enum": ["high", "medium", "low"]},
+    "competing_interpretations": {"type": "array", "items": {"type": "object", "additionalProperties": false,
+     "required": ["state", "plausible_from_transcript", "ruled_out_by"],
+     "properties": {"state": {"type": "string"}, "plausible_from_transcript": {"type": "boolean"},
+                    "ruled_out_by": {"type": "string", "description": "which observation(s) exclude it, or 'not excluded'"}}}},
+    "transcript_alone": {"enum": ["decides_it", "leaves_open", "points_elsewhere"]}
+   }}},
+  "candidate_points": {"type": "array", "items": {"type": "string"}, "description": "entry ids worth a question"},
+  "scene_verdict": {"enum": ["usable", "skip"]},
+  "skip_reason": {"type": "string"}
+ }
+}

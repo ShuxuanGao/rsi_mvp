@@ -1,0 +1,38 @@
+input_records: outputs/intentbench_defects_v2/diagnosis_records.jsonl
+shared_cache_dir: outputs/teacher_cache_v2          # pilot_v2 and full share it: identical requests are cache hits
+shared_media_dir: outputs/teacher_media_cache_v2
+teacher:
+  base_url_env: ANTHROPIC_BASE_URL
+  api_key_env: RSI_TEACHER_API_KEY
+  api_key_env_fallback: ANTHROPIC_API_KEY
+  api_root: /v1beta
+  model: gemini-3.8-flash
+  temperature: 0.2
+  max_output_tokens: 16384
+  timeout_s: 300
+  max_attempts: 3
+  backoff_s: 5.0
+network:
+  proxy: http://127.0.0.1:7890
+media:
+  inline_limit_mb: 18
+pricing_unverified:            # used for the cost cap; NOT verified for this proxy
+  price_in_per_m: 0.5
+  price_out_per_m: 5.0         # thinking billed as output
+estimate:
+  video_tokens_per_s: 95       # measured in pilot v1: ~5.7k input tokens for a 60 s clip
+  out_tokens_video_call: 6000  # output + thinking reserve per blind call
+  out_tokens_text_call: 3000
+  failed_attempt_charge: 0.5   # fraction of the estimate charged for a dropped attempt (may still be billed)
+runs:
+  pilot_v2:
+    output_dir: outputs/teacher_diagnosis_pilot_v2_blind
+    manifest_from: outputs/teacher_diagnosis_pilot_v1/sample_manifest.json
+    workers: 4
+    budget: {max_api_calls: 150, max_total_tokens: 900000, max_cost_usd: 2.0}
+  full:
+    output_dir: outputs/teacher_diagnosis_full_v1
+    manifest_from: all_valid
+    workers: 4
+    attribute_only_candidates: true
+    budget: {max_api_calls: 3000, max_total_tokens: 14000000, max_cost_usd: 40.0}

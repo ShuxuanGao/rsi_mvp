@@ -1,0 +1,230 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "smqa_qa_v1.schema.json",
+ "title": "Social-mind QA V1: generator output (evidence-first, in-scene distractors)",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "questions",
+  "skipped"
+ ],
+ "properties": {
+  "questions": {
+   "type": "array",
+   "maxItems": 2,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "qid",
+     "slot",
+     "target_category",
+     "capability",
+     "question",
+     "options",
+     "answer",
+     "evidence",
+     "cot",
+     "modality_requirement",
+     "modality_reason",
+     "speakers_involved",
+     "gap_dependency",
+     "card_entries"
+    ],
+    "properties": {
+     "qid": {
+      "type": "string",
+      "pattern": "^q[0-9]+$"
+     },
+     "slot": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "target_category": {
+      "enum": [
+       "free"
+      ]
+     },
+     "capability": {
+      "enum": [
+       "belief",
+       "knowledge",
+       "intention",
+       "emotion",
+       "social_goal"
+      ]
+     },
+     "question": {
+      "type": "string",
+      "minLength": 10
+     },
+     "options": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "label",
+        "text",
+        "role",
+        "ruled_out_by"
+       ],
+       "properties": {
+        "label": {
+         "enum": [
+          "A",
+          "B",
+          "C",
+          "D"
+         ]
+        },
+        "text": {
+         "type": "string",
+         "minLength": 2
+        },
+        "role": {
+         "enum": [
+          "correct",
+          "in_scene_other_person",
+          "in_scene_other_moment",
+          "competing_interpretation",
+          "transcript_reading",
+          "other"
+         ]
+        },
+        "ruled_out_by": {
+         "type": "string",
+         "description": "for distractors: evidence ids or observation that excludes it; for correct: ''"
+        }
+       }
+      }
+     },
+     "answer": {
+      "enum": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ]
+     },
+     "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "id",
+        "utt",
+        "modality",
+        "clip_time_s",
+        "observation"
+       ],
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "utt": {
+         "type": "integer"
+        },
+        "modality": {
+         "enum": [
+          "speech_content",
+          "prosody",
+          "face",
+          "gesture_body",
+          "scene_context",
+          "other_people_reaction",
+          "laughter"
+         ]
+        },
+        "clip_time_s": {
+         "type": "number",
+         "minimum": 0
+        },
+        "observation": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "cot": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "step",
+        "text",
+        "uses"
+       ],
+       "properties": {
+        "step": {
+         "type": "integer"
+        },
+        "text": {
+         "type": "string"
+        },
+        "uses": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     },
+     "modality_requirement": {
+      "enum": [
+       "text_sufficient",
+       "audio_needed",
+       "visual_needed",
+       "audio_visual"
+      ]
+     },
+     "modality_reason": {
+      "type": "string"
+     },
+     "speakers_involved": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "gap_dependency": {
+      "type": "boolean"
+     },
+     "card_entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "skipped": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "slot",
+     "reason"
+    ],
+    "properties": {
+     "slot": {
+      "type": "integer"
+     },
+     "reason": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

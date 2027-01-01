@@ -1,0 +1,67 @@
+run_name: rsi_v1_batch1
+output_dir: outputs/rsi_v1_batch1
+pricing: configs/pricing_gemini.yaml
+paths:
+  annotation: D:/dataset/MuMA-ToM/training_set/annotation.json
+  videos: D:/dataset/MuMA-ToM/training_set
+  prompts: prompts
+  schemas: schemas
+leak_check:
+  summary: outputs/rsi_v1_leakcheck/leak_summary.json
+exclude:
+  previously_used: [840, 2312, 140, 144, 435, 187, 155, 346, 245, 424, 2388]
+select:
+  seed: 20261119
+  max_duration_s: 60
+  min_valid_actions: 5
+  strata: {S1_search: 12, S2_carry: 10, S3_multi_container: 4, S4_control: 4}
+  fallback_strata: [S2_carry, S1_search]   # 2026-11-20: S3 pool empty after leak exclusion
+teacher:
+  provider: gemini
+  base_url_env: ANTHROPIC_BASE_URL
+  api_key_env: RSI_TEACHER_API_KEY
+  api_key_env_fallback: ANTHROPIC_API_KEY
+  api_root: /v1beta
+  models: {event_parser: gemini-3.8-flash, evidence: gemini-3.8-flash, qa_generator: gemini-3.8-flash, verifier: gemini-3.8-flash}
+  input_mode: video
+  video_fps: 2.0            # MuMA actions are short (grab/open < 1 s); 1 fps missed them in prior runs
+  media_resolution: null    # API default (low); HIGH costs ~4x
+  temperature: 0.2
+  max_output_tokens: 16384
+  max_output_tokens_by_task: {event_parser_v2: 49152, evidence_extract: 32768}   # prior parser truncations (4/16)
+  timeout_s: 600
+  max_attempts: 3
+  backoff_s: 5.0
+network:
+  proxy: http://127.0.0.1:7890
+parser_v2:
+  max_state_bracket_s: 1.0
+pipeline:
+  video_workers: 4
+  max_qa_per_episode: 1
+  n_text_only_trials: 2
+  timestamp_tolerance_s: 1.0
+  downgrade_pre_s: 3.0
+  downgrade_post_s: 1.5
+filters:
+  length_ratio_max: 1.4
+  option_similarity_max: 0.85
+defect_basis:
+  intention:
+    cluster: hidden_intent_goal
+    counts: {social_reasoning: 36, option_shortcut: 12}
+    hypothesis: >-
+      The student picks options that describe the visible action or the most common-sense purpose instead of the
+      goal shown by how events unfold later; 'why' questions are 88 of the 230 attributed errors.
+  belief_knowledge:
+    cluster: belief_knowledge
+    counts: {social_reasoning: 23, option_shortcut: 14}
+    hypothesis: >-
+      The student answers from the true world state or from option wording instead of tracking what a person
+      saw and therefore believes or knows.
+  option_shortcut_all:
+    cluster: surface_keyword_match
+    counts: {option_shortcut: 80, social_reasoning: 21}
+    hypothesis: >-
+      The student matches surface keywords between question and options; distractors must share the question's
+      vocabulary and grammar.

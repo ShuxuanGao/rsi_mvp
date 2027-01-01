@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "feasibility.schema.json",
+  "title": "Module B0 output: capability feasibility assessment for one video",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["assessments"],
+  "properties": {
+    "assessments": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["capability", "status", "required_evidence", "found_evidence", "missing_information", "rationale"],
+        "properties": {
+          "capability": {"enum": ["event_sequence", "object_state_tracking", "information_visibility", "belief_tracking", "social_goal"]},
+          "status": {"enum": ["supported", "uncertain", "unsupported"]},
+          "required_evidence": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+          "found_evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["event_id", "role"],
+              "properties": {
+                "event_id": {"type": "string", "pattern": "^E[0-9]+$"},
+                "role": {"type": "string"}
+              }
+            }
+          },
+          "missing_information": {"type": "array", "items": {"type": "string"}},
+          "rationale": {"type": "string", "minLength": 5}
+        }
+      }
+    }
+  }
+}

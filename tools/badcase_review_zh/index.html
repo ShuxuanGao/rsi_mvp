@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Bad Case 中文辅助归因审核</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>Bad Case 归因审核（30 条）</h1>
+  <select id="pick"></select>
+  <button id="prev">←</button><button id="next">→</button>
+  <span class="muted" id="prog"></span>
+  <span class="sp"></span>
+  审核者 <input id="reviewer" size="8" placeholder="姓名/ID">
+  <a href="/api/export.jsonl">导出 JSONL</a>
+</header>
+<main>
+  <section>
+    <div class="panel">
+      <video id="vid" controls preload="metadata"></video>
+      <div class="row muted">当前时间 <b id="now">0.0</b> s ·
+        <label><input type="checkbox" id="showzh" checked> 显示中文字幕</label>
+        <label><input type="checkbox" id="follow" checked> 字幕跟随</label>
+      </div>
+      <div class="muted">字幕：faster-whisper 本地转录 + gemini-3.8-flash 机器翻译，均未人工校对。点击字幕跳转。</div>
+      <div class="subs" id="subs"></div>
+    </div>
+  </section>
+  <section id="right"></section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

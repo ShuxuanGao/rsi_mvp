@@ -1,0 +1,8 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "gdqa_text_v1.schema.json",
+ "type": "object", "additionalProperties": false,
+ "required": ["answer", "confidence", "reason"],
+ "properties": {"answer": {"enum": ["A", "B", "C", "D", "cannot_determine"]},
+                "confidence": {"enum": ["high", "medium", "low"]}, "reason": {"type": "string"}}
+}

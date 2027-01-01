@@ -1,0 +1,21 @@
+{
+  "video_id": "840",
+  "source": "reports/video_840_parser_review.md (human review, 2026-11-16): dense frames, full-res fridge crops, 0.1 s brightness trace of the fridge region",
+  "note": "Only facts verified by eye or by measurement. Not a complete event list.",
+  "facts": [
+    {"fact_id": "F1", "kind": "people_count", "value": 2,
+     "evidence": "continuous track 5.0->6.5 s shows the backlit foreground man is the light-blue man at the back"},
+    {"fact_id": "F2", "kind": "state_change", "object": "fridge", "from": "closed", "to": "open",
+     "true_change_window_s": [18.0, 18.5], "tolerance_s": 0.5, "max_bracket_s": 1.0,
+     "evidence": "crop: closed at 18.0 s, open and lit at 18.5 s; bright-pixel share 2.75% -> 3.65%"},
+    {"fact_id": "F3", "kind": "state_change", "object": "fridge", "from": "open", "to": "closed",
+     "true_change_window_s": [25.5, 25.6], "tolerance_s": 0.5, "max_bracket_s": 1.0,
+     "evidence": "bright-pixel share stays 3.63-3.66% from 18.5 s to 25.5 s, drops to 2.76% at 25.6 s. v1 parse placed this at 21.5-24.5 s (key 23.5 s): wrong"},
+    {"fact_id": "F4", "kind": "not_usable_action", "actions": ["grab"], "window_s": [6.8, 8.25],
+     "evidence": "woman bends at the coffee table at 7.0 s; no object visible in hand; v1 marked it source=both"},
+    {"fact_id": "F5", "kind": "not_usable_action", "actions": ["put"], "window_s": [19.0, 25.5],
+     "evidence": "hands hidden by body while the door is open; no placement visible; v1 marked it source=both"},
+    {"fact_id": "F6", "kind": "observed_event", "actions": ["enter_room", "walk_to"], "window_s": [9.0, 10.0], "tolerance_s": 1.0,
+     "evidence": "woman appears in the left doorway at 9.0 s, fully inside the kitchen at 10.0 s"}
+  ]
+}

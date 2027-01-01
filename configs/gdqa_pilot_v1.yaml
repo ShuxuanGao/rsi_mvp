@@ -1,0 +1,102 @@
+# Global diagnosis-guided QA pilot (Task A, 2026-11-24). PREPARED, NOT APPROVED: no API call runs without --approved.
+# Baseline (free) vs Global (diagnosis-guided) on the same MIntRec2.0 train dialogues, same Teacher, same verifiers.
+run_name: gdqa_pilot_v1
+output_dir: outputs/gdqa_pilot_v1
+shared_cache_dir: outputs/gdqa_pilot_v1/cache
+mintrec_root: D:/dataset/MIntRec2.0
+mintrec_audit: D:/dataset/MIntRec2.0/reports/annotation_audit          # read-only
+mintrec_candidates: D:/dataset/MIntRec2.0/reports/pool_validation/candidates_30.jsonl   # read-only
+mintrec_prereview: D:/dataset/MIntRec2.0/reports/pilot_review/prereview_notes.json      # read-only
+intentbench_qa: D:/dataset/IntentBench/qa.json                         # leak check ONLY; never a generation input
+diagnosis_source: outputs/teacher_diagnosis_neon_v1/summary_statistics.json            # read-only, category counts
+
+teacher:
+  base_url_env: ANTHROPIC_BASE_URL
+  api_key_env: RSI_TEACHER_API_KEY
+  api_key_env_fallback: ANTHROPIC_API_KEY     # 2026-11-24: RSI_TEACHER_API_KEY is empty, so the fallback is used
+  api_root: /v1beta
+  model: gemini-4-neon                        # same Teacher for generation and every verifier, both arms
+  temperature: 0.2
+  max_output_tokens: 16384
+  max_output_tokens_by_task: {gdqa_generate: 32768}   # 4 questions with CoT + thinking; truncation is billed
+  timeout_s: 480
+  max_attempts: 3
+  backoff_s: 5.0
+network:
+  proxy: http://127.0.0.1:7890
+pricing_unverified:            # gateway list price solved 2026-11-23 (in $3/M, out+thinking $15/M); actual = 0.25 x list
+  price_in_per_m: 3.0
+  price_out_per_m: 15.0
+estimate:
+  video_tokens_per_s: 115
+  out_tokens_video_call: 9000
+  out_tokens_text_call: 4000
+  failed_attempt_charge: 0.5
+workers: 4
+
+# ---------------------------------------------------------------- selection (offline, deterministic)
+select:
+  split: train
+  min_coverage: 0.5
+  max_gap_s: 15.0
+  max_clip_total_s: 80
+  max_utterances: 25            # all lines of the dialogue are sent; no windowing, so both arms see the whole scene
+  max_request_mb: 22
+  exclude_prereview_tier: [C]
+  min_dialogues: 10
+  max_dialogues: 20
+# result of the rule above on candidates_30 (2026-11-24): exactly these 12 pass; recomputed and asserted by `select`
+dialogues: [824, 826, 1088, 1146, 729, 195, 185, 302, 159, 405, 889, 122]
+
+# ---------------------------------------------------------------- arms
+n_questions_per_arm: 4          # the task allows 3-5; 4 = one slot per Global category
+arms:
+  baseline:
+    block: gdqa_arm_baseline_v1
+  global:
+    block: gdqa_arm_global_v1
+    # Source: neon attribution over 318 student_error_candidate (Teacher hypotheses, not human-verified).
+    # option_shortcut 117, social_reasoning 69, audio_understanding 66 primary (193 incl. secondary), event_tracking 35.
+    # visual_perception (22) left out: smallest share, and the pool's visual cues are hard to isolate from speech.
+    slots:
+      - category: answer_alignment
+        diagnosis: option_shortcut (117/318 primary)
+        hypothesis: The student picks an option that names a visible action or echoes spoken words but does not answer the question asked.
+        rule: Ask "why" or "what does X believe / want / feel". Include at least one true_but_irrelevant distractor (really happens in the scene) AND at least one surface_echo distractor (reuses words actually spoken). The correct option must not reuse the distinctive words of any line.
+      - category: audio_cue
+        diagnosis: audio_understanding (66/318 primary, 193/318 primary or secondary)
+        hypothesis: The student misses speech content, tone of voice or laughter that decides a mental-state question.
+        rule: The decisive evidence must be in what is said or how it is said (content, prosody, hesitation, laughter), and the picture alone (faces, actions) must not decide it. Set modality_requirement to audio_needed or audio_visual. Include a distractor that matches the visible display (surface_reading).
+      - category: social_inference
+        diagnosis: social_reasoning (69/318 primary)
+        hypothesis: Perception is adequate, but the student draws the wrong inference about intent, belief, emotion or relationship.
+        rule: Every needed cue must be easy to perceive; the difficulty must be the inference. Combine at least two lines or two people (e.g. one person's reaction reveals what another wants or knows). Include a surface_reading distractor (the face-value reading).
+      - category: event_tracking
+        diagnosis: event_tracking (35/318 primary)
+        hypothesis: The student confuses moments, speakers or the order of turns.
+        rule: Anchor the question to one specific line and person, and ask about that person's mental state at that point. Include a wrong_speaker_or_moment distractor that is true of another person or a different moment in the same scene.
+
+# ---------------------------------------------------------------- verification (identical for both arms)
+verify:
+  text_only_runs: 2              # each of V1a (question+options) and V1b (+ transcript), options shuffled per run
+  run_blind: true                # V2: all clips + transcript, no answer
+  run_audit: true                # V3+V4+V5: claims, distractor roles, ToM depth, capability, probed category
+  cascade: false                 # false = run every check on every question (full per-dimension rejection stats)
+  timestamp_tolerance_s: 1.0
+  gap_margin_s: 1.0
+  label_overlap_max: 0.5         # V7: share of the correct option's content words that are the cited line's intent label or its synonyms
+  dup_jaccard_max: 0.6           # near-duplicate threshold (content-word Jaccard of question+correct option)
+  intentbench_ngram: 6           # leak: any shared 6-gram with an IntentBench question/option -> flag
+
+# ---------------------------------------------------------------- budget (hard caps; proposed, need approval)
+runs:
+  smoke:                          # 1 dialogue x 2 arms, full verification
+    dialogues: [185]
+    budget: {max_api_calls: 70, max_total_tokens: 900000, max_cost_usd: 6.0}
+  pilot:
+    budget: {max_api_calls: 700, max_total_tokens: 9000000, max_cost_usd: 60.0}
+min_quota_remaining_usd: 300.0     # shared key: stop if gateway quota remaining falls below this
+billing_guard:
+  min_est_usd: 3.0
+  list_ratio_range: [0.8, 1.25]
+  actual_ratio_range: [0.15, 0.40]

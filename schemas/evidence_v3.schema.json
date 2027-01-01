@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "evidence_v3.schema.json",
+  "title": "Evidence extraction v3: ToM episodes grounded in observed events",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["episodes", "rejected_subtypes", "notes"],
+  "properties": {
+    "episodes": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["episode_id", "capability", "subtype", "status", "actor", "target_moment_s", "mental_state_target",
+                     "observed_facts", "revealing_fact_index", "why_requires_inference", "action_only_paraphrase",
+                     "why_paraphrase_differs", "competing_explanations", "why_competitors_ruled_out"],
+        "properties": {
+          "episode_id": {"type": "string", "pattern": "^X[0-9]+$"},
+          "capability": {"enum": ["intention", "belief_knowledge"]},
+          "subtype": {"enum": ["I1_distal_goal", "I2_search_target", "I3_instrumental_step",
+                               "B1_actor_false_location", "B2_observer_information_access", "B3_knowledge_update"]},
+          "status": {"enum": ["supported", "uncertain"]},
+          "actor": {"type": "string", "pattern": "^P[0-9]+$"},
+          "observer": {"type": ["string", "null"], "pattern": "^P[0-9]+$"},
+          "target_moment_s": {"type": "number", "minimum": 0},
+          "mental_state_target": {"type": "string", "minLength": 10},
+          "observed_facts": {
+            "type": "array", "minItems": 2,
+            "items": {
+              "type": "object", "additionalProperties": false,
+              "required": ["event_id", "t_start", "t_end", "fact"],
+              "properties": {
+                "event_id": {"type": "string", "pattern": "^E[0-9]+$"},
+                "t_start": {"type": "number", "minimum": 0},
+                "t_end": {"type": "number", "minimum": 0},
+                "fact": {"type": "string", "minLength": 5}
+              }
+            }
+          },
+          "revealing_fact_index": {"type": "integer", "minimum": 0},
+          "why_requires_inference": {"type": "string"},
+          "action_only_paraphrase": {"type": "string"},
+          "why_paraphrase_differs": {"type": "string"},
+          "competing_explanations": {"type": "array", "items": {"type": "string"}},
+          "why_competitors_ruled_out": {"type": "string"}
+        }
+      }
+    },
+    "rejected_subtypes": {
+      "type": "array",
+      "items": {"type": "object", "additionalProperties": false, "required": ["subtype", "reason"],
+                "properties": {"subtype": {"type": "string"}, "reason": {"type": "string"}}}
+    },
+    "notes": {"type": "string"}
+  }
+}

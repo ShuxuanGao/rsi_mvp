@@ -1,0 +1,197 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "qa_targeted.schema.json",
+ "title": "Defect-targeted MCQs for one video",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "decision_note",
+  "qa"
+ ],
+ "properties": {
+  "decision_note": {
+   "type": "string"
+  },
+  "qa": {
+   "type": "array",
+   "maxItems": 2,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "target_capability",
+     "question",
+     "options",
+     "answer",
+     "cot",
+     "evidence_event_ids",
+     "evidence_timestamps_s",
+     "difficulty",
+     "shortcut_risk_note",
+     "distractor_notes"
+    ],
+    "properties": {
+     "target_capability": {
+      "enum": [
+       "action_purpose",
+       "knowledge_access"
+      ]
+     },
+     "question": {
+      "type": "string",
+      "minLength": 15
+     },
+     "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "A",
+       "B",
+       "C"
+      ],
+      "properties": {
+       "A": {
+        "type": "string",
+        "minLength": 2
+       },
+       "B": {
+        "type": "string",
+        "minLength": 2
+       },
+       "C": {
+        "type": "string",
+        "minLength": 2
+       }
+      }
+     },
+     "answer": {
+      "enum": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     "cot": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "step",
+        "claim",
+        "event_ids",
+        "timestamps_s"
+       ],
+       "properties": {
+        "step": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "claim": {
+         "type": "string",
+         "minLength": 5
+        },
+        "event_ids": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "pattern": "^E[0-9]+$"
+         }
+        },
+        "timestamps_s": {
+         "type": "array",
+         "items": {
+          "type": "number",
+          "minimum": 0
+         }
+        }
+       }
+      }
+     },
+     "evidence_event_ids": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^E[0-9]+$"
+      },
+      "minItems": 1
+     },
+     "evidence_timestamps_s": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "minItems": 1
+     },
+     "difficulty": {
+      "enum": [
+       "easy",
+       "medium",
+       "hard"
+      ]
+     },
+     "shortcut_risk_note": {
+      "type": "string"
+     },
+     "distractor_notes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "true_but_non_answer",
+       "plausible_wrong"
+      ],
+      "properties": {
+       "true_but_non_answer": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "option",
+         "event_ids"
+        ],
+        "properties": {
+         "option": {
+          "enum": [
+           "A",
+           "B",
+           "C"
+          ]
+         },
+         "event_ids": {
+          "type": "array",
+          "items": {
+           "type": "string",
+           "pattern": "^E[0-9]+$"
+          },
+          "minItems": 1
+         }
+        }
+       },
+       "plausible_wrong": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "option",
+         "why_wrong"
+        ],
+        "properties": {
+         "option": {
+          "enum": [
+           "A",
+           "B",
+           "C"
+          ]
+         },
+         "why_wrong": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

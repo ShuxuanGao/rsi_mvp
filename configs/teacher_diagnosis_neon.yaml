@@ -1,0 +1,54 @@
+# Teacher diagnosis with gemini-4-neon (2026-11-23). Reuses tools/teacher_diagnosis_v2.py machinery.
+input_records: outputs/intentbench_defects_v2/diagnosis_records.jsonl
+old_run_dir: outputs/teacher_diagnosis_full_v1        # gemini-3.8-flash results, read-only
+shared_cache_dir: outputs/teacher_cache_neon_v1
+shared_media_dir: outputs/teacher_media_cache_neon_v1  # unused while inline_limit_mb exceeds the largest video
+teacher:
+  base_url_env: ANTHROPIC_BASE_URL
+  api_key_env: RSI_TEACHER_API_KEY
+  api_key_env_fallback: ANTHROPIC_API_KEY
+  api_root: /v1beta
+  model: gemini-4-neon
+  temperature: 0.2
+  max_output_tokens: 16384
+  timeout_s: 420
+  max_attempts: 3
+  backoff_s: 5.0
+network:
+  proxy: http://127.0.0.1:7890
+media:
+  inline_limit_mb: 30          # largest input video is 28.0 MB; verified inline upload works -> originals sent, no re-encode
+prompts:
+  blind: {name: teacher_blind_answer_v3, schema: teacher_blind_answer_v3, version: blind-v3}
+  textonly: {name: teacher_text_only, schema: teacher_text_only, version: textonly-v1}
+  attribute: {name: teacher_attribution_v2, schema: teacher_attribution_v2, version: attr-v2}
+pricing_unverified:            # solved from 2 gateway deltas (2026-11-23): in $3/M, out+thinking $15/M = gateway list 'cost' 
+  price_in_per_m: 3.0
+  price_out_per_m: 15.0
+estimate:
+  video_tokens_per_s: 115      # measured: ~6.6k prompt tokens for a 60 s clip
+  out_tokens_video_call: 4000
+  out_tokens_text_call: 1500
+  failed_attempt_charge: 0.5
+runs:
+  smoke:
+    output_dir: outputs/teacher_diagnosis_neon_smoke
+    workers: 5
+    budget: {max_api_calls: 60, max_total_tokens: 600000, max_cost_usd: 3.0}
+  full:
+    output_dir: outputs/teacher_diagnosis_neon_v1
+    workers: 6
+    # user decisions 2026-11-23: run all, stop at a cap; cap raised 95 -> 130 (list price) after blind 212/790 measured
+    # gateway actual_cost = 0.25 x list, so 130 list ~= $33 quota
+    # 2026-11-23 resume 3: quota +$500 (limit $800, $546 left). Counter fixed to include billed MAX_TOKENS attempts
+    # (reloaded total ~= gateway list $128). Cap = spent ~$128 + remaining text-only ~$17 + 3 retries <= $5 + margin.
+    budget: {max_api_calls: 3200, max_total_tokens: 18000000, max_cost_usd: 160.0}
+    textonly_retry_override:         # truncated 3x at 16384 (thinking exhausted the limit); one retry pass at 32768
+      # first 3: resume 3 (all succeeded at 32768); last 3: truncated during resume 3, retried in the final pass
+      case_ids: [0a2lv4IwZFY_q3_6, Q5YJ7mh8zWc_q5_9, SWNXZbasPvQ_q5_9, abOuBvUfQk4_q2_6, bC9hc4cqHGY_q4_0, mO8TK-QaIf8_q1_0]
+      max_output_tokens: 32768
+    min_quota_remaining_usd: 8.0     # shared key: stop if gateway quota remaining falls below this
+billing_guard:                  # stop if gateway billing for the teacher model drifts from expectation (checked every 20 cases)
+  min_est_usd: 3.0               # judge only after this much estimated list spend in the current invocation
+  list_ratio_range: [0.8, 1.25]  # gateway list cost / our list estimate (measured 0.999)
+  actual_ratio_range: [0.15, 0.40]  # gateway actual_cost / our list estimate (measured 0.25)

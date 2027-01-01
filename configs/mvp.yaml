@@ -1,0 +1,76 @@
+# RSI MVP round 1 — MuMA-ToM training videos → evidence-grounded QA.
+# Secrets never live here: the API key and base URL are read from the environment
+# variables named below (same tokenkey proxy key used by D:\RSI).
+
+run_name: mvp_r2
+parser_version: v2
+
+paths:
+  annotation: data/muma_train/annotation.json
+  hf_tree: data/muma_train/tree.json          # HF file list with LFS sha256, for provenance
+  videos: data/muma_train/videos
+  prompts: prompts
+  schemas: schemas
+  outputs: outputs
+
+# Chosen from the audit (reports/muMA_annotation_audit.md):
+#   840  two/three people, no null, camera cuts, fridge visibly opened
+#   2312 one tracked person across 5 rooms, 4 camera cuts, 2 nulls, bathroom segment empty
+#   140  two people in one open space, 3 nulls, small objects not legible
+#   144  one main person, simple cabinet → sofa sequence, no null
+#   435  one main person + a brief second person, single mid null
+selection: [840, 2312, 140, 144, 435]
+# Optional negative control (all-null, nobody moves): expected 0 QA. Use --include-control.
+control_videos: [187]
+
+teacher:
+  provider: gemini                 # gemini | mock
+  base_url_env: ANTHROPIC_BASE_URL # tokenkey proxy; Gemini-native routes live under /v1beta
+  api_key_env: ANTHROPIC_API_KEY
+  api_root: /v1beta
+  models:
+    event_parser: gemini-3.8-flash
+    feasibility: gemini-3.8-flash
+    qa_generator: gemini-3.8-flash
+    verifier: gemini-3.8-flash     # independent = fresh context, never sees generator output first
+  input_mode: video                # video (inline mp4) | frames (1 fps JPEG fallback)
+  frames_fps: 1.0
+  frames_max_side: 768
+  temperature: 0.2
+  max_output_tokens: 16384
+  timeout_s: 300
+  max_attempts: 3
+  backoff_s: 3.0
+
+network:
+  proxy: http://127.0.0.1:7890     # explicit http:// form (Windows system proxy is https://, breaks TLS)
+
+parser_v2:
+  # V2 is the default; parser_version: v1 selects legacy parsing.
+  max_state_bracket_s: 1.0
+
+pipeline:
+  target_capabilities: [event_sequence, object_state_tracking]   # assessed: all five
+  max_qa_per_video: 2
+  n_text_only_trials: 2
+  evidence_frame_max_side: 768
+  max_evidence_frames_per_qa: 6
+  timestamp_tolerance_s: 1.0
+  min_valid_annotation_actions: 3  # episodes with fewer non-null actions are skipped before any API call
+
+filters:
+  length_bias_ratio: 1.4           # EgoToM rule
+  option_similarity_max: 0.90
+  question_dup_similarity: 0.85
+
+estimate:
+  # Gemini bills video at ~258 tokens/s (default media resolution); 300 is a conservative bound.
+  video_tokens_per_s: 300
+  image_tokens_each: 520           # 768-px JPEG, upper bound
+  # Reference rates, NOT verified for gemini-3.8-flash. Derived from this key's own billing record for
+  # gemini-3-flash-preview (listed $64.08 for 43.2M in / 8.44M out ≈ $0.50/M in + $5/M out);
+  # the proxy then charged 25% of list.
+  price_in_per_m: 0.50
+  price_out_per_m: 5.00
+  billed_fraction: 0.25
+  thinking_tokens_per_call: 2000   # unknown for 3.8 Flash; counted as output

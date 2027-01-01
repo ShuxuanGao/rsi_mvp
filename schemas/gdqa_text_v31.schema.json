@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gdqa_text_v31.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["answerability", "best_guess", "eliminated_options", "reason"],
+  "properties": {
+    "answerability": {
+      "enum": [
+        "text_sufficient",
+        "option_shortcut",
+        "prior_guess",
+        "insufficient_video_needed"
+      ]
+    },
+    "best_guess": {
+      "enum": ["A", "B", "C", "D"]
+    },
+    "eliminated_options": {
+      "type": "array",
+      "items": {"enum": ["A", "B", "C", "D"]},
+      "maxItems": 3,
+      "uniqueItems": true
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 600
+    }
+  }
+}

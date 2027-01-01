@@ -1,0 +1,151 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "text_annot_v1.schema.json",
+ "title": "Transcript-only annotation (no video, no intent labels)",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "lines",
+  "dependencies",
+  "events",
+  "flags"
+ ],
+ "properties": {
+  "lines": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "utt",
+     "text_reading",
+     "state_type",
+     "confidence",
+     "alternatives",
+     "settled_by_later_line",
+     "needs_prior_context"
+    ],
+    "properties": {
+     "utt": {
+      "type": "integer"
+     },
+     "text_reading": {
+      "type": "string"
+     },
+     "state_type": {
+      "enum": [
+       "belief",
+       "knowledge",
+       "intention",
+       "emotion",
+       "social_goal",
+       "none"
+      ]
+     },
+     "confidence": {
+      "enum": [
+       "high",
+       "medium",
+       "low"
+      ]
+     },
+     "alternatives": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "settled_by_later_line": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "needs_prior_context": {
+      "type": "boolean",
+      "description": "reading depends on what happened before this scene"
+     }
+    }
+   }
+  },
+  "dependencies": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "from_utt",
+     "to_utt",
+     "type",
+     "what"
+    ],
+    "properties": {
+     "from_utt": {
+      "type": "integer"
+     },
+     "to_utt": {
+      "type": "integer"
+     },
+     "type": {
+      "enum": [
+       "reply",
+       "reference",
+       "cause",
+       "knowledge_update",
+       "reaction"
+      ]
+     },
+     "what": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "events": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "utt",
+     "fact",
+     "actor"
+    ],
+    "properties": {
+     "utt": {
+      "type": "integer"
+     },
+     "fact": {
+      "type": "string"
+     },
+     "actor": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "flags": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "show_knowledge_needed",
+    "laugh_track_only_cue",
+    "sarcasm_spelled_out_at"
+   ],
+   "properties": {
+    "show_knowledge_needed": {
+     "type": "boolean"
+    },
+    "laugh_track_only_cue": {
+     "type": "boolean"
+    },
+    "sarcasm_spelled_out_at": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    }
+   }
+  }
+ }
+}

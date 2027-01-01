@@ -1,0 +1,16 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "gdqa_blind_v1.schema.json",
+ "type": "object", "additionalProperties": false,
+ "required": ["answer", "confidence", "relied_on", "reasoning_brief", "other_defensible_options", "answerable_from_clips", "issues"],
+ "properties": {
+  "answer": {"enum": ["A", "B", "C", "D", "cannot_determine"]},
+  "confidence": {"enum": ["high", "medium", "low"]},
+  "relied_on": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["utt", "modality", "clip_time_s"],
+   "properties": {"utt": {"type": "integer"}, "modality": {"type": "string"}, "clip_time_s": {"type": ["number", "null"]}}}},
+  "reasoning_brief": {"type": "string"},
+  "other_defensible_options": {"type": "array", "items": {"enum": ["A", "B", "C", "D"]}},
+  "answerable_from_clips": {"type": "boolean"},
+  "issues": {"type": "array", "items": {"type": "string"}}
+ }
+}

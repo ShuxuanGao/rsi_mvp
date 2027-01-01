@@ -1,0 +1,19 @@
+# Social-mind QA V1 (2026-11-28, approved by user: cap $3 list, gemini-3.8-flash for every call).
+# Evidence-first card -> question generation with in-scene distractors. Verifiers = gdqa_pilot_v1 (unchanged prompts/schemas).
+# Report: reports/social_mind_qa_mini_research.md. Writes only outputs/smqa_v1/.
+output_dir: outputs/smqa_v1
+shared_cache_dir: outputs/smqa_v1/cache
+max_questions_per_dialogue: 2        # upper bound only; 0 is fine
+dialogues:                            # windows reuse the line ranges checked in local_m2_v1 / gdqa smoke
+  - {id: 185, lines: [0, 11]}
+  - {id: 69,  lines: [0, 4]}
+  - {id: 157, lines: [0, 4]}
+  - {id: 161, lines: [9, 15]}
+  - {id: 894, lines: [36, 42]}
+  - {id: 109, lines: [0, 4]}
+budget: {max_api_calls: 120, max_total_tokens: 2000000, max_cost_usd: 3.0}
+teacher_override: {model: gemini-3.8-flash, price_in_per_m: 0.75, price_out_per_m: 3.75}
+max_output_tokens_by_task: {smqa_card: 32768, smqa_generate: 32768}
+# Decision rule changes vs gdqa decide() (user instruction 2026-11-28), everything else unchanged:
+#  - tom:single_utterance_inference is review, not hard (judged by human on social-mind reasoning + multimodal use)
+#  - question-only shortcut is hard only if every run is a confident hit (same rule as local_m2 decide_v2)

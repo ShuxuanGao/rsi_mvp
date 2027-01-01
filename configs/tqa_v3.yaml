@@ -1,0 +1,191 @@
+# Multimodal Social Mind Data Pipeline V3 — Track B (External Teacher-Driven Post-Training)
+# Strictly isolated from Track A (D:\omni_rsi autonomous RSI).
+# Safety latches: paid API calls and GPU execution are DISABLED by default.
+
+track:
+  track_id: track_b_external_teacher
+  data_origin: external_teacher_v3
+  student_base_model: Qwen2.5-Omni-7B
+  # Historical Track B Mixed-GRPO starting checkpoint (remote tom-gpu; verify hash/base before GPU launch)
+  checkpoint_lineage_ref: "tom-gpu:/dataset-2089190307977498624/gaoshuxuan/qwen25_mixed_grpo_20261201_083308/final"
+  checkpoint_lineage_verified_local: false
+  forbidden_track_a_root: "D:/omni_rsi"
+
+safety:
+  enable_paid_api: false       # MUST be flipped explicitly + CLI --approved to allow real API traffic
+  enable_gpu: false            # MUST remain false during Phase 0 offline implementation/tests
+  allow_auto_flip_training_eligible: false
+
+paths:
+  output_root: outputs/tqa_v3
+  registry_db: outputs/tqa_v3/registry.sqlite
+  registry_jsonl: outputs/tqa_v3/registry.jsonl
+  cache_dir: outputs/tqa_v3/cache
+  videos_dir: outputs/tqa_v3/videos
+  fingerprints_dir: outputs/tqa_v3/fingerprints
+  cost_dir: outputs/tqa_v3/cost
+  spotcheck_dir: outputs/tqa_v3/spotcheck_117
+  mintrec_root: "D:/dataset/MIntRec2.0"
+  mintrec_csv: "D:/dataset/MIntRec2.0/reports/annotation_audit/merged_annotations.csv"
+  intentbench_qa: "D:/dataset/IntentBench/qa.json"
+  intentbench_fp_dir: outputs/rsi_v1_leakcheck/fp/ib
+  atoms_ontology: "D:/omni_rsi/research/skill_annotation/ontology/atoms_v1.json"  # read-only reuse
+  pricing_yaml: configs/pricing_gemini.yaml
+  # Historical read-only sources for cache indexing & lineage
+  history_runs:
+    v1_pilot: outputs/tqa_pilot_v1
+    v1_scale_b01: outputs/tqa_scale_v1/batch_01
+    v2_history: outputs/tqa_v2/history
+    v2_batch_01: outputs/tqa_v2/batch_01
+    v2_batch_02: outputs/tqa_v2/batch_02
+    v2_batch_03: outputs/tqa_v2/batch_03
+    v2_export: outputs/tqa_v2/export/rlvr_train.jsonl
+    v2_videos: outputs/tqa_v2/videos
+
+coarse_filter:
+  split: train
+  min_lines: 6
+  max_lines: 25
+  min_speakers: 2
+  max_gap_s: 15.0
+  max_clip_total_s: 80.0
+  max_request_mb: 22.0
+  exclude_dialogues: [824, 826, 1088, 1146, 729, 195, 185, 302, 159, 405, 889, 122, 69, 157, 161, 894, 109]
+  # Tier R1 (mb>22MB only, re-encode shrinks <3MB): offline prep allowed for all 20
+  tier_r1_enabled: true
+  # Tier R2 (contiguous sub-window, gap<=15s, 6-25 lines, >=2 speakers, <=80s): strictly capped at 20 trial dialogues!
+  tier_r2_trial_limit: 20
+  tier_r2_seed: 20261208
+
+split_lock:
+  # Dialogue-level contiguous block holdout per show (explicitly excludes all 106 Round-1 RL dialogues).
+  # Limitation: MIntRec2.0 CSV lacks episode_id; contiguous Dialogue_id blocks approximate episode separation.
+  val_fraction_of_fresh_coarse: 0.16
+  target_val_dialogues_min: 55
+  target_val_dialogues_max: 75
+  seed: 20261208
+
+# Batch 1 fixed ATOMS v1 soft capability quotas (independent of Track A dynamic Skill Profile)
+capability_quotas:
+  mode: fixed_soft_target
+  weights:
+    intention: 0.20
+    emotion: 0.20
+    belief: 0.15
+    desire: 0.10
+    knowledge: 0.10
+    percept: 0.10
+    nonliteral_communication: 0.10
+    unmapped: 0.05
+
+pilot:
+  target_candidates_min: 60
+  target_candidates_max: 100
+  max_dialogues: 45
+  t3b_probe_target_min: 15
+  t3b_probe_target_max: 20
+  t3b_min_valid_rate_to_continue: 0.20
+  max_questions_per_dialogue: 2
+  max_valid_qas_per_dialogue_short: 2   # <12 lines
+  max_valid_qas_per_dialogue_rich: 3    # >=12 lines and >=4 candidate_points
+
+teacher:
+  provider: gemini
+  model: gemini-3.8-flash
+  base_url_env: ANTHROPIC_BASE_URL
+  api_key_env: RSI_TEACHER_API_KEY
+  api_key_env_fallback: ANTHROPIC_API_KEY
+  api_root: /v1beta
+  temperature: 0.2
+  timeout_s: 480
+  max_attempts: 2
+  backoff_s: 5.0
+  network_mode: direct
+  max_output_tokens_by_task:
+    tqa_annot: 16384
+    tqa_card: 32768
+    tqa_generate_v3: 32768
+    gdqa_text_qonly: 4096
+    tqa_transcript_ablation: 4096
+    student_blind: 8192
+    tqa_audit_v3: 16384
+    tqa_rewrite_v3: 8192
+  thinking_budget_by_task:
+    gdqa_text_qonly: 2048
+    tqa_transcript_ablation: 2048
+    tqa_rewrite_v3: 4096
+
+budget:
+  # Independent Track B global budget ledger (list USD; actual depends on real gateway billing)
+  global_max_list_usd: 75.0
+  global_max_api_calls: 6000
+  min_quota_remaining_usd: 50.0
+  price_in_per_m: 0.75
+  price_out_per_m: 3.75
+  derived_actual_ratio_reference: 0.25
+  batches:
+    pilot: {max_list_usd: 8.0, max_api_calls: 700, max_total_tokens: 12000000}
+    batch_01: {max_list_usd: 32.0, max_api_calls: 2500, max_total_tokens: 45000000}
+    batch_02: {max_list_usd: 35.0, max_api_calls: 2800, max_total_tokens: 50000000}
+
+verification:
+  # Explicit version switch: "v3" (default, legacy behavior preserved) | "v3.1" (S1 derangement + merged S3/VD + 1x Evidence Repair + 6-state gate)
+  gate_version: "v3"
+  qonly_runs: 2
+  transcript_ablation_runs: 2
+  transcript_ablation_av_sample_rate: 0.25
+  max_repairs: 1
+  repairable_prefixes: ["shortcut:", "locate:", "format:"]
+  option_length_ratio_max: 1.4
+  paraphrase_jaccard_max: 0.70
+  intra_dialogue_dedup_jaccard_max: 0.45
+  global_dedup_jaccard_max: 0.60
+  demo_max_words: 80
+  qonly_reject_audit_sample_rate: 0.20
+  breaker_consecutive_net_errors: 12
+  v31:
+    permutation_seed: 20261208
+    s1_prompt: gdqa_text_v31
+    s3_prompt: student_blind_v31
+    evidence_repair_prompt: tqa_evidence_repair_v31
+    enable_evidence_repair: true
+    max_evidence_repairs: 1
+    block_on_distractor_role_conflict: true
+    require_human_approval_for_final_export: true
+  stop:
+    min_valid_rate_over_decided: 0.25
+    min_decided_for_rate_check: 30
+    max_unresolved_call_share: 0.15
+
+video:
+  width: 640
+  height: 360
+  fps: 25
+  gap_s: 0.5
+  crf: 26
+
+fingerprint:
+  short_clip_fps: 2.0
+  min_run_frames_2fps: 2
+  hamming_max: 20
+  colour_mae_max: 12.0
+  sivbench_status: unchecked
+
+student_pilot:
+  # Interface specification only (enable_gpu=false blocks execution in Phase 0)
+  modes: ["direct", "evidence"]
+  initial_k_full_per_mode: 4       # 2 order_0 + 2 order_1 per mode = 8 full rollouts total
+  initial_k_blind_direct: 4        # 2 order_0 + 2 order_1
+  adaptive_extra_k: 4              # optional additional rollouts for borderline/all-0/all-1 items
+  adaptive_max_k_per_mode: 12
+  temperature: 0.8
+  top_p: 1.0
+  direct_max_new_tokens: 8
+  evidence_max_new_tokens: 128
+
+export:
+  seed: 20261208
+  # Separate eligibility rules: RLVR QA is never dropped solely because demonstration failed
+  rl_allow_tiers: ["valid_strict", "valid_standard"]
+  sft_allow_tiers: ["valid_strict"]
+  val_allow_tiers: ["valid_strict"]

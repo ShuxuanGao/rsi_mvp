@@ -1,0 +1,66 @@
+run_name: synth_targeted_v1
+output_dir: outputs/synth_targeted_v1
+parser_version: v2
+paths:
+  annotation: D:\dataset\MuMA-ToM\training_set\annotation.json
+  videos: D:\dataset\MuMA-ToM\training_set
+  prompts: prompts
+  schemas: schemas
+  outputs: outputs
+exclude:
+  muma_benchmark_videos_glob: D:/dataset/MuMA-ToM/videos/*.mp4
+  muma_benchmark_questions: D:/dataset/MuMA-ToM/questions.json
+  intentbench_videos_glob: D:/dataset/IntentBench/videos/*.mp4
+  intentbench_qa: D:/RSI/overlap_check/intentbench/qa.json
+  # used in earlier rounds (mvp_r1 / defect_entry) or reviewed unsuitable; avoid re-mining
+  previously_used_or_unsuitable: [840, 2312, 140, 144, 435, 187, 155, 346, 245, 424, 2388]
+screen:
+  min_valid_actions: 5
+  queue_size: 16            # reserve: candidates beyond the 10 generation slots replace videos that fail evidence screening
+targets:
+  action_purpose:
+    rationale: >-
+      Hypothesis clusters 'hidden_intent_goal' (social_reasoning 36, option_shortcut 13) and 'why'-type errors
+      (88 of 230). Silent MuMA video supports only purposes revealed by a later observed action.
+  knowledge_access:
+    rationale: >-
+      Hypothesis cluster 'belief_knowledge' (social_reasoning 23, option_shortcut 14). Only allowed when
+      information_visibility is supported by observed evidence.
+  # every question also carries a true-but-non-answer distractor: hypothesis cluster 'surface_keyword_match'
+  # (option_shortcut 80, social_reasoning 21).
+teacher:
+  provider: gemini
+  base_url_env: ANTHROPIC_BASE_URL
+  api_key_env: RSI_TEACHER_API_KEY
+  api_key_env_fallback: ANTHROPIC_API_KEY
+  api_root: /v1beta
+  models: {event_parser: gemini-3.8-flash, feasibility: gemini-3.8-flash, qa_generator: gemini-3.8-flash, verifier: gemini-3.8-flash}
+  input_mode: video
+  temperature: 0.2
+  max_output_tokens: 16384
+  timeout_s: 300
+  max_attempts: 3
+  backoff_s: 5.0
+network:
+  proxy: http://127.0.0.1:7890
+parser_v2:
+  max_state_bracket_s: 1.0
+pipeline:
+  max_generation_videos: 10   # videos that reach QA generation
+  max_qa_per_video: 2
+  n_text_only_trials: 2
+  evidence_frame_max_side: 768
+  max_evidence_frames_per_qa: 6
+  timestamp_tolerance_s: 1.0
+filters:
+  length_bias_ratio: 1.4
+  option_similarity_max: 0.9
+  question_dup_similarity: 0.85
+  eval_dup_similarity: 0.8
+pricing_unverified: {price_in_per_m: 0.5, price_out_per_m: 5.0}
+estimate:
+  video_tokens_per_s: 300     # conservative for budget reservation
+  out_tokens_video_call: 12000
+  out_tokens_text_call: 9000
+  failed_attempt_charge: 0.5
+budget: {max_api_calls: 400, max_total_tokens: 4000000, max_cost_usd: 5.0}

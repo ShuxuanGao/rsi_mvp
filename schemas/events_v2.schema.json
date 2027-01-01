@@ -1,0 +1,398 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "events_v2.schema.json",
+  "title": "Module A output v2: observable events with per-field evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "people",
+    "camera_segments",
+    "events",
+    "annotation_alignment",
+    "unknowns"
+  ],
+  "$defs": {
+    "conf": {
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ]
+    }
+  },
+  "properties": {
+    "people": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "person_id",
+          "appearance",
+          "first_seen_s",
+          "last_seen_s",
+          "confidence"
+        ],
+        "properties": {
+          "person_id": {
+            "type": "string",
+            "pattern": "^P[0-9]+$"
+          },
+          "appearance": {
+            "type": "string",
+            "minLength": 3
+          },
+          "first_seen_s": {
+            "type": "number",
+            "minimum": 0
+          },
+          "last_seen_s": {
+            "type": "number",
+            "minimum": 0
+          },
+          "confidence": {
+            "$ref": "#/$defs/conf"
+          }
+        }
+      }
+    },
+    "camera_segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "start_s",
+          "end_s",
+          "room",
+          "confidence"
+        ],
+        "properties": {
+          "start_s": {
+            "type": "number",
+            "minimum": 0
+          },
+          "end_s": {
+            "type": "number",
+            "minimum": 0
+          },
+          "room": {
+            "type": "string"
+          },
+          "confidence": {
+            "$ref": "#/$defs/conf"
+          }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "event_id",
+          "start_s",
+          "end_s",
+          "key_timestamp_s",
+          "room",
+          "people_visible",
+          "actor",
+          "action",
+          "object",
+          "state_change",
+          "observation",
+          "annotation_index",
+          "event_interval",
+          "visible_evidence_intervals"
+        ],
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "pattern": "^E[0-9]+$"
+          },
+          "start_s": {
+            "type": "number",
+            "minimum": 0
+          },
+          "end_s": {
+            "type": "number",
+            "minimum": 0
+          },
+          "key_timestamp_s": {
+            "type": "number",
+            "minimum": 0
+          },
+          "room": {
+            "type": "string"
+          },
+          "people_visible": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "pattern": "^(P[0-9]+|unknown)$"
+            }
+          },
+          "actor": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "value",
+              "evidence",
+              "confidence"
+            ],
+            "properties": {
+              "value": {
+                "type": "string",
+                "pattern": "^(P[0-9]+|unknown)$"
+              },
+              "evidence": {
+                "enum": [
+                  "observed",
+                  "inferred",
+                  "unknown"
+                ]
+              },
+              "confidence": {
+                "$ref": "#/$defs/conf"
+              }
+            }
+          },
+          "action": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "value",
+              "evidence",
+              "confidence"
+            ],
+            "properties": {
+              "value": {
+                "enum": [
+                  "enter_room",
+                  "leave_room",
+                  "walk_to",
+                  "reach",
+                  "grab",
+                  "put",
+                  "open",
+                  "close",
+                  "idle",
+                  "other"
+                ]
+              },
+              "evidence": {
+                "enum": [
+                  "observed",
+                  "inferred",
+                  "annotation_only"
+                ]
+              },
+              "confidence": {
+                "$ref": "#/$defs/conf"
+              }
+            }
+          },
+          "object": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "value",
+              "evidence",
+              "confidence"
+            ],
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "evidence": {
+                "enum": [
+                  "observed",
+                  "inferred",
+                  "annotation_only",
+                  "unknown",
+                  "none"
+                ]
+              },
+              "confidence": {
+                "$ref": "#/$defs/conf"
+              }
+            }
+          },
+          "state_change": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "object",
+                  "from",
+                  "to",
+                  "last_before_s",
+                  "first_after_s",
+                  "evidence",
+                  "confidence"
+                ],
+                "properties": {
+                  "object": {
+                    "type": "string"
+                  },
+                  "from": {
+                    "type": "string"
+                  },
+                  "to": {
+                    "type": "string"
+                  },
+                  "last_before_s": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "first_after_s": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "evidence": {
+                    "enum": [
+                      "observed",
+                      "inferred",
+                      "annotation_only"
+                    ]
+                  },
+                  "confidence": {
+                    "$ref": "#/$defs/conf"
+                  }
+                }
+              }
+            ]
+          },
+          "observation": {
+            "type": "string",
+            "minLength": 5
+          },
+          "annotation_index": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "event_interval": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "start_s",
+              "end_s"
+            ],
+            "properties": {
+              "start_s": {
+                "type": "number",
+                "minimum": 0
+              },
+              "end_s": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          },
+          "visible_evidence_intervals": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "start_s",
+                "end_s"
+              ],
+              "properties": {
+                "start_s": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "end_s": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "annotation_alignment": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "annotation_index",
+          "status",
+          "event_id",
+          "note"
+        ],
+        "properties": {
+          "annotation_index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "status": {
+            "enum": [
+              "matched",
+              "partially_visible",
+              "not_visible",
+              "contradicted",
+              "null_slot"
+            ]
+          },
+          "event_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "event_id",
+          "field",
+          "description"
+        ],
+        "properties": {
+          "event_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "field": {
+            "enum": [
+              "actor",
+              "action",
+              "object",
+              "state_change",
+              "person_identity",
+              "timing",
+              "other"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "minLength": 5
+          }
+        }
+      }
+    }
+  }
+}

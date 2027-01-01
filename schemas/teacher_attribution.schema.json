@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["primary_category", "secondary_categories", "evidence_refs", "student_error_hypothesis",
+               "confidence", "human_verification_items"],
+  "properties": {
+    "primary_category": {"enum": ["visual_perception", "audio_understanding", "event_tracking", "social_reasoning", "option_shortcut", "unknown"]},
+    "secondary_categories": {
+      "type": "array", "uniqueItems": true,
+      "items": {"enum": ["visual_perception", "audio_understanding", "event_tracking", "social_reasoning", "option_shortcut"]}
+    },
+    "evidence_refs": {"type": "array", "items": {"type": "integer", "minimum": 0}, "uniqueItems": true},
+    "student_error_hypothesis": {"type": "string"},
+    "confidence": {"enum": ["low", "medium", "high"]},
+    "human_verification_items": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["check", "start_s", "end_s"],
+        "properties": {"check": {"type": "string"},
+                       "start_s": {"type": ["number", "null"], "minimum": 0},
+                       "end_s": {"type": ["number", "null"], "minimum": 0}}
+      }
+    }
+  }
+}

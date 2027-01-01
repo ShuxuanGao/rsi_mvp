@@ -1,0 +1,64 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "verify_blind_v3.schema.json",
+ "title": "Module C1 output: blind answer from the video (no answer key, no parsed events)",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "answer",
+  "confidence",
+  "relied_timestamps_s",
+  "reasoning_brief",
+  "other_defensible_options",
+  "answerable_from_video",
+  "issues"
+ ],
+ "properties": {
+  "answer": {
+   "enum": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "cannot_determine"
+   ]
+  },
+  "confidence": {
+   "enum": [
+    "high",
+    "medium",
+    "low"
+   ]
+  },
+  "relied_timestamps_s": {
+   "type": "array",
+   "items": {
+    "type": "number",
+    "minimum": 0
+   }
+  },
+  "reasoning_brief": {
+   "type": "string"
+  },
+  "other_defensible_options": {
+   "type": "array",
+   "items": {
+    "enum": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   }
+  },
+  "answerable_from_video": {
+   "type": "boolean"
+  },
+  "issues": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ }
+}

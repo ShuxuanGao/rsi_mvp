@@ -1,0 +1,243 @@
+{
+  "video_id": "840",
+  "duration_s": 25.85,
+  "model": "gemini-3.8-flash",
+  "cached": false,
+  "cache_key": "5b4d8a92802b647c",
+  "people": [
+    {
+      "person_id": "P1",
+      "appearance": "Man with short brown hair, wearing a light blue button-down shirt and dark pants.",
+      "first_seen_s": 5.0,
+      "last_seen_s": 25.85,
+      "confidence": "high"
+    },
+    {
+      "person_id": "P2",
+      "appearance": "Woman with shoulder-length dark hair, wearing a green sleeveless top and a black skirt.",
+      "first_seen_s": 6.8,
+      "last_seen_s": 25.85,
+      "confidence": "high"
+    }
+  ],
+  "camera_segments": [
+    {
+      "start_s": 0.0,
+      "end_s": 6.8,
+      "room": "kitchen",
+      "confidence": "high"
+    },
+    {
+      "start_s": 6.8,
+      "end_s": 7.8,
+      "room": "living room",
+      "confidence": "high"
+    },
+    {
+      "start_s": 7.8,
+      "end_s": 25.85,
+      "room": "kitchen",
+      "confidence": "high"
+    }
+  ],
+  "events": [
+    {
+      "event_id": "E1",
+      "start_s": 5.0,
+      "end_s": 9.5,
+      "key_timestamp_s": 6.0,
+      "actor": "P1",
+      "action_type": "walk_to",
+      "object": "kitchen counter",
+      "object_source": "observed",
+      "room": "kitchen",
+      "state_change": null,
+      "people_visible": [
+        "P1"
+      ],
+      "observation": "P1 walks across the kitchen toward the back kitchen counter.",
+      "confidence": "high",
+      "source": "observed",
+      "annotation_index": null,
+      "uncertainty": "none"
+    },
+    {
+      "event_id": "E2",
+      "start_s": 6.8,
+      "end_s": 7.8,
+      "key_timestamp_s": 7.2,
+      "actor": "P2",
+      "action_type": "grab",
+      "object": "beer",
+      "object_source": "annotation_only",
+      "room": "living room",
+      "state_change": null,
+      "people_visible": [
+        "P2"
+      ],
+      "observation": "P2 bends down near the coffee table in the living room and grabs an object.",
+      "confidence": "medium",
+      "source": "both",
+      "annotation_index": 1,
+      "uncertainty": "The item held is small and partially obscured."
+    },
+    {
+      "event_id": "E3",
+      "start_s": 8.0,
+      "end_s": 12.0,
+      "key_timestamp_s": 10.0,
+      "actor": "P2",
+      "action_type": "enter_room",
+      "object": "kitchen",
+      "object_source": "observed",
+      "room": "kitchen",
+      "state_change": null,
+      "people_visible": [
+        "P1",
+        "P2"
+      ],
+      "observation": "P2 enters the kitchen through the doorway on the left.",
+      "confidence": "high",
+      "source": "both",
+      "annotation_index": 2,
+      "uncertainty": "none"
+    },
+    {
+      "event_id": "E4",
+      "start_s": 12.0,
+      "end_s": 16.5,
+      "key_timestamp_s": 14.5,
+      "actor": "P2",
+      "action_type": "walk_to",
+      "object": "fridge",
+      "object_source": "observed",
+      "room": "kitchen",
+      "state_change": null,
+      "people_visible": [
+        "P1",
+        "P2"
+      ],
+      "observation": "P2 walks between the dining tables toward the refrigerator.",
+      "confidence": "high",
+      "source": "both",
+      "annotation_index": 3,
+      "uncertainty": "none"
+    },
+    {
+      "event_id": "E5",
+      "start_s": 17.0,
+      "end_s": 19.5,
+      "key_timestamp_s": 19.0,
+      "actor": "P2",
+      "action_type": "open",
+      "object": "fridge",
+      "object_source": "observed",
+      "room": "kitchen",
+      "state_change": {
+        "object": "fridge",
+        "from": "closed",
+        "to": "open"
+      },
+      "people_visible": [
+        "P1",
+        "P2"
+      ],
+      "observation": "P2 pulls open the refrigerator door.",
+      "confidence": "high",
+      "source": "both",
+      "annotation_index": 4,
+      "uncertainty": "none"
+    },
+    {
+      "event_id": "E6",
+      "start_s": 19.5,
+      "end_s": 21.5,
+      "key_timestamp_s": 20.5,
+      "actor": "P2",
+      "action_type": "put",
+      "object": "beer",
+      "object_source": "annotation_only",
+      "room": "kitchen",
+      "state_change": null,
+      "people_visible": [
+        "P1",
+        "P2"
+      ],
+      "observation": "P2 places the item into the refrigerator.",
+      "confidence": "medium",
+      "source": "both",
+      "annotation_index": 5,
+      "uncertainty": "The item inside the hand is small and occluded by the person's body."
+    },
+    {
+      "event_id": "E7",
+      "start_s": 21.5,
+      "end_s": 24.5,
+      "key_timestamp_s": 23.5,
+      "actor": "P2",
+      "action_type": "close",
+      "object": "fridge",
+      "object_source": "observed",
+      "room": "kitchen",
+      "state_change": {
+        "object": "fridge",
+        "from": "open",
+        "to": "closed"
+      },
+      "people_visible": [
+        "P1",
+        "P2"
+      ],
+      "observation": "P2 pushes the refrigerator door closed.",
+      "confidence": "high",
+      "source": "both",
+      "annotation_index": 6,
+      "uncertainty": "none"
+    }
+  ],
+  "annotation_alignment": [
+    {
+      "annotation_index": 0,
+      "status": "not_visible",
+      "event_id": null,
+      "note": "Walking in the living room is not seen; the camera cuts to P2 already bending over near the table."
+    },
+    {
+      "annotation_index": 1,
+      "status": "matched",
+      "event_id": "E2",
+      "note": "P2 bends down and picks up an object from the table in the living room."
+    },
+    {
+      "annotation_index": 2,
+      "status": "matched",
+      "event_id": "E3",
+      "note": "P2 walks into the kitchen from the hallway."
+    },
+    {
+      "annotation_index": 3,
+      "status": "matched",
+      "event_id": "E4",
+      "note": "P2 walks across the kitchen toward the fridge."
+    },
+    {
+      "annotation_index": 4,
+      "status": "matched",
+      "event_id": "E5",
+      "note": "P2 opens the fridge."
+    },
+    {
+      "annotation_index": 5,
+      "status": "matched",
+      "event_id": "E6",
+      "note": "P2 puts the object inside the open fridge."
+    },
+    {
+      "annotation_index": 6,
+      "status": "matched",
+      "event_id": "E7",
+      "note": "P2 closes the fridge."
+    }
+  ],
+  "unknowns": []
+}

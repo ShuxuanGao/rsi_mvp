@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "verify_text.schema.json",
+  "title": "Module C2 output: text-only shortcut probe (no video)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["answer", "confidence", "reasoning_brief"],
+  "properties": {
+    "answer": {"enum": ["A", "B", "C", "cannot_determine"]},
+    "confidence": {"enum": ["high", "medium", "low"]},
+    "reasoning_brief": {"type": "string"}
+  }
+}

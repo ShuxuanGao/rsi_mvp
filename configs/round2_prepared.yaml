@@ -1,0 +1,57 @@
+run_name: rsi_round2_prepared
+parser_version: v2
+paths:
+  annotation: D:\dataset\MuMA-ToM\training_set\annotation.json
+  hf_tree: data/muma_train/tree.json
+  videos: D:\dataset\MuMA-ToM\training_set
+  prompts: prompts
+  schemas: schemas
+  outputs: outputs
+selection:
+- 155
+- 346
+control_videos:
+- 187
+teacher:
+  provider: gemini
+  base_url_env: ANTHROPIC_BASE_URL
+  api_key_env: ANTHROPIC_API_KEY
+  api_root: /v1beta
+  models:
+    event_parser: gemini-3.8-flash
+    feasibility: gemini-3.8-flash
+    qa_generator: gemini-3.8-flash
+    verifier: gemini-3.8-flash
+  input_mode: video
+  frames_fps: 1.0
+  frames_max_side: 768
+  temperature: 0.2
+  max_output_tokens: 16384
+  timeout_s: 300
+  max_attempts: 3
+  backoff_s: 3.0
+network:
+  proxy: http://127.0.0.1:7890
+parser_v2:
+  max_state_bracket_s: 1.0
+pipeline:
+  target_capabilities:
+  - event_sequence
+  - object_state_tracking
+  max_qa_per_video: 2
+  n_text_only_trials: 2
+  evidence_frame_max_side: 768
+  max_evidence_frames_per_qa: 6
+  timestamp_tolerance_s: 1.0
+  min_valid_annotation_actions: 3
+filters:
+  length_bias_ratio: 1.4
+  option_similarity_max: 0.9
+  question_dup_similarity: 0.85
+estimate:
+  video_tokens_per_s: 300
+  image_tokens_each: 520
+  price_in_per_m: 0.5
+  price_out_per_m: 5.0
+  billed_fraction: 0.25
+  thinking_tokens_per_call: 2000

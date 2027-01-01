@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "student_blind_v31.schema.json",
+  "title": "Track B V3.1: Student-condition blind video check with merged video-dependency diagnostics",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "anchor",
+    "anchor_time_s",
+    "answer",
+    "confidence",
+    "relied_on",
+    "reasoning_brief",
+    "other_defensible_options",
+    "answerable_from_video",
+    "issues",
+    "missing_in_text_qo",
+    "strongest_distractor",
+    "video_distinction_vs_strongest_distractor",
+    "template_shortcut_risk",
+    "template_shortcut_reason"
+  ],
+  "properties": {
+    "anchor": {"enum": ["unique", "several_candidates", "not_found"]},
+    "anchor_time_s": {"type": ["number", "null"]},
+    "answer": {"enum": ["A", "B", "C", "D", "cannot_determine"]},
+    "confidence": {"enum": ["high", "medium", "low"]},
+    "relied_on": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["time_s", "modality", "observation"],
+        "properties": {
+          "time_s": {"type": ["number", "null"]},
+          "modality": {"type": "string"},
+          "observation": {"type": "string"}
+        }
+      }
+    },
+    "reasoning_brief": {"type": "string"},
+    "other_defensible_options": {"type": "array", "items": {"enum": ["A", "B", "C", "D"]}},
+    "answerable_from_video": {"type": "boolean"},
+    "issues": {"type": "array", "items": {"type": "string"}},
+    "missing_in_text_qo": {"type": "array", "items": {"type": "string"}},
+    "strongest_distractor": {"enum": ["A", "B", "C", "D", null]},
+    "video_distinction_vs_strongest_distractor": {"type": "string"},
+    "template_shortcut_risk": {"enum": ["none", "low", "moderate", "high"]},
+    "template_shortcut_reason": {"type": "string"}
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "verify_audit.schema.json",
+  "title": "Module C3 output: claim-by-claim evidence audit against the video",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["claims", "identity_consistent", "temporal_order_correct", "answer_unique", "requires_unobservable_info", "issues"],
+  "properties": {
+    "claims": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["claim_id", "verdict", "checked_timestamp_s", "note"],
+        "properties": {
+          "claim_id": {"type": "string"},
+          "verdict": {"enum": ["supported", "unsupported", "contradicted", "cannot_see"]},
+          "checked_timestamp_s": {"type": ["number", "null"], "minimum": 0},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "identity_consistent": {"enum": ["yes", "no", "unclear"]},
+    "temporal_order_correct": {"enum": ["yes", "no", "unclear"]},
+    "answer_unique": {"enum": ["yes", "no", "unclear"]},
+    "requires_unobservable_info": {"enum": ["yes", "no", "unclear"]},
+    "issues": {"type": "array", "items": {"type": "string"}}
+  }
+}

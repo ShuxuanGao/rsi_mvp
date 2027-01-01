@@ -1,0 +1,16 @@
+# Scale-up driver for RLVR data (2026-11-29, user-approved: auto-run batches, $10 list per batch, $30 list total,
+# stop at >=100 standard-tier valid QA). Reuses tools/tqa_pilot.py unchanged; T3 paused; T1/T2 targeted + random.
+# Plan: reports/rlvr_qa_scaleup_plan_v1.md. Writes only outputs/tqa_scale_v1/.
+root: outputs/tqa_scale_v1
+pilot_dir: outputs/tqa_pilot_v1            # read-only source; never written
+target_valid: 100
+max_batches: 3
+batch: {n_annotate: 90, group_size: 15, seed_base: 20261130}
+budget: {per_batch_usd: 10.0, total_usd: 30.0, min_remaining_to_start_usd: 3.0, pilot_completion_usd: 1.0,
+         max_api_calls_per_batch: 1200, max_tokens_per_batch: 15000000}
+stop:
+  min_valid_per_dialogue: 0.5        # batch valid / carded dialogues
+  max_qonly_both_correct: 0.65       # pilot T1/T2 baseline was 20/37 = 0.54; stop only if clearly worse
+  max_cost_per_valid_usd: 0.30       # list price
+  max_failed_frac: 0.10              # non-budget CallFailed per stage
+  stop_on_budget_truncation: true

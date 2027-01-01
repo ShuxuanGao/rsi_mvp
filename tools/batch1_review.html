@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>RSI V1 Batch 1 人工审核</title>
+<style>
+  body { font-family: "Microsoft YaHei", system-ui, sans-serif; margin: 0; color: #222; background: #f6f6f6; }
+  header { background: #fff; border-bottom: 1px solid #ddd; padding: 8px 16px; display: flex; gap: 16px; align-items: center; }
+  header h1 { font-size: 16px; margin: 0; }
+  .tab { padding: 6px 12px; border: 1px solid #bbb; background: #fafafa; cursor: pointer; border-radius: 4px; }
+  .tab.on { background: #2b5fab; color: #fff; border-color: #2b5fab; }
+  main { display: flex; height: calc(100vh - 50px); }
+  nav { width: 240px; overflow-y: auto; background: #fff; border-right: 1px solid #ddd; }
+  nav div { padding: 8px 12px; border-bottom: 1px solid #eee; cursor: pointer; font-size: 13px; }
+  nav div.on { background: #e8eefa; }
+  nav .st { float: right; font-size: 12px; color: #888; }
+  nav .st.saved { color: #1a7f37; }
+  section { flex: 1; overflow-y: auto; padding: 12px 20px; }
+  .box { background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 12px; margin-bottom: 12px; }
+  video { width: 100%; max-width: 860px; background: #000; display: block; }
+  .ts button { margin: 4px 4px 0 0; }
+  .q { font-size: 16px; margin: 4px 0 10px; }
+  label.opt { display: block; padding: 6px 8px; margin: 4px 0; border: 1px solid #ddd; border-radius: 4px; cursor: pointer; }
+  label.opt.correct { border-color: #1a7f37; background: #eef8f0; }
+  label.opt.mine { outline: 2px solid #2b5fab; }
+  .dim { margin: 8px 0; }
+  .dim b { display: inline-block; width: 150px; }
+  .dim label { margin-right: 12px; font-size: 13px; }
+  .hidden { display: none; }
+  table { border-collapse: collapse; font-size: 13px; width: 100%; }
+  td, th { border: 1px solid #ddd; padding: 4px 6px; vertical-align: top; text-align: left; }
+  th { background: #f0f0f0; }
+  .muted { color: #777; font-size: 12px; }
+  .msg { margin-left: 12px; font-size: 13px; }
+  .msg.err { color: #b42318; } .msg.ok { color: #1a7f37; }
+  img.frame { height: 120px; margin: 4px; border: 1px solid #ccc; cursor: pointer; }
+  textarea { width: 100%; min-height: 70px; }
+  pre { white-space: pre-wrap; font-size: 12px; background: #f7f7f7; padding: 6px; margin: 4px 0; }
+  .warn { color: #9a6700; }
+</style>
+</head>
+<body>
+<header>
+  <h1>RSI V1 Batch 1 人工审核</h1>
+  <span class="tab on" id="tab-qa">QA 审核（6）</span>
+  <span class="tab" id="tab-parse">解析审查（777 / 353 / 191）</span>
+  <span>审核人 <input id="reviewer" size="10"></span>
+  <span class="muted">结果追加写入 outputs/rsi_v1_batch1/human_review.jsonl 和 parser_review.jsonl，原始数据只读</span>
+</header>
+<main>
+  <nav id="nav"></nav>
+  <section id="view"></section>
+</main>
+<script>
+"use strict";
+const DIM_LABEL = {
+  evidence_sufficiency: ["证据充分性", {sufficient: "充分", partial: "部分", insufficient: "不足", unsure: "不确定"}],
+  answer_uniqueness: ["答案唯一性", {unique: "唯一", multiple_defensible: "多个选项可辩护", no_correct_option: "无正确选项", unsure: "不确定"}],
+  genuine_tom: ["真正的 ToM 推理", {yes: "是", weak: "较弱", no_action_prediction: "否：下一动作预测", no_action_recognition: "否：动作识别", unsure: "不确定"}],
+  language_shortcut: ["语言捷径", {none: "无", possible: "可能有", present: "存在", unsure: "不确定"}],
+  capability_match: ["能力匹配", {match: "匹配", mismatch: "不匹配", unsure: "不确定"}],
+  cot_correctness: ["推理链正确性", {correct: "正确", minor_errors: "小错误", wrong: "错误", unsure: "不确定"}],
+};
+const VERDICT_LABEL = {accept: "合格", reject: "不合格", discuss: "待讨论"};
+const PV_LABEL = {parser_missed_actions: "解析漏检", parser_ok: "解析正常", annotation_mismatch: "annotation 与画面不符", discuss: "待讨论"};
+const ITEM_LABEL = {visible: ["画面中可见", {yes: "是", no: "否", unsure: "不确定"}],
+                    parser: ["Gemini 解析", {captured: "已捕获", missed: "漏检", wrong: "错误", unsure: "不确定"}]};
+
+let QA = [], PARSE = [], SAVED = {qa: {}, parse: {}}, mode = "qa", cur = 0;
+const state = {qa: {}, parse: {}};            // unsaved edits per item
+let dirty = false;
+
+const $ = (id) => document.getElementById(id);
+function el(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") e.className = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (v !== null && v !== undefined && v !== false) e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of kids.flat()) if (c !== null && c !== undefined) e.append(c instanceof Node ? c : String(c));
+  return e;
+}
+async function getJSON(u) { const r = await fetch(u); if (!r.ok) throw new Error(u + " " + r.status); return r.json(); }
+
+$("reviewer").value = localStorage.getItem("rsi_reviewer") || "";
+$("reviewer").addEventListener("change", () => localStorage.setItem("rsi_reviewer", $("reviewer").value.trim()));
+window.addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+$("tab-qa").onclick = () => switchMode("qa");
+$("tab-parse").onclick = () => switchMode("parse");
+
+function switchMode(m) {
+  if (dirty && !confirm("当前有未保存的修改，确定离开？")) return;
+  dirty = false; mode = m; cur = 0;
+  $("tab-qa").classList.toggle("on", m === "qa"); $("tab-parse").classList.toggle("on", m === "parse");
+  render();
+}
+
+async function init() {
+  const [q, p, s] = await Promise.all([getJSON("/api/qa"), getJSON("/api/parse"), getJSON("/api/reviews")]);
+  QA = q.items; PARSE = p.items; SAVED = s;
+  for (const it of QA) {
+    const sv = SAVED.qa[it.qa_id];
+    state.qa[it.qa_id] = sv ? {human_answer: sv.human_answer, locked: true, dimensions: {...sv.dimensions},
+                              verdict: sv.verdict, notes: sv.notes || ""} : {locked: false, dimensions: {}, notes: ""};
+  }
+  for (const it of PARSE) {
+    const sv = SAVED.parse[it.video_id];
+    state.parse[it.video_id] = sv ? {annotation_items: JSON.parse(JSON.stringify(sv.annotation_items || {})),
+                                     verdict: sv.verdict, notes: sv.notes || ""} : {annotation_items: {}, notes: ""};
+  }
+  render();
+}
+
+function renderNav() {
+  const nav = $("nav"); nav.replaceChildren();
+  const items = mode === "qa" ? QA : PARSE;
+  items.forEach((it, i) => {
+    const saved = mode === "qa" ? SAVED.qa[it.qa_id] : SAVED.parse[it.video_id];
+    const label = mode === "qa" ? `${i + 1}. video ${it.video_id}` : `video ${it.video_id}`;
+    const sub = mode === "qa" ? it.qa_id.replace("rsiv1_muma", "") : it.stratum;
+    nav.append(el("div", {class: i === cur ? "on" : "", onclick: () => {
+      if (dirty && !confirm("当前有未保存的修改，确定切换？")) return; dirty = false; cur = i; render(); }},
+      el("span", {class: "st" + (saved ? " saved" : "")}, saved ? "已保存" : "未审"),
+      label, el("br"), el("span", {class: "muted"}, sub)));
+  });
+}
+
+function videoBox(src, stamps, extra) {
+  const v = el("video", {src, controls: true, preload: "metadata"});
+  const seek = (t) => { v.currentTime = Math.max(0, t); v.play(); };
+  return [v, el("div", {class: "ts"}, extra || "", stamps.map(([t, lab]) =>
+    el("button", {onclick: () => seek(t), title: lab || ""}, `${t.toFixed(1)} s${lab ? " " + lab : ""}`))),
+    el("div", {}, el("button", {onclick: () => { v.playbackRate = v.playbackRate === 1 ? 0.5 : 1; }}, "0.5× / 1× 切换"),
+      el("button", {onclick: () => { v.pause(); v.currentTime = Math.max(0, v.currentTime - 0.5); }}, "后退 0.5 s"),
+      el("button", {onclick: () => { v.pause(); v.currentTime += 0.5; }}, "前进 0.5 s"),
+      el("span", {class: "muted"}, " 证据时间戳按钮会跳转并播放"))];
+}
+
+function radios(name, options, value, onchange, labels) {
+  return Object.keys(labels).filter((k) => options.includes(k)).map((k) =>
+    el("label", {}, el("input", {type: "radio", name, value: k, checked: value === k,
+      onchange: () => { onchange(k); dirty = true; }}), " " + labels[k]));
+}
+
+async function renderQA() {
+  const it = QA[cur], st = state.qa[it.qa_id], view = $("view");
+  view.replaceChildren();
+  const stamps = it.evidence_timestamps_s.map((t) => [t, ""]);
+  if (it.target_moment_s !== null && it.target_moment_s !== undefined) stamps.unshift([Number(it.target_moment_s), "（题目时刻）"]);
+  view.append(el("div", {class: "box"}, el("b", {}, `${it.qa_id}`), el("span", {class: "muted"},
+    `  视频 ${it.video_id}（${it.duration_s} s）  ${it.video_path}  目标能力：${it.target_capability}`),
+    ...videoBox(`/video/qa/${it.index}`, stamps, el("span", {class: "muted"}, "证据时间戳："))));
+
+  const qbox = el("div", {class: "box"}, el("div", {class: "q"}, it.question));
+  const optWrap = el("div");
+  const keys = [...Object.keys(it.options), "cannot_determine"];
+  const reveal = st.locked ? await getJSON(`/api/qa/${it.index}/reveal`) : null;
+  for (const k of keys) {
+    const text = k === "cannot_determine" ? "无法判断 / 没有正确选项" : `${k}. ${it.options[k]}`;
+    const cls = ["opt"]; if (reveal && reveal.answer === k) cls.push("correct"); if (st.human_answer === k) cls.push("mine");
+    optWrap.append(el("label", {class: cls.join(" ")}, el("input", {type: "radio", name: "ans", value: k,
+      checked: st.human_answer === k, disabled: st.locked, onchange: () => { st.human_answer = k; dirty = true; }}), " " + text,
+      reveal && reveal.answer === k ? "  ← Teacher 答案" : "",
+      reveal && reveal.distractor_roles[k] ? el("span", {class: "muted"}, `  [${reveal.distractor_roles[k]}]`) : ""));
+  }
+  qbox.append(optWrap);
+  if (!st.locked) {
+    qbox.append(el("button", {onclick: async () => {
+      if (!st.human_answer) { alert("请先选择你的答案"); return; }
+      if (!confirm("确认作答？确认后答案锁定，并显示 Teacher 的答案、推理链和自动核验。")) return;
+      st.locked = true; dirty = true; render(); }}, "确认作答，查看 Teacher 结果"),
+      el("span", {class: "muted"}, "  答案、推理链、证据描述和自动核验在作答前不会从服务器加载"));
+  } else {
+    qbox.append(el("div", {class: "muted"}, `你的答案：${st.human_answer}（已锁定）`));
+  }
+  view.append(qbox);
+  if (!reveal) return;
+
+  const qc = reveal.quality_checks;
+  const rv = el("div", {class: "box"}, el("h3", {}, "Teacher 答案、推理链与自动核验"),
+    el("div", {}, `子类：${reveal.subtype}；自动判定：`, el("b", {}, reveal.auto_verdict),
+      reveal.reject_reasons.length ? `；拒绝原因：${reveal.reject_reasons.join(", ")}` : ""),
+    el("div", {}, `心理状态目标：${reveal.episode.mental_state_target || ""}`),
+    el("h4", {}, "证据"), el("ul", {}, reveal.evidence.map((e) => el("li", {}, `${e.t_start}–${e.t_end} s：${e.description}`))),
+    el("h4", {}, "推理链"), el("ol", {}, reveal.cot.map((c) => el("li", {}, `[${c.kind}] ${c.claim}`,
+      el("span", {class: "muted"}, `  (${(c.timestamps_s || []).join(", ")} s)`)))),
+    el("h4", {}, "自动核验"),
+    el("table", {}, el("tr", {}, el("th", {}, "检查"), el("th", {}, "结果")),
+      el("tr", {}, el("td", {}, "盲答（看视频）"), el("td", {}, `${qc.blind.answer}（${qc.blind.confidence}）：${qc.blind.reasoning_brief || ""}`)),
+      el("tr", {}, el("td", {}, "纯文本作答 ×2（随机 25%）"), el("td", {}, qc.text_only.map((t) => t.mapped_answer || t.error).join(" / "))),
+      el("tr", {}, el("td", {}, "Claim 审核"), el("td", {}, el("pre", {}, JSON.stringify(qc.audit, null, 1)))),
+      el("tr", {}, el("td", {}, "ToM 降级检查"), el("td", {}, el("pre", {}, JSON.stringify(qc.tom, null, 1)))),
+      el("tr", {}, el("td", {}, "各维度失败项"), el("td", {}, el("pre", {}, JSON.stringify(reveal.check_dimensions, null, 1))))),
+    el("h4", {}, "证据帧"), el("div", {}, reveal.frames.map((f) => el("img", {class: "frame", src: `/frame/${it.index}/${f.i}`,
+      title: f.path, onclick: () => window.open(`/frame/${it.index}/${f.i}`)}))),
+    el("details", {}, el("summary", {}, "episode 原始字段"), el("pre", {}, JSON.stringify(reveal.episode, null, 1))));
+  view.append(rv);
+
+  const form = el("div", {class: "box"}, el("h3", {}, "人工标注"));
+  for (const [k, [lab, opts]] of Object.entries(DIM_LABEL)) {
+    form.append(el("div", {class: "dim"}, el("b", {}, lab), radios(`d_${k}`, Object.keys(opts), st.dimensions[k],
+      (v) => { st.dimensions[k] = v; }, opts)));
+  }
+  form.append(el("div", {class: "dim"}, el("b", {}, "最终结论"), radios("verdict", Object.keys(VERDICT_LABEL), st.verdict,
+    (v) => { st.verdict = v; }, VERDICT_LABEL)));
+  const notes = el("textarea", {placeholder: "备注：例如为什么是动作预测、哪个选项也说得通、时间戳哪里不对"});
+  notes.value = st.notes; notes.addEventListener("input", () => { st.notes = notes.value; dirty = true; });
+  const msg = el("span", {class: "msg"});
+  form.append(el("div", {}, "备注"), notes, el("div", {},
+    el("button", {onclick: () => saveQA(it, st, msg)}, "保存"), msg));
+  const sv = SAVED.qa[it.qa_id];
+  if (sv) form.append(el("div", {class: "muted"}, `上次保存：${sv.server_received_at}（${sv.reviewer}）。再次保存会追加一条新记录，以最新一条为准。`));
+  view.append(form);
+}
+
+async function post(url, rec, msg, onok) {
+  msg.className = "msg"; msg.textContent = "保存中…";
+  try {
+    const r = await fetch(url, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(rec)});
+    const j = await r.json();
+    if (!r.ok) { msg.className = "msg err"; msg.textContent = "未保存：" + (j.errors || [j.error]).join("；"); return; }
+    msg.className = "msg ok"; msg.textContent = `已写入 ${j.saved_to}（${j.at}）`;
+    dirty = false; onok(rec, j); renderNav();
+  } catch (e) { msg.className = "msg err"; msg.textContent = "未保存：服务器无响应（" + e.message + "）"; }
+}
+
+function saveQA(it, st, msg) {
+  const reviewer = $("reviewer").value.trim();
+  if (!reviewer) { msg.className = "msg err"; msg.textContent = "请在页面顶部填写审核人"; return; }
+  const rec = {qa_id: it.qa_id, video_id: it.video_id, reviewer, human_answer: st.human_answer,
+               answered_before_reveal: st.locked, dimensions: st.dimensions, verdict: st.verdict, notes: st.notes,
+               client_saved_at: new Date().toISOString()};
+  post("/api/review", rec, msg, (r, j) => { SAVED.qa[it.qa_id] = {...r, server_received_at: j.at}; });
+}
+
+function renderParse() {
+  const it = PARSE[cur], st = state.parse[it.video_id], view = $("view");
+  view.replaceChildren();
+  const stamps = it.events.map((e) => [Number(e.start_s), e.event_id]);
+  view.append(el("div", {class: "box"}, el("b", {}, `video ${it.video_id}`),
+    el("span", {class: "muted"}, `  ${it.stratum}  ${it.duration_s} s  ${it.path}  流水线结果：${it.pipeline_stop}`),
+    ...videoBox(`/video/parse/${cur}`, stamps, el("span", {class: "muted"}, "解析事件起点："))));
+
+  const align = {}; for (const a of it.annotation_alignment) align[a.annotation_index] = a;
+  const evById = {}; for (const e of it.events) evById[e.event_id] = e;
+  const tbl = el("table", {}, el("tr", {}, el("th", {}, "#"), el("th", {}, "annotation 动作（无时间戳，只作对照）"),
+    el("th", {}, "Gemini 自报对齐"), el("th", {}, "画面中可见？"), el("th", {}, "Gemini 解析"), el("th", {}, "备注")));
+  it.annotation.forEach((a, i) => {
+    const al = align[i]; const item = st.annotation_items[i] || (st.annotation_items[i] = {});
+    const ev = al && al.event_id ? evById[al.event_id] : null;
+    const note = el("input", {size: 18, value: item.note || ""});
+    note.addEventListener("input", () => { item.note = note.value; dirty = true; });
+    tbl.append(el("tr", {}, el("td", {}, i), el("td", {}, a === null || a === "" ? el("span", {class: "muted"}, "(null)") : a),
+      el("td", {}, al ? `${al.status}${al.event_id ? " → " + al.event_id : ""}` : el("span", {class: "warn"}, "无对齐记录"),
+        al && al.note ? el("div", {class: "muted"}, al.note) : "",
+        ev ? el("button", {onclick: () => { const v = view.querySelector("video"); v.currentTime = ev.start_s; v.play(); }}, `跳到 ${ev.start_s} s`) : ""),
+      el("td", {}, radios(`v_${i}`, Object.keys(ITEM_LABEL.visible[1]), item.visible, (v) => { item.visible = v; }, ITEM_LABEL.visible[1])),
+      el("td", {}, radios(`p_${i}`, Object.keys(ITEM_LABEL.parser[1]), item.parser, (v) => { item.parser = v; }, ITEM_LABEL.parser[1])),
+      el("td", {}, note)));
+  });
+  view.append(el("div", {class: "box"}, el("h3", {}, "annotation 动作逐项检查"),
+    el("div", {class: "muted"}, "null 行是 annotation 原有的空动作；没有填写的行不会写入记录。"), tbl));
+
+  const etbl = el("table", {}, el("tr", {}, ["事件", "时间 s", "人物", "动作", "物体", "状态变化", "描述"].map((h) => el("th", {}, h))));
+  for (const e of it.events) {
+    const f = (x) => x ? `${x.value}（${x.evidence}/${x.confidence}）` : "";
+    etbl.append(el("tr", {}, el("td", {}, el("button", {onclick: () => { const v = view.querySelector("video"); v.currentTime = e.start_s; v.play(); }}, e.event_id)),
+      el("td", {}, `${e.start_s}–${e.end_s}`), el("td", {}, f(e.actor)), el("td", {}, f(e.action)), el("td", {}, f(e.object)),
+      el("td", {}, e.state_change ? JSON.stringify(e.state_change) : ""), el("td", {}, e.observation || "")));
+  }
+  view.append(el("div", {class: "box"}, el("h3", {}, `Gemini 解析结果（${it.events.length} 个事件）`), etbl,
+    el("details", {}, el("summary", {}, "人物、镜头分段、unknowns、证据抽取说明"),
+      el("pre", {}, JSON.stringify({people: it.people, camera_segments: it.camera_segments, unknowns: it.unknowns,
+        evidence_notes: it.evidence_notes, evidence_rejected_subtypes: it.evidence_rejected_subtypes}, null, 1)))));
+
+  const msg = el("span", {class: "msg"});
+  const notes = el("textarea", {placeholder: "备注：例如抓取动作在哪一秒、物体是否太小看不清"});
+  notes.value = st.notes; notes.addEventListener("input", () => { st.notes = notes.value; dirty = true; });
+  const form = el("div", {class: "box"}, el("h3", {}, "结论"),
+    el("div", {class: "dim"}, el("b", {}, "整体判断"), radios("pverdict", Object.keys(PV_LABEL), st.verdict, (v) => { st.verdict = v; }, PV_LABEL)),
+    el("div", {}, "备注"), notes, el("div", {}, el("button", {onclick: () => saveParse(it, st, msg)}, "保存"), msg));
+  const sv = SAVED.parse[it.video_id];
+  if (sv) form.append(el("div", {class: "muted"}, `上次保存：${sv.server_received_at}（${sv.reviewer}）`));
+  view.append(form);
+}
+
+function saveParse(it, st, msg) {
+  const reviewer = $("reviewer").value.trim();
+  if (!reviewer) { msg.className = "msg err"; msg.textContent = "请在页面顶部填写审核人"; return; }
+  const items = {};
+  for (const [i, v] of Object.entries(st.annotation_items)) if (v.visible || v.parser || v.note) {
+    if (!v.visible || !v.parser) { msg.className = "msg err"; msg.textContent = `第 ${i} 行：“可见”和“解析”两项都要选`; return; }
+    items[i] = v;
+  }
+  const rec = {video_id: it.video_id, reviewer, annotation_items: items, verdict: st.verdict, notes: st.notes,
+               client_saved_at: new Date().toISOString()};
+  post("/api/parse_review", rec, msg, (r, j) => { SAVED.parse[it.video_id] = {...r, server_received_at: j.at}; });
+}
+
+function render() { renderNav(); (mode === "qa" ? renderQA() : renderParse()); }
+init().catch((e) => { $("view").textContent = "加载失败：" + e.message; });
+</script>
+</body>
+</html>

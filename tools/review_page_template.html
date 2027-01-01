@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>__TITLE__</title>
+<style>
+  :root { --bg:#fafafa; --card:#fff; --line:#ddd; --muted:#666; --acc:#1f5fbf; --ok:#2e7d32; --warn:#b26a00; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.5 system-ui, "Microsoft YaHei", sans-serif; background:var(--bg); color:#222; }
+  header { position:sticky; top:0; z-index:5; background:#fff; border-bottom:1px solid var(--line); padding:8px 16px;
+           display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  header .grow { flex:1; }
+  #layout { display:grid; grid-template-columns: 260px 1fr; min-height: calc(100vh - 50px); }
+  nav { border-right:1px solid var(--line); background:#fff; overflow:auto; max-height:calc(100vh - 50px); position:sticky; top:50px; }
+  nav button { display:block; width:100%; text-align:left; border:0; border-bottom:1px solid #eee; background:none; padding:6px 10px; cursor:pointer; font:inherit; }
+  nav button.active { background:#e8f0fd; }
+  nav .tag { font-size:11px; color:var(--muted); }
+  nav .done { color:var(--ok); font-weight:600; }
+  main { padding:16px; max-width:1300px; }
+  .grid { display:grid; grid-template-columns: minmax(380px, 1fr) minmax(380px, 1fr); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:12px; margin-bottom:12px; }
+  h2 { margin:0 0 6px; font-size:17px; } h3 { margin:0 0 8px; font-size:14px; }
+  video { width:100%; background:#000; border-radius:4px; }
+  .meta { color:var(--muted); font-size:12px; word-break:break-all; }
+  table { border-collapse:collapse; width:100%; } td, th { border:1px solid #eee; padding:4px 6px; vertical-align:top; text-align:left; }
+  .opt-gt { background:#e7f5e9; } .opt-st { background:#fdecea; } .opt-gt.opt-st { background:#fff3cd; }
+  .pill { display:inline-block; padding:0 6px; border-radius:10px; font-size:11px; border:1px solid var(--line); margin-left:4px; }
+  .ts { color:var(--acc); cursor:pointer; text-decoration:underline; white-space:nowrap; }
+  .cited { border-left:3px solid var(--acc); }
+  .doubt li { margin-bottom:4px; }
+  fieldset { border:1px solid var(--line); border-radius:4px; margin:0 0 10px; padding:6px 10px; }
+  legend { font-weight:600; padding:0 4px; }
+  label.r { margin-right:12px; white-space:nowrap; cursor:pointer; }
+  textarea, input[type=text] { width:100%; font:inherit; }
+  .savebar { display:flex; gap:8px; align-items:center; }
+  .status { font-size:12px; color:var(--muted); } .status.ok { color:var(--ok); } .status.warn { color:var(--warn); }
+  .banner { background:#fff3cd; border:1px solid #f0d58c; padding:6px 10px; border-radius:4px; margin-bottom:10px; display:none; }
+  button.primary { background:var(--acc); color:#fff; border:0; padding:6px 14px; border-radius:4px; cursor:pointer; }
+  button.sec { background:#fff; border:1px solid var(--line); padding:5px 10px; border-radius:4px; cursor:pointer; }
+</style>
+</head>
+<body>
+<header>
+  <strong>Teacher Diagnosis 人工复核</strong>
+  <span class="meta">所有 Teacher 标签均为 hypothesis；本页不调用任何 API</span>
+  <span class="grow"></span>
+  <label>Reviewer <input id="reviewer" type="text" style="width:120px" placeholder="姓名/ID"></label>
+  <span id="progress" class="status"></span>
+  <button class="sec" id="exportBtn" title="导出全部复核记录为 JSONL">导出 JSONL</button>
+</header>
+<div id="layout">
+  <nav id="nav"></nav>
+  <main id="main"></main>
+</div>
+<script>
+const CASES = /*__CASES__*/[];
+const SERVER = location.protocol.startsWith('http');
+const LS_KEY = 'teacher_review_v1';
+let reviews = {};      // case_id -> latest review record
+let current = 0;
+
+const FIELDS = [
+  ['gt_verdict', 'GT 判定', ['supported','ambiguous','incorrect','insufficient'],
+   {supported:'GT 被视频支持', ambiguous:'多个选项可接受', incorrect:'GT 错误', insufficient:'视频不足以判断'}],
+  ['evidence_verdict', 'Teacher 证据', ['verified','inaccurate','insufficient'],
+   {verified:'时间戳处可核实', inaccurate:'证据与视频不符/捏造', insufficient:'证据不足以支撑结论'}],
+  ['attribution_verdict', '归因假设', ['supported','unsupported','uncertain','not_applicable'],
+   {supported:'归因成立', unsupported:'归因不成立', uncertain:'无法判断', not_applicable:'无归因（未进入 Attribution）'}],
+];
+const CATS = ['visual_perception','audio_understanding','event_tracking','social_reasoning','option_shortcut','benchmark_defect','unknown'];
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const letter = s => String(s ?? '').trim().replace(/^\(/,'').replace(/[.)]+$/,'').toUpperCase();
+const fmt = t => t == null ? '?' : (Math.floor(t/60) + ':' + String((t%60).toFixed(1)).padStart(4,'0'));
+
+async function loadReviews() {
+  if (SERVER) {
+    try {
+      const r = await fetch('/api/reviews'); const rows = await r.json();
+      rows.forEach(x => { reviews[x.case_id] = x; });
+      return;
+    } catch (e) { banner('无法读取服务器复核记录：' + e); }
+  }
+  try { reviews = JSON.parse(localStorage.getItem(LS_KEY) || '{}'); } catch (e) { reviews = {}; }
+}
+
+function banner(msg) {
+  let b = document.getElementById('banner');
+  if (!b) { b = document.createElement('div'); b.id = 'banner'; b.className = 'banner'; document.getElementById('main').prepend(b); }
+  b.textContent = msg; b.style.display = 'block';
+}
+
+function renderNav() {
+  const nav = document.getElementById('nav');
+  nav.innerHTML = CASES.map((c, i) => {
+    const done = reviews[c.case_id];
+    return `<button data-i="${i}" class="${i===current?'active':''}">
+      <span class="${done?'done':''}">${done?'✔ ':''}${i+1}. ${esc(c.case_id)}</span><br>
+      <span class="tag">${esc(c.review_group)} · ${esc(c.question_type)}</span></button>`;
+  }).join('');
+  nav.querySelectorAll('button').forEach(b => b.onclick = () => { current = +b.dataset.i; render(); });
+  const n = CASES.filter(c => reviews[c.case_id]).length;
+  document.getElementById('progress').textContent = `已复核 ${n} / ${CASES.length}` + (SERVER ? '' : '（离线模式：保存在浏览器，请导出）');
+}
+
+function videoSrc(c) {
+  return SERVER ? `/video/${c.review_index}` : 'file:///' + c.video_path.replace(/\\/g, '/');
+}
+
+function render() {
+  const c = CASES[current]; renderNav();
+  const rv = reviews[c.case_id] || {};
+  const gt = letter(c.gt), st = letter(c.student), ba = letter(c.blind_answer), to = letter(c.text_only_answer);
+  const optRows = c.options.map((o, i) => {
+    const L = 'ABCDEFGHIJ'[i];
+    const oa = (c.option_assessment || []).find(a => letter(a.option) === L);
+    const cls = (L===gt?'opt-gt ':'') + (L===st?'opt-st':'');
+    const tags = [L===gt?'GT':'', L===st?'Student':'', L===ba?'Blind':'', L===to?'Text-only':'',
+                  (c.defensible_options||[]).map(letter).includes(L)?'defensible':''].filter(Boolean)
+                 .map(t => `<span class="pill">${t}</span>`).join('');
+    return `<tr class="${cls}"><td><b>${esc(o)}</b> ${tags}</td>
+      <td>${oa ? `<b>${esc(oa.verdict)}</b>: ${esc(oa.reason)}` : '<span class="meta">无</span>'}</td></tr>`;
+  }).join('');
+  const qm = c.question_moment;
+  const ev = (c.evidence || []).map(e => `<tr class="${e.cited_by_attribution?'cited':''}">
+      <td>${e.index}</td>
+      <td><span class="ts" data-t="${e.start_s}">${fmt(e.start_s)}–${fmt(e.end_s)}</span></td>
+      <td>${esc(e.modality)}<br><span class="meta">${esc(e.observability)}</span></td>
+      <td>${esc(e.observation)}<br><span class="meta">相关选项: ${esc((e.relevant_options||[]).join(','))}${e.cited_by_attribution?' · 被归因引用':''}</span></td>
+      <td><select data-ev="${e.index}">
+        ${['','verified','inaccurate','not_found','cannot_judge'].map(v => `<option value="${v}" ${(rv.evidence_items||{})[e.index]===v?'selected':''}>${v||'—'}</option>`).join('')}
+      </select></td></tr>`).join('');
+  const at = c.attribution;
+  const hv = at ? (at.human_verification_items || []).map(h =>
+      `<li>${h.start_s!=null?`<span class="ts" data-t="${h.start_s}">${fmt(h.start_s)}–${fmt(h.end_s)}</span> `:''}${esc(h.check)}</li>`).join('') : '';
+  const radios = FIELDS.map(([k, title, vals, desc]) => `<fieldset><legend>${title}</legend>
+      ${vals.map(v => `<label class="r"><input type="radio" name="${k}" value="${v}" ${rv[k]===v?'checked':''}> ${v}<span class="meta"> ${desc[v]}</span></label>`).join('<br>')}
+    </fieldset>`).join('');
+  document.getElementById('main').innerHTML = `
+  <div class="card">
+    <h2>${current+1}/${CASES.length} · ${esc(c.case_id)}</h2>
+    <div class="meta">question_id ${esc(c.question_id)} · video ${esc(c.video_id)} · ${esc(c.video_path)}<br>
+      source ${esc(c.source_file)} line ${c.source_line} · 抽样原因 ${esc(c.selection_reason)} · triage <b>${esc(c.triage)}</b>
+      ${c.failures && c.failures.length ? ' · 失败记录 ' + esc(c.failures.join(',')) : ''}</div>
+  </div>
+  <div class="grid">
+    <div>
+      <div class="card">
+        <video id="vid" controls preload="metadata" src="${videoSrc(c)}"></video>
+        <div class="meta">时长 ${c.duration_s ?? '?'}s · 点击蓝色时间戳跳转${SERVER?'':' · 离线模式下若视频无法播放，请用 tools/review_server.py 打开'}</div>
+        ${qm ? `<div style="margin-top:6px">问题时刻：<span class="ts" data-t="${qm.start_s}">${fmt(qm.start_s)}–${fmt(qm.end_s)}</span> ${esc(qm.description)}</div>` : ''}
+      </div>
+      <div class="card"><h3>问题（${esc(c.question_type)}）</h3><p><b>${esc(c.question)}</b></p>
+        <table><tr><th>选项</th><th>Blind Teacher 逐项判断</th></tr>${optRows}</table>
+        <p class="meta">GT <b>${esc(c.gt)}</b> · Student <b>${esc(c.student)}</b>（原始输出 ${esc(JSON.stringify(c.student_raw_output))}） ·
+          Blind <b>${esc(c.blind_answer)}</b>（${esc(c.blind_confidence)}） · Text-only <b>${esc(c.text_only_answer)}</b>
+          ${c.v1_pilot ? ` · V1(见GT) ${esc(c.v1_pilot.teacher_answer)} / ${esc(c.v1_pilot.gt_assessment)} / ${esc(c.v1_pilot.primary_category)}` : ''}</p>
+        ${c.text_only_reason ? `<p class="meta">Text-only 理由：${esc(c.text_only_reason)}</p>` : ''}
+        ${(c.option_defects||[]).length ? `<p><b>选项缺陷报告：</b>${c.option_defects.map(d => `${esc(d.type)}(${esc(d.options.join(','))}): ${esc(d.detail)}`).join('<br>')}</p>` : ''}
+      </div>
+      <div class="card"><h3>Gemini 诊断假设（未确认）</h3>
+        ${at ? `<p><b>${esc(at.primary_category)}</b> ${at.secondary_categories.length?'(+ '+esc(at.secondary_categories.join(', '))+')':''} · 置信度 ${esc(at.confidence)} · 引用证据 #${esc(at.evidence_refs.join(', #'))}</p>
+          <p>${esc(at.student_error_hypothesis)}</p><b>Teacher 建议核查</b><ul>${hv}</ul>`
+          : '<p class="meta">未进入 Attribution（blind triage 判断为 GT / 题目问题，或 blind 失败）。</p>'}
+      </div>
+    </div>
+    <div>
+      <div class="card"><h3>Blind 证据（勾选每条核查结果）</h3>
+        <table><tr><th>#</th><th>时间</th><th>模态</th><th>观察</th><th>核查</th></tr>${ev || '<tr><td colspan=5 class="meta">无证据</td></tr>'}</table>
+      </div>
+      <div class="card doubt"><h3>待核查疑点</h3><ul>${c.doubts.map(d => `<li>${esc(d)}</li>`).join('')}</ul></div>
+      <div class="card"><h3>复核结论</h3>
+        ${radios}
+        <fieldset><legend>复核者认为的错误类别（可选）</legend>
+          <select id="reviewer_category"><option value="">—</option>
+          ${CATS.map(v => `<option ${rv.reviewer_category===v?'selected':''}>${v}</option>`).join('')}</select>
+          &nbsp;复核者认为的正确答案 <input id="reviewer_answer" type="text" style="width:60px" value="${esc(rv.reviewer_answer||'')}" placeholder="A/B/…">
+        </fieldset>
+        <label>备注<textarea id="notes" rows="3">${esc(rv.notes||'')}</textarea></label>
+        <div class="savebar" style="margin-top:8px">
+          <button class="primary" id="saveBtn">保存并下一条</button>
+          <button class="sec" id="prevBtn">上一条</button><button class="sec" id="nextBtn">下一条</button>
+          <span id="saveStatus" class="status">${rv.saved_at ? '上次保存 ' + esc(rv.saved_at) + ' by ' + esc(rv.reviewer) : '未复核'}</span>
+        </div>
+      </div>
+    </div>
+  </div>`;
+  const vid = document.getElementById('vid');
+  document.querySelectorAll('.ts').forEach(t => t.onclick = () => { vid.currentTime = +t.dataset.t; vid.play(); });
+  document.getElementById('saveBtn').onclick = save;
+  document.getElementById('prevBtn').onclick = () => { if (current > 0) { current--; render(); } };
+  document.getElementById('nextBtn').onclick = () => { if (current < CASES.length-1) { current++; render(); } };
+  if (!at) { const na = document.querySelector('input[name=attribution_verdict][value=not_applicable]'); if (na && !rv.attribution_verdict) na.checked = true; }
+}
+
+async function save() {
+  const c = CASES[current];
+  const reviewer = document.getElementById('reviewer').value.trim();
+  const st = document.getElementById('saveStatus');
+  if (!reviewer) { st.textContent = '请先在顶部填写 Reviewer'; st.className = 'status warn'; return; }
+  const rec = { schema_version: 'human-review-v1', case_id: c.case_id, question_id: c.question_id, video_id: c.video_id,
+    review_index: c.review_index, review_group: c.review_group, reviewer, saved_at: new Date().toISOString(),
+    trace: c.trace, evidence_items: {} };
+  for (const [k] of FIELDS) {
+    const el = document.querySelector(`input[name=${k}]:checked`);
+    if (!el) { st.textContent = '三项结论都需选择'; st.className = 'status warn'; return; }
+    rec[k] = el.value;
+  }
+  document.querySelectorAll('select[data-ev]').forEach(s => { if (s.value) rec.evidence_items[s.dataset.ev] = s.value; });
+  rec.reviewer_category = document.getElementById('reviewer_category').value || null;
+  rec.reviewer_answer = document.getElementById('reviewer_answer').value.trim().toUpperCase() || null;
+  rec.notes = document.getElementById('notes').value;
+  try {
+    if (SERVER) {
+      const r = await fetch('/api/review', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(rec) });
+      if (!r.ok) throw new Error(await r.text());
+    }
+    reviews[c.case_id] = rec;
+    localStorage.setItem(LS_KEY, JSON.stringify(reviews));
+    localStorage.setItem(LS_KEY + ':reviewer', reviewer);
+    if (current < CASES.length-1) current++;
+    render();
+  } catch (e) { st.textContent = '保存失败：' + e; st.className = 'status warn'; }
+}
+
+document.getElementById('exportBtn').onclick = () => {
+  const lines = Object.values(reviews).map(r => JSON.stringify(r)).join('\n') + '\n';
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([lines], {type: 'application/x-ndjson'}));
+  a.download = 'reviews_export_' + new Date().toISOString().replace(/[:.]/g, '') + '.jsonl'; a.click();
+};
+
+(async () => {
+  document.getElementById('reviewer').value = localStorage.getItem(LS_KEY + ':reviewer') || '';
+  await loadReviews();
+  const first = CASES.findIndex(c => !reviews[c.case_id]);
+  current = first < 0 ? 0 : first;
+  render();
+})();
+</script>
+</body>
+</html>

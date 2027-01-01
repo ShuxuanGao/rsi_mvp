@@ -1,0 +1,16 @@
+# Targeted retrieval + QA pilot v1 (2026-11-29, user-approved: 60 text annotations, 30 AV cards, <=60 QA,
+# gemini-3.8-flash for every call, cap $4 list). Spec: reports/targeted_retrieval_qa_spec_v1.md. Writes only outputs/tqa_pilot_v1/.
+output_dir: outputs/tqa_pilot_v1
+mintrec_root: D:/dataset/MIntRec2.0
+mintrec_audit: D:/dataset/MIntRec2.0/reports/annotation_audit
+seed: 20261129
+n_annotate: 60
+group_size: 6
+max_questions_per_dialogue: 2
+workers: 4
+select: {min_lines: 6, max_lines: 25, min_speakers: 2, max_gap_s: 15.0, max_clip_total_s: 80, max_request_mb: 22}
+# already used in gdqa (12), local_m2 / smqa_v1 (5)
+exclude_dialogues: [824, 826, 1088, 1146, 729, 195, 185, 302, 159, 405, 889, 122, 69, 157, 161, 894, 109]
+budget: {max_api_calls: 600, max_total_tokens: 12000000, max_cost_usd: 4.0}
+teacher_override: {model: gemini-3.8-flash, price_in_per_m: 0.75, price_out_per_m: 3.75}
+max_output_tokens_by_task: {tqa_annot: 16384, tqa_card: 32768, tqa_generate: 32768}

@@ -1,0 +1,27 @@
+# Official Gemini API list prices (USD per 1M tokens, paid tier, Standard, not Batch).
+# Source: https://ai.google.dev/gemini-api/docs/pricing (snapshot saved at
+# outputs/rsi_v1_design/gemini_pricing_snapshot.html, fetched 2026-11-19).
+# These are list prices from Google, NOT what the tokenkey gateway actually bills. The gateway's
+# own billed figure comes from GET {ANTHROPIC_BASE_URL}/v1/usage (model_stats[].actual_cost),
+# recorded as before/after snapshots by rsi_mvp.cost.GatewayMeter.
+source_url: https://ai.google.dev/gemini-api/docs/pricing
+snapshot_date: "2026-11-19"
+models:
+  gemini-3.8-flash:
+    note: "Our pipeline model. Price doubles on 2027-01-01."
+    tiers:
+      - {until: "2026-12-31", input: 0.75, input_audio: 0.75, output: 3.75, cached_input: 0.075}
+      - {from: "2027-01-01", input: 1.50, input_audio: 1.50, output: 7.50, cached_input: 0.15}
+  gemini-3-flash-preview:
+    note: "Official 'Gemini 3 Flash Preview' (legacy). The gateway exposes models/gemini-3-flash; mapping to be confirmed via modelVersion."
+    tiers:
+      - {input: 0.50, input_audio: 1.00, output: 3.00, cached_input: 0.05}
+aliases:
+  gemini-3-flash: gemini-3-flash-preview   # official-name mapping is an assumption
+# Gateway facts measured 2026-11-19 (outputs/rsi_v1_batch1/cost/gateway_snapshots.jsonl):
+# - gateway list 'cost' for gemini-3.8-flash equals our list estimate to the cent (0.041485 vs 0.041485, 14 calls)
+# - gateway 'actual_cost' = 0.25 x list for both models (discounted key)
+# - gateway prices 'gemini-3-flash' at 0.75/3.75 (same as 3.8-flash), not at the official preview price
+#   0.50/3.00; modelVersion just echoes 'gemini-3-flash', so the underlying model is unconfirmed
+# - input_tokens in gateway = promptTokenCount - cachedContentTokenCount (implicit cache reads billed separately)
+# output price includes thinking tokens (official page: "Output price (including thinking tokens)")

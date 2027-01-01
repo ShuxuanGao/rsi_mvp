@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "capability-profile-v1"
+    },
+    "n_cases": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "status_counts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "unknown_error_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "confirmed_needs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "capability": {
+            "enum": [
+              "event_sequence",
+              "object_state_tracking",
+              "information_visibility",
+              "perspective",
+              "belief_tracking",
+              "social_goal"
+            ]
+          },
+          "error_type": {
+            "enum": [
+              "visual_perception",
+              "audio_dialogue",
+              "temporal_order",
+              "object_identity",
+              "state_tracking",
+              "perspective_access",
+              "belief_reasoning",
+              "goal_reasoning",
+              "answer_format",
+              "annotation_ambiguity"
+            ]
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "case_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "capability",
+          "error_type",
+          "count",
+          "case_ids"
+        ]
+      }
+    },
+    "denominator_note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "n_cases",
+    "status_counts",
+    "unknown_error_count",
+    "confirmed_needs",
+    "denominator_note"
+  ]
+}

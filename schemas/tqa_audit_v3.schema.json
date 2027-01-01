@@ -1,0 +1,117 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "tqa_audit_v3.schema.json",
+ "title": "Track B V3: Aligned multimodal QA + evidence_demo audit",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "claims",
+  "distractor_checks",
+  "identity_consistent",
+  "answer_unique",
+  "requires_gap_info",
+  "requires_show_knowledge",
+  "tests",
+  "n_independent_evidence",
+  "atoms_skills_judged",
+  "atoms_primary_judged",
+  "skill_match",
+  "demo_audit",
+  "notes"
+ ],
+ "properties": {
+  "claims": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["id", "verdict", "note"],
+    "properties": {
+     "id": {"type": "string"},
+     "verdict": {"enum": ["supported", "unsupported", "contradicted", "cannot_see"]},
+     "note": {"type": "string"}
+    }
+   }
+  },
+  "distractor_checks": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["label", "claimed_role", "role_holds", "note"],
+    "properties": {
+     "label": {"enum": ["A", "B", "C", "D"]},
+     "claimed_role": {
+      "enum": [
+       "true_fact_wrong_reason",
+       "wrong_person",
+       "wrong_time",
+       "wrong_cause",
+       "wrong_mind",
+       "transcript_reading",
+       "partial_evidence_trap"
+      ]
+     },
+     "role_holds": {"enum": ["yes", "no", "uncertain"]},
+     "note": {"type": "string"}
+    }
+   }
+  },
+  "identity_consistent": {"enum": ["yes", "no"]},
+  "answer_unique": {"enum": ["yes", "no"]},
+  "requires_gap_info": {"enum": ["yes", "no"]},
+  "requires_show_knowledge": {"enum": ["yes", "no"]},
+  "tests": {
+   "enum": [
+    "label_classification",
+    "explicit_statement",
+    "single_utterance_inference",
+    "cross_utterance_tom",
+    "cross_turn_grounding",
+    "action_or_event_recall",
+    "other"
+   ]
+  },
+  "n_independent_evidence": {"type": "integer", "minimum": 0},
+  "atoms_skills_judged": {
+   "type": "array",
+   "items": {
+    "enum": [
+     "intention",
+     "emotion",
+     "desire",
+     "belief",
+     "knowledge",
+     "percept",
+     "nonliteral_communication"
+    ]
+   }
+  },
+  "atoms_primary_judged": {
+   "enum": [
+    "intention",
+    "emotion",
+    "desire",
+    "belief",
+    "knowledge",
+    "percept",
+    "nonliteral_communication",
+    "unmapped"
+   ]
+  },
+  "skill_match": {"enum": ["yes", "no"]},
+  "demo_audit": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": ["faithful_to_video", "supports_answer", "no_hallucinated_cue", "concise_and_clean", "issues"],
+   "properties": {
+    "faithful_to_video": {"enum": ["yes", "no"]},
+    "supports_answer": {"enum": ["yes", "no"]},
+    "no_hallucinated_cue": {"enum": ["yes", "no"]},
+    "concise_and_clean": {"enum": ["yes", "no"]},
+    "issues": {"type": "array", "items": {"type": "string"}}
+   }
+  },
+  "notes": {"type": "string"}
+ }
+}

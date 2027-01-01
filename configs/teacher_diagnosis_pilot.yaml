@@ -1,0 +1,35 @@
+run_name: teacher_diagnosis_pilot_v1
+input_records: outputs/intentbench_defects_v2/diagnosis_records.jsonl
+output_dir: outputs/teacher_diagnosis_pilot_v1
+sampling:
+  seed: 20261117
+  n: 30
+  strata_field: question_type      # source_record.question_type
+  min_per_stratum: 1
+  one_case_per_video: true
+  smoke_n: 3
+teacher:
+  provider: gemini
+  base_url_env: ANTHROPIC_BASE_URL
+  # New key goes here first; falls back to the legacy var if unset. Values are never logged.
+  api_key_env: RSI_TEACHER_API_KEY
+  api_key_env_fallback: ANTHROPIC_API_KEY
+  api_root: /v1beta
+  model: gemini-3.8-flash
+  temperature: 0.2
+  max_output_tokens: 16384
+  timeout_s: 300
+  max_attempts: 2
+  backoff_s: 3.0
+network:
+  proxy: http://127.0.0.1:7890
+media:
+  inline_limit_mb: 18          # larger videos get an audio-preserving 480p copy
+budget:                        # per invocation; cumulative across resumes is checked via requests.jsonl
+  max_api_calls: 40            # includes retries and connectivity checks
+  max_total_tokens: 1500000
+  max_cost_usd: 3.0
+  est_tokens_per_video_s: 300  # pre-call estimate only
+pricing_unverified:            # same as configs/round2_prepared.yaml; NOT verified for this proxy
+  price_in_per_m: 0.5
+  price_out_per_m: 5.0         # thinking tokens billed as output

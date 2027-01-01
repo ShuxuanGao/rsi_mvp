@@ -1,0 +1,111 @@
+{
+  "videos": [
+    {
+      "video_id": "155",
+      "duration_s": 36.75,
+      "video_tokens": 11025,
+      "calls_max": 11,
+      "input_tokens_max": 74484,
+      "output_tokens_max": 31080,
+      "by_call": [
+        {
+          "task": "event_parser",
+          "n": 1,
+          "in_each": 14617,
+          "out_each": 5600
+        },
+        {
+          "task": "feasibility",
+          "n": 1,
+          "in_each": 4754,
+          "out_each": 3500
+        },
+        {
+          "task": "qa_generator",
+          "n": 1,
+          "in_each": 5759,
+          "out_each": 3600
+        },
+        {
+          "task": "verify_blind",
+          "n": 2,
+          "in_each": 11691,
+          "out_each": 2350
+        },
+        {
+          "task": "verify_text",
+          "n": 4,
+          "in_each": 391,
+          "out_each": 2120
+        },
+        {
+          "task": "verify_audit",
+          "n": 2,
+          "in_each": 12204,
+          "out_each": 2600
+        }
+      ]
+    },
+    {
+      "video_id": "346",
+      "duration_s": 20.05,
+      "video_tokens": 6015,
+      "calls_max": 11,
+      "input_tokens_max": 47804,
+      "output_tokens_max": 30280,
+      "by_call": [
+        {
+          "task": "event_parser",
+          "n": 1,
+          "in_each": 9577,
+          "out_each": 4800
+        },
+        {
+          "task": "feasibility",
+          "n": 1,
+          "in_each": 3954,
+          "out_each": 3500
+        },
+        {
+          "task": "qa_generator",
+          "n": 1,
+          "in_each": 4959,
+          "out_each": 3600
+        },
+        {
+          "task": "verify_blind",
+          "n": 2,
+          "in_each": 6681,
+          "out_each": 2350
+        },
+        {
+          "task": "verify_text",
+          "n": 4,
+          "in_each": 391,
+          "out_each": 2120
+        },
+        {
+          "task": "verify_audit",
+          "n": 2,
+          "in_each": 7194,
+          "out_each": 2600
+        }
+      ]
+    }
+  ],
+  "calls_max": 22,
+  "calls_min": 6,
+  "input_tokens_max": 122288,
+  "output_tokens_max": 61360,
+  "list_cost_usd_max": 0.368,
+  "billed_cost_usd_max": 0.092,
+  "retry_worst_case_factor": 3,
+  "assumptions": {
+    "video_tokens_per_s": 300,
+    "image_tokens_each": 520,
+    "price_in_per_m": 0.5,
+    "price_out_per_m": 5.0,
+    "billed_fraction": 0.25,
+    "thinking_tokens_per_call": 2000
+  }
+}

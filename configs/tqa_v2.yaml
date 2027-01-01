@@ -1,0 +1,27 @@
+# TQA V2 production (user-approved 2026-11-30): natural-language locating, student-condition blind check,
+# history repair of the 40 V1 valid QA, batches until >=100 valid V2 QA with >=60 new. Driver: tools/tqa_v2.py.
+# Writes only outputs/tqa_v2/. V1 configs, prompts, code and outputs are read only.
+root: outputs/tqa_v2
+target_valid_total: 100
+target_valid_new: 60
+batch: {n_annotate: 100, seed_base: 20261300, t2_share: 0.5, max_questions_per_dialogue: 2}
+max_batches: 4                        # remaining coarse pool after V1 is ~394 dialogues
+workers: 4
+# Budget: user removed the $10/batch limit and the $300 shared-quota floor. Kept: per-request cost accounting,
+# a runaway guard per run, and a real-quota floor so a run stops before the shared key is exhausted.
+run_budget: {max_api_calls: 4000, max_total_tokens: 40000000, max_cost_usd: 40.0}   # list price, per run dir
+min_quota_remaining_usd: 5.0
+stop: {min_valid_rate: 0.05, consecutive_low_batches: 2,
+       max_unresolved_call_share: 0.2}   # 11-30: share is max(dialogue share, question share); low yield counts decided questions only
+# 11-30 outage (DNS down 08:23-08:44 UTC): a batch counted the outage as low yield. Now a batch whose questions are
+# mostly incomplete_call stops the run as an API failure and never advances to a new batch.
+breaker_consecutive_net_errors: 24    # V2 only: consecutive connection/timeout failures across workers -> abort the stage
+repair: {history_attempts: 2, new_attempts: 1,
+         repairable_prefixes: ["shortcut:", "locate:", "format:", "correctness:"]}
+video: {width: 640, height: 360, fps: 25, gap_s: 0.5, crf: 26}
+dedup_jaccard: 0.6
+export_seed: 20261130
+sample_dir: outputs/tqa_rewrite_sample_v1     # reuse the 10 verified rewrite samples (read only)
+# 2026-11-30 netdiag (outputs/tqa_v2_netdiag): proxy 127.0.0.1:7890 cut a 93 s generate call at 60.5 s; direct with
+# trust_env=False returned 200. direct = V2 teacher + gateway meter use httpx.Client(trust_env=False), no proxy.
+network: {mode: direct}

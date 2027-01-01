@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "question_id",
+    "video_id",
+    "source",
+    "problem_type",
+    "question",
+    "options",
+    "ground_truth",
+    "prediction",
+    "raw_output",
+    "status"
+  ],
+  "properties": {
+    "question_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "video_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "const": "Socialiq"
+    },
+    "problem_type": {
+      "const": "multiple choice"
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1
+    },
+    "options": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "string"
+      }
+    },
+    "prediction": {
+      "type": "string",
+      "minLength": 1
+    },
+    "raw_output": {
+      "type": "string"
+    },
+    "ground_truth": {
+      "type": "string",
+      "pattern": "^[A-Z]$"
+    },
+    "status": {
+      "const": "wrong"
+    }
+  }
+}

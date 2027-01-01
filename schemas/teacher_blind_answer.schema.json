@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["question_moment", "evidence", "option_assessment", "answer", "defensible_options",
+               "answer_confidence", "option_defects"],
+  "properties": {
+    "question_moment": {
+      "type": "object", "additionalProperties": false, "required": ["start_s", "end_s", "description"],
+      "properties": {"start_s": {"type": "number", "minimum": 0}, "end_s": {"type": "number", "minimum": 0},
+                     "description": {"type": "string"}}
+    },
+    "evidence": {
+      "type": "array", "minItems": 1, "maxItems": 8,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["start_s", "end_s", "modality", "observation", "observability", "relevant_options"],
+        "properties": {
+          "start_s": {"type": "number", "minimum": 0}, "end_s": {"type": "number", "minimum": 0},
+          "modality": {"enum": ["visual", "audio", "visual+audio"]},
+          "observation": {"type": "string"},
+          "observability": {"enum": ["clear", "partial", "unclear"]},
+          "relevant_options": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "option_assessment": {
+      "type": "array", "minItems": 2,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["option", "verdict", "reason"],
+        "properties": {"option": {"type": "string"},
+                       "verdict": {"enum": ["supported", "partially_supported", "contradicted", "not_addressed"]},
+                       "reason": {"type": "string"}}
+      }
+    },
+    "answer": {"type": "string"},
+    "defensible_options": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "answer_confidence": {"enum": ["low", "medium", "high"]},
+    "option_defects": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["type", "options", "detail"],
+        "properties": {"type": {"enum": ["duplicate_options", "non_answer_option", "wrong_entity", "unclear_question", "other"]},
+                       "options": {"type": "array", "items": {"type": "string"}},
+                       "detail": {"type": "string"}}
+      }
+    }
+  }
+}

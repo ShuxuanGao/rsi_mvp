@@ -1,0 +1,59 @@
+# Local badcase-guided video retrieval, K=5 feasibility (2026-11-24). Approved: gemini-4-neon, hard cap $15 list price.
+input_records: outputs/intentbench_defects_v2/diagnosis_records.jsonl
+neon_dir: outputs/teacher_diagnosis_neon_v1            # current attribution version (read-only)
+old_dir: outputs/teacher_diagnosis_full_v1             # gemini-3.8-flash version (read-only, comparison only)
+mintrec_audit: D:/dataset/MIntRec2.0/reports/annotation_audit
+output_dir: outputs/local_k5_v1
+shared_cache_dir: outputs/local_k5_v1/cache
+teacher:
+  base_url_env: ANTHROPIC_BASE_URL
+  api_key_env: RSI_TEACHER_API_KEY
+  api_key_env_fallback: ANTHROPIC_API_KEY
+  api_root: /v1beta
+  model: gemini-4-neon
+  temperature: 0.2
+  max_output_tokens: 32768     # signature calls think heavily; truncation is billed, so leave room
+  timeout_s: 480
+  max_attempts: 3
+  backoff_s: 5.0
+network:
+  proxy: http://127.0.0.1:7890
+pricing_unverified:            # gateway list price, solved 2026-11-23 (in $3/M, out+thinking $15/M)
+  price_in_per_m: 3.0
+  price_out_per_m: 15.0
+estimate:
+  video_tokens_per_s: 115
+  out_tokens_video_call: 9000
+  out_tokens_text_call: 6000
+  failed_attempt_charge: 0.5
+budget: {max_api_calls: 80, max_total_tokens: 2500000, max_cost_usd: 15.0}
+workers: 4
+prompts:
+  signature: {name: k5_signature_v1, schema: k5_signature_v1, version: sig-v1}
+  synthesis: {name: k5_synthesis_v1, schema: k5_synthesis_v1, version: syn-v1}
+  verify: {name: k5_mintrec_verify_v1, schema: k5_mintrec_verify_v1, version: mver-v2}
+# shortlist: recalled from the 318 neon candidates by STRUCTURE (the question or options contrast a displayed stance
+# with an underlying one: sarcasm / pretending / acting / feigning / joking / lying / convinced), answer key not a
+# meta-answer, one case per video. 12 in the target structure + 2 structural controls from a different structure
+# (reaction-to-another's-speech with hesitation). K=5 is chosen AFTER the signatures, from signature fields only.
+shortlist:
+  - MlteErDn4to_q2_0
+  - uk0Ntd8lJ98_q4_0
+  - zzERcgFrTrA_q4_0
+  - yIhH-_BXPr8_q3_9
+  - SQ8aRKG9660_q2_0
+  - Tfw2mq2wJls_q6_0
+  - b0yONlMjxjs_q23_0
+  - 2c_nei61mQQ_q10_0
+  - o7Ax6SRTGks_q1_9
+  - n6-ef_YHeJU_q6_0
+  - ZyIQkgixS_o_q2_8
+  - ApExci9PnNM_q1_0
+controls:
+  - KvbeKlGeNRU_q9_0
+  - PjBxYw4SJVg_q2_0
+verify:
+  max_dialogues: 15
+  max_clips: 22
+  max_clip_total_s: 70
+  max_request_mb: 22

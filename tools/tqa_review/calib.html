@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>TQA 人工校准（40 题）</title><link rel="stylesheet" href="/calib.css"></head>
+<body>
+<header>
+  <h1>TQA 人工校准</h1>
+  <select id="pick"></select><button id="prev">← 上一题</button><button id="next">下一题 →</button>
+  <button id="resume">跳到未完成</button>
+  <div class="bar"><div id="barfill"></div></div><span id="prog" class="muted"></span>
+  <span class="sp"></span>
+  <span id="saved" class="muted"></span>
+  审核者 <input id="reviewer" size="8"> <a href="/api/export.jsonl">导出 JSONL</a>
+</header>
+<main>
+  <section id="left"></section>
+  <section id="right"></section>
+</main>
+<script src="/calib.js"></script>
+</body>
+</html>

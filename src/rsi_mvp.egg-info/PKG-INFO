@@ -1,0 +1,9 @@
+Metadata-Version: 2.4
+Name: rsi-mvp
+Version: 0.1.0
+Summary: RSI round-1 MVP: MuMA-ToM training videos -> evidence-grounded, independently verified QA
+Requires-Python: >=3.10
+Requires-Dist: httpx>=0.27
+Requires-Dist: jsonschema>=4.20
+Requires-Dist: opencv-python>=4.8
+Requires-Dist: pyyaml>=6

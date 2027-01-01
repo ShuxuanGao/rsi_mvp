@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "diagnosis-v1"
+    },
+    "case_id": {
+      "type": "string"
+    },
+    "evaluation_only": {
+      "const": true
+    },
+    "training_eligible": {
+      "const": false
+    },
+    "source_record": {
+      "type": "object"
+    },
+    "video": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "exists": {
+          "type": "boolean"
+        },
+        "sha256": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "manifest_hash_match": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "path",
+        "exists",
+        "sha256",
+        "manifest_hash_match"
+      ]
+    },
+    "diagnosis": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "pending_diagnosis",
+            "unknown",
+            "confirmed"
+          ]
+        },
+        "error_type": {
+          "enum": [
+            "unknown",
+            "visual_perception",
+            "audio_dialogue",
+            "temporal_order",
+            "object_identity",
+            "state_tracking",
+            "perspective_access",
+            "belief_reasoning",
+            "goal_reasoning",
+            "answer_format",
+            "annotation_ambiguity"
+          ]
+        },
+        "capability": {
+          "enum": [
+            "event_sequence",
+            "object_state_tracking",
+            "information_visibility",
+            "perspective",
+            "belief_tracking",
+            "social_goal",
+            "unknown"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "modality": {
+                "enum": [
+                  "video",
+                  "audio",
+                  "text",
+                  "metadata"
+                ]
+              },
+              "timestamp_s": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "claim": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "modality",
+              "timestamp_s",
+              "claim"
+            ]
+          }
+        },
+        "rationale": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reviewer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "error_type",
+        "capability",
+        "evidence",
+        "rationale",
+        "reviewer"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source_file": {
+          "type": "string"
+        },
+        "source_sha256": {
+          "type": "string"
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "source_file",
+        "source_sha256",
+        "line"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "case_id",
+    "evaluation_only",
+    "training_eligible",
+    "source_record",
+    "video",
+    "diagnosis",
+    "provenance"
+  ]
+}

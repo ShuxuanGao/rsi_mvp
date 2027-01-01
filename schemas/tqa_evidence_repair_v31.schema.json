@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tqa_evidence_repair_v31.schema.json",
+  "title": "Track B V3.1: Targeted single-attempt Evidence & Demo repair",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["evidence", "evidence_demo", "repair_rationale"],
+  "properties": {
+    "evidence": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "utt", "modality", "clip_time_s", "observation"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^e[1-9][0-9]*$"},
+          "utt": {"type": "integer", "minimum": 0},
+          "modality": {"enum": ["speech_content", "prosody", "face", "gesture_body", "scene_context"]},
+          "clip_time_s": {"type": "number", "minimum": 0},
+          "observation": {"type": "string", "minLength": 5}
+        }
+      }
+    },
+    "evidence_demo": {"type": "string", "minLength": 15, "maxLength": 600},
+    "repair_rationale": {"type": "string", "minLength": 10}
+  }
+}

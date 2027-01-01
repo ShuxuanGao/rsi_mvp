@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "verify_tom_v3.schema.json",
+  "type": "object", "additionalProperties": false,
+  "required": ["tests", "declared_capability_matches", "window_only_answer", "window_only_confidence",
+               "later_events_needed", "n_independent_events_needed", "reason"],
+  "properties": {
+    "tests": {"enum": ["action_recognition", "intention", "belief_knowledge", "other"]},
+    "declared_capability_matches": {"type": "boolean"},
+    "window_only_answer": {"enum": ["A", "B", "C", "D", "cannot_determine"]},
+    "window_only_confidence": {"enum": ["high", "medium", "low"]},
+    "later_events_needed": {"type": "boolean"},
+    "n_independent_events_needed": {"type": "integer", "minimum": 0},
+    "reason": {"type": "string"}
+  }
+}

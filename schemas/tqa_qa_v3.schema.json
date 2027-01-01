@@ -1,0 +1,165 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "tqa_qa_v3.schema.json",
+ "title": "Track B V3: ATOMS & Mechanism-conditioned QA generator output",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["questions", "skipped"],
+ "properties": {
+  "questions": {
+   "type": "array",
+   "maxItems": 3,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "qid",
+     "slot",
+     "opportunity_id",
+     "primary_skill",
+     "skills",
+     "question_mechanism",
+     "is_t3b_probe",
+     "question",
+     "options",
+     "answer",
+     "evidence",
+     "evidence_demo",
+     "modality_requirement",
+     "modality_reason",
+     "speakers_involved",
+     "gap_dependency",
+     "card_entries",
+     "anchor_utts"
+    ],
+    "properties": {
+     "qid": {"type": "string", "pattern": "^q[0-9]+$"},
+     "slot": {"type": "integer", "minimum": 1},
+     "opportunity_id": {"type": "string", "minLength": 2},
+     "pair_id": {"type": ["string", "null"]},
+     "primary_skill": {
+      "enum": [
+       "intention",
+       "emotion",
+       "desire",
+       "belief",
+       "knowledge",
+       "percept",
+       "nonliteral_communication",
+       "unmapped"
+      ]
+     },
+     "skills": {
+      "type": "array",
+      "items": {
+       "enum": [
+        "intention",
+        "emotion",
+        "desire",
+        "belief",
+        "knowledge",
+        "percept",
+        "nonliteral_communication"
+       ]
+      }
+     },
+     "question_mechanism": {
+      "enum": [
+       "answer_alignment",
+       "entity_swap",
+       "temporal_swap",
+       "causal_swap",
+       "mental_state_swap",
+       "partial_evidence",
+       "minimal_contrastive_pair"
+      ]
+     },
+     "is_t3b_probe": {"type": "boolean"},
+     "question": {"type": "string", "minLength": 10},
+     "options": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": ["label", "text", "role", "ruled_out_by", "fact_ids"],
+       "properties": {
+        "label": {"enum": ["A", "B", "C", "D"]},
+        "text": {"type": "string", "minLength": 2},
+        "role": {
+         "enum": [
+          "correct",
+          "true_fact_wrong_reason",
+          "wrong_person",
+          "wrong_time",
+          "wrong_cause",
+          "wrong_mind",
+          "transcript_reading",
+          "partial_evidence_trap"
+         ]
+        },
+        "ruled_out_by": {"type": "string"},
+        "fact_ids": {"type": "array", "items": {"type": "string"}}
+       }
+      }
+     },
+     "answer": {"enum": ["A", "B", "C", "D"]},
+     "evidence": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": ["id", "utt", "modality", "clip_time_s", "observation"],
+       "properties": {
+        "id": {"type": "string"},
+        "utt": {"type": "integer"},
+        "modality": {
+         "enum": [
+          "speech_content",
+          "prosody",
+          "face",
+          "gesture_body",
+          "scene_context",
+          "other_people_reaction",
+          "laughter"
+         ]
+        },
+        "clip_time_s": {"type": "number", "minimum": 0},
+        "observation": {"type": "string", "minLength": 4}
+       }
+      }
+     },
+     "evidence_demo": {
+      "type": "string",
+      "minLength": 15,
+      "maxLength": 600,
+      "description": "1-2 concise sentences connecting observable visual/audio cues to the answer; NO option letters, NO line numbers, NO character names."
+     },
+     "modality_requirement": {
+      "enum": ["dialogue_contextual", "audio_needed", "visual_needed", "audio_visual"]
+     },
+     "modality_reason": {"type": "string"},
+     "speakers_involved": {"type": "array", "items": {"type": "string"}},
+     "gap_dependency": {"type": "boolean"},
+     "card_entries": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+     "anchor_utts": {"type": "array", "minItems": 1, "items": {"type": "integer"}}
+    }
+   }
+  },
+  "skipped": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["slot", "opportunity_id", "reason"],
+    "properties": {
+     "slot": {"type": "integer", "minimum": 1},
+     "opportunity_id": {"type": "string"},
+     "reason": {"type": "string"}
+    }
+   }
+  }
+ }
+}
